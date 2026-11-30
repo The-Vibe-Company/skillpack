@@ -10,7 +10,7 @@ authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 
 # Claude Code Memory: What It Remembers and Where Skills Fit
 
-Claude Code memory has a goldfish problem. Each session begins with a fresh context window, so Claude walks in with a blank head.
+Every Claude Code session starts with a fresh context window. Left alone, Claude would be a goldfish.
 
 Two things carry knowledge across sessions. CLAUDE.md files hold instructions you write, and Claude Code loads them into every session. Auto memory holds notes Claude writes itself, based on your corrections and preferences. Type `/memory` to see both. A third drawer sits right next to them: skills, for the procedures Claude only needs sometimes.
 
@@ -59,19 +59,17 @@ Plenty gets skipped. Claude leaves out what it can derive from the codebase, suc
 
 Some sessions end with nothing saved at all. Claude decides based on whether a note would be useful later.
 
-## Check and clean it in 5 minutes
+## Check and clean it in three steps
 
 Type `/memory` and Claude Code lists your CLAUDE.md, CLAUDE.local.md and memory locations. The same screen toggles auto memory and opens the auto memory folder.
 
 Memory files are plain markdown. Edit or delete them any time. Transcript cleanup skips them, so a file stays until you or Claude edits or deletes it.
 
-A quick routine:
+1. Type `/memory` and pick the option that opens the auto memory folder.
+2. Open `MEMORY.md`, the index: one line per memory, each with its own topic file such as `user_role.md`.
+3. Stale memory? Delete its topic file and its line in `MEMORY.md`. Wrong one? Fix the topic file.
 
-1. Type `/memory` and open the auto memory folder.
-2. Select `MEMORY.md`. It opens in your editor, one line per memory.
-3. Delete the stale lines and fix the wrong ones.
-
-Watch the size. Only the first 200 lines or 25KB of `MEMORY.md` load at session start, whichever comes first. Anything past the limit drops off on the next load. Claude Code reminds Claude to keep the index short: one line per entry, stale entries merged or dropped.
+Watch the size. Only the first 200 lines or 25KB of `MEMORY.md` load at session start, whichever comes first. Anything past the limit drops off on the next load. When the index nears the limit, Claude Code reminds Claude to keep it short: one line per entry, stale entries merged or dropped.
 
 Seeing "Saved 2 memories" or "Recalled 2 memories" mid-session? That's Claude writing to the memory folder, or reading from it.
 
@@ -81,7 +79,7 @@ Your wording picks the drawer. Say "remember that the API tests require a local 
 
 Say "add this to CLAUDE.md", or edit the file through `/memory`, and the note lands in CLAUDE.md instead.
 
-When does a note deserve CLAUDE.md? The docs list these signs:
+When does a note deserve CLAUDE.md? Among the signs the docs list:
 
 - Claude makes the same mistake a second time.
 - You type the same correction you typed last session.
@@ -105,7 +103,9 @@ Prefer an environment variable? Set `CLAUDE_CODE_DISABLE_AUTO_MEMORY=1`.
 
 No. CLAUDE.md and auto memory are context, not enforced configuration. To block an action regardless, the docs point to a PreToolUse hook. That's a job for [a hook](/blog/claude-code-hooks-vs-skills).
 
-Memory has one more gap. The main conversation's auto memory isn't loaded into [subagents](/blog/claude-code-subagents-vs-skills), except a fork. A subagent can have its own memory through the subagent `memory` field.
+## Do subagents get your memory?
+
+Not your main one. The main conversation's auto memory isn't loaded into [subagents](/blog/claude-code-subagents-vs-skills), except a fork. A subagent can have its own memory through the subagent `memory` field.
 
 ## Where do skills fit?
 
@@ -117,9 +117,11 @@ Skills "only load when you invoke them or when Claude determines they're relevan
 
 That gives you three drawers:
 
-- **CLAUDE.md**: what Claude should always know.
-- **Auto memory**: what Claude picked up about you.
-- **A skill**: a procedure Claude loads when the task calls for it.
+| Drawer | Who writes it | When it loads | What goes in |
+|---|---|---|---|
+| CLAUDE.md | You | Every session | Build commands, conventions, layout, "always do X" rules |
+| Auto memory | Claude | `MEMORY.md` index at session start, topic files on demand | Your role and preferences, your corrections, project decisions |
+| A skill |  | When you invoke it or when Claude determines it's relevant to your prompt | A multi-step procedure, or what only matters for one part of the codebase |
 
 New to skills? Start with [what a SKILL.md file is](/blog/what-is-skill-md), then compare [CLAUDE.md vs AGENTS.md vs SKILL.md](/blog/skill-md-vs-agents-md-vs-claude-md).
 
@@ -127,12 +129,10 @@ New to skills? Start with [what a SKILL.md file is](/blog/what-is-skill-md), the
 items:
   - question: "Is Claude Code memory shared with my teammates?"
     answer: "Auto memory is machine-local, so teammates don't get it. A project CLAUDE.md at ./CLAUDE.md or ./.claude/CLAUDE.md is shared with the team through source control."
-  - question: "Where is Claude Code auto memory stored?"
-    answer: "In ~/.claude/projects/<project>/memory/. The folder holds a MEMORY.md index plus one topic file per memory, all in plain markdown."
   - question: "Does Claude save a memory in every session?"
     answer: "Claude doesn't save something every session. It decides based on whether the information would be useful later."
 ```
 
 ## Next step
 
-Open a session and type `/memory`. Read what Claude wrote about you, delete one stale line, then say "remember that" about one thing you're tired of repeating. Found a long procedure hiding in your CLAUDE.md? Move it to a skill, and steal ideas from the [best Claude Code skills](/blog/best-claude-code-skills). Once a skill earns its place, [create a free Skillpack workspace](/login) to save it.
+Open a session and type `/memory`. Read what Claude wrote about you, clear out one stale memory, then say "remember that" about one thing you're tired of repeating. Found a long procedure hiding in your CLAUDE.md? Move it to a skill, and steal ideas from the [best Claude Code skills](/blog/best-claude-code-skills). Once a skill earns its place, [save it in a Skillpack workspace](/login).
