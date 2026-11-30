@@ -11,6 +11,7 @@ import BlogPostPage, { dynamicParams, generateMetadata, generateStaticParams } f
 
 const SLUG = "what-is-skill-md";
 const UPDATED_SLUG = "claude-code-subagents-vs-skills";
+const NEVER_REVISED_SLUG = "agent-skills-open-standard-vs-vendor-folders";
 const roots: Root[] = [];
 
 function routeProps(slug: string) {
@@ -53,7 +54,7 @@ describe("public blog post page", () => {
     const header = container.querySelector(".v10-post__header");
 
     expect(headings).toHaveLength(1);
-    expect(headings[0]?.textContent).toBe("What is SKILL.md? Format, specification and examples (2026)");
+    expect(headings[0]?.textContent).toBe("SKILL.md Format: Spec, Fields and Examples to Copy (2026)");
     expect(header?.contains(headings[0] ?? null)).toBe(true);
     expect(Array.from(header?.querySelectorAll("nav[aria-label='Breadcrumb'] a") ?? []).map((a) => a.getAttribute("href"))).toEqual([
       "/",
@@ -83,7 +84,7 @@ describe("public blog post page", () => {
     const body = container.querySelector("#article-body");
 
     expect(body?.querySelector("h1")).toBeNull();
-    expect(body?.querySelector("p")?.textContent).toMatch(/^Most coding agents can write code\./);
+    expect(body?.querySelector("p")?.textContent).toMatch(/^Your coding agent can write code\./);
 
     const headerCells = Array.from(body?.querySelectorAll(".v10-blog__tablewrap table th") ?? []);
     expect(headerCells.map((cell) => cell.textContent)).toEqual(["Field", "Required", "Rules"]);
@@ -147,10 +148,11 @@ describe("public blog post page", () => {
     expect(data["@graph"]).toEqual([
       {
         "@type": "BlogPosting",
-        headline: "SKILL.md Format: Specification, Fields and Examples (2026)",
+        headline: "SKILL.md Format: Spec, Fields and Examples to Copy (2026)",
         description:
-          "SKILL.md format explained: frontmatter fields, naming rules, size limits, an example file and how to validate it. Based on the agentskills.io spec.",
+          "SKILL.md format in plain words: a complete example file to copy, the required name and description fields, naming rules, size limits and how to validate it.",
         datePublished: "2026-10-13",
+        dateModified: "2026-11-30",
         url: "https://skillpack.app/blog/what-is-skill-md",
         mainEntityOfPage: "https://skillpack.app/blog/what-is-skill-md",
         image: "https://skillpack.app/blog/what-is-skill-md/opengraph-image",
@@ -178,7 +180,7 @@ describe("public blog post page", () => {
           {
             "@type": "ListItem",
             position: 3,
-            name: "SKILL.md Format: Specification, Fields and Examples (2026)",
+            name: "SKILL.md Format: Spec, Fields and Examples to Copy (2026)",
             item: "https://skillpack.app/blog/what-is-skill-md",
           },
         ],
@@ -205,7 +207,7 @@ describe("public blog post page", () => {
   });
 
   it("leaves dateModified and the Updated label out for a post that was never revised", async () => {
-    const container = await renderPost(SLUG);
+    const container = await renderPost(NEVER_REVISED_SLUG);
     const data = JSON.parse(container.querySelector("script[type='application/ld+json']")?.textContent ?? "{}");
 
     expect(data["@graph"][0]).not.toHaveProperty("dateModified");
@@ -215,14 +217,14 @@ describe("public blog post page", () => {
   it("gives each post its own title, description, canonical and article Open Graph data", async () => {
     const metadata = await generateMetadata(routeProps(SLUG));
 
-    expect(metadata.title).toEqual({ absolute: "SKILL.md Format: Specification, Fields and Examples (2026)" });
-    expect(metadata.description).toMatch(/^SKILL\.md format explained/);
+    expect(metadata.title).toEqual({ absolute: "SKILL.md Format: Spec, Fields and Examples to Copy (2026)" });
+    expect(metadata.description).toMatch(/^SKILL\.md format in plain words/);
     expect(metadata.alternates?.canonical).toBe("/blog/what-is-skill-md");
     expect(metadata.openGraph).toMatchObject({
       url: "/blog/what-is-skill-md",
       type: "article",
       publishedTime: "2026-10-13",
-      title: "SKILL.md Format: Specification, Fields and Examples (2026)",
+      title: "SKILL.md Format: Spec, Fields and Examples to Copy (2026)",
       authors: ["Stan Girard"],
       tags: ["SKILL.md", "Agent Skills"],
     });
@@ -231,7 +233,7 @@ describe("public blog post page", () => {
     expect(metadata.twitter).toMatchObject({
       card: "summary_large_image",
       images: [
-        { url: "/blog/what-is-skill-md/opengraph-image", alt: "SKILL.md Format: Specification, Fields and Examples (2026)" },
+        { url: "/blog/what-is-skill-md/opengraph-image", alt: "SKILL.md Format: Spec, Fields and Examples to Copy (2026)" },
       ],
     });
   });
