@@ -39,7 +39,7 @@ The rest are independent sites and GitHub repos. They're handy for discovery, an
 
 Many popular plugins aren't in any Anthropic marketplace. You add those from their authors' own repos, as in the table's last row.
 
-Then come the directories. skills.sh calls itself "The Agent Skills Directory". It has a leaderboard. Its [Audits page](https://skills.sh/audits) combines security audit results from Gen Agent Trust Hub, Socket, and Snyk.
+Then come the directories. skills.sh calls itself "The Agent Skills Directory". It has a leaderboard, and its [Audits page](https://skills.sh/audits) combines security audit results from Gen Agent Trust Hub, Socket, and Snyk.
 
 The scanners don't always agree. On December 1, 2026, one row on that page read "Safe" for Gen, "0 alerts" for Socket and "Critical" for Snyk. Same skill, same day. So treat a badge as a hint, and keep reading.
 
