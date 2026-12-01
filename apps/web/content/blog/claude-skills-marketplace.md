@@ -27,7 +27,7 @@ Here's the map, with the independent shelf last.
 | claude.ai directory | Skills from the directory, enabled by default once added; toggle one off any time | In claude.ai or Claude Desktop: Customize > Skills > "+" > "Browse skills", then "Add" |
 | `claude-plugins-official` | Mostly plugins from partners and other authors, plus a smaller set Anthropic maintains | Claude Code adds it at your first interactive terminal session, unless a managed policy or an environment variable blocks it; type `/plugin` and open the Discover tab |
 | `claude-plugins-community` | Third-party plugins their authors submitted to Anthropic, nearly every entry pinned to a commit SHA | `/plugin marketplace add anthropics/claude-plugins-community` |
-| Author marketplaces and directories | Plugins in their authors' own marketplaces (a GitHub repo with `.claude-plugin/marketplace.json`) and directories like skills.sh; not reviewed by Anthropic | `/plugin marketplace add <owner>/<repo>`, or `npx skills add <owner/repo>` |
+| Author marketplaces and directories | Plugins in their authors' own marketplaces (a GitHub repo with `.claude-plugin/marketplace.json`) and directories like skills.sh | `/plugin marketplace add <owner>/<repo>`, or `npx skills add <owner/repo>` |
 
 Anthropic also publishes topic marketplaces such as [anthropics/skills](https://github.com/anthropics/skills). Add it with `/plugin marketplace add anthropics/skills`, then run `/plugin install example-skills@anthropic-agent-skills`. Its README says the skills are for demonstration and educational purposes, so test them before you rely on them.
 
