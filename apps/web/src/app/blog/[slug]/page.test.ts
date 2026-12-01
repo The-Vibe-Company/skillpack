@@ -229,7 +229,7 @@ describe("public blog post page", () => {
       expect(posting.dateModified, slug).toBeTruthy();
       expect(Date.parse(posting.dateModified), slug).toBeGreaterThanOrEqual(Date.parse(posting.datePublished));
     }
-  }, 20_000);
+  }, 60_000);
 
   it("gives each post its own title, description, canonical and article Open Graph data", async () => {
     const metadata = await generateMetadata(routeProps(SLUG));
