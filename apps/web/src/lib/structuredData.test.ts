@@ -75,6 +75,7 @@ describe("blog post structured data", () => {
       headline: "A post",
       description: "What it covers.",
       datePublished: "2026-10-13",
+      dateModified: "2026-10-13",
       url: "https://skillpack.app/blog/a-post",
       mainEntityOfPage: "https://skillpack.app/blog/a-post",
       image: "https://skillpack.app/blog/a-post/opengraph-image",
@@ -89,8 +90,8 @@ describe("blog post structured data", () => {
     });
   });
 
-  it("states dateModified only when the post was revised", () => {
-    expect(blogPostingStructuredData(FACTS)["@graph"][0]).not.toHaveProperty("dateModified");
+  it("uses the publication day for an unrevised post and the revision day when set", () => {
+    expect(blogPostingStructuredData(FACTS)["@graph"][0]).toHaveProperty("dateModified", FACTS.datePublished);
     expect(blogPostingStructuredData({ ...FACTS, dateModified: "2026-11-23" })["@graph"][0]).toMatchObject({
       datePublished: "2026-10-13",
       dateModified: "2026-11-23",
@@ -144,9 +145,9 @@ describe("blog post structured data", () => {
     });
   });
 
-  it("claims no ratings, prices or modification dates the frontmatter does not state", () => {
+  it("claims no ratings, prices or other unsupported properties", () => {
     const serialized = JSON.stringify(blogPostingStructuredData(FACTS));
-    for (const property of ["aggregateRating", "review", "offers", "price", "dateModified", "sameAs"]) {
+    for (const property of ["aggregateRating", "review", "offers", "price", "sameAs"]) {
       expect(serialized).not.toContain(`"${property}"`);
     }
   });

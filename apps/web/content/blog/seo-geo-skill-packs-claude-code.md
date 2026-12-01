@@ -1,17 +1,20 @@
 ---
-title: "seo skills claude: what six GitHub repos really install"
-description: "A seo skills claude search returns starred GitHub repos that look alike. An install notebook shows what each one is and what a one-folder install copies."
+title: "Claude SEO Skills on GitHub: What Six Repos Really Install"
+description: "Claude SEO skills on GitHub look alike until you install them. See what six repos really put on disk and which ones need an app or a server first."
 slug: seo-geo-skill-packs-claude-code
 date: 2026-11-16
+updated: 2026-12-01
 dataCollected: 2026-11-16
 tags: ["Claude Code", "Agent Skills", "SEO", "GEO", "MCP", "Skillpack"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# What does a "seo skills claude" search actually put in your repo?
+# Claude SEO Skills on GitHub: What Six Repos Really Install
 
-A search for seo skills claude drops you on GitHub, in front of repos whose star counts run into the tens of thousands and whose pitches sound alike: SEO, inside Claude Code, one install away.
+Claude SEO skills on GitHub install in different ways. claude-seo and notfair-plugin install through the Claude Code plugin marketplace. geo-seo-claude needs its own `install.sh` for its scripts and venv. open-seo is a full app and mcp-gsc an MCP server, so their skills only work once that's connected. RomeoSEO's seo-skills is plain markdown. Open the skill folder before you install.
+
+Search for Claude SEO skills and you land on GitHub, in front of repos whose star counts run into the tens of thousands and whose pitches sound alike: SEO, inside Claude Code, one install away.
 
 So the obvious move is to pick the biggest number and install it. A notebook test on 16 November 2026 installed six of those repos instead of trusting the count, and one install died on an error before copying a single file. Another went through without a complaint and left behind a skill whose only instruction was to go read a file that hadn't come along.
 
@@ -21,7 +24,7 @@ The figure below sorts them into four kinds. The notebook shows where each one b
 
 ![Star counts hide four kinds of SEO repo: a plugin pack, a skill toolkit, a full app, and an MCP server.](/images/blog/seo-geo-skill-packs-claude-code/what-a-starred-seo-repo-actually-is.png)
 
-## The repos behind a seo skills claude search are different kinds of software
+## The repos behind a Claude SEO skills search are different kinds of software
 
 Start with the install that failed, because it's the clearest case. Pointed at a repo root, a dry run of `skillpack install github:AminForou/mcp-gsc` answered `SKILL.md is missing or oversized` and exited 5. There is no SKILL.md at that root to find. The README's first heading says what the repo is in plain words, "Google Search Console MCP Server for SEOs", and the comparison of [how agent skills and MCP servers differ](/blog/agent-skills-vs-mcp) covers the distinction.
 
@@ -42,7 +45,7 @@ And then there is RomeoSEO's seo-skills, the repo with the fewest stars in the t
 | [seo-skills](https://github.com/RomeoSEO/seo-skills) | Plain markdown skill pack | 8 | 50 | Clone and `install.sh`, or the plugin marketplace | `seo-start-here` installed | The GitHub description still says 48 |
 | [mcp-gsc](https://github.com/AminForou/mcp-gsc) | MCP server for Google Search Console | 2,211 | 4 | Google API credentials, then the MCP client config | Repo root refused; `seo-weekly-report` installed | Skills call MCP tools that need credentials |
 
-The counts printed on the tin drift too. GitHub's description of claude-seo promises 26 sub-skills while the [plugin manifest](https://github.com/AgriciDaniel/claude-seo/blob/main/.claude-plugin/plugin.json) in the same repo says 29. The [geo-seo-claude README](https://github.com/zubair-trabzada/geo-seo-claude/blob/main/README.md) announces "13 specialized sub-skills" and then lists 14 folders right underneath. Repos move faster than their descriptions, so the tree is the thing to count.
+The counts printed on the tin drift too. On 16 November, GitHub's description of claude-seo promised 26 sub-skills while the [plugin manifest](https://github.com/AgriciDaniel/claude-seo/blob/main/.claude-plugin/plugin.json) in the same repo said 29. The [geo-seo-claude README](https://github.com/zubair-trabzada/geo-seo-claude/blob/main/README.md) announces "13 specialized sub-skills" and then lists 14 folders right underneath. Repos move faster than their descriptions, so the tree is the thing to count.
 
 If popularity is what you're after, the [ranking of marketing and SEO skills by skills.sh installs](/blog/best-claude-code-skills-marketing-seo) already covers it. The notebook asks what lands on disk.
 
@@ -77,6 +80,14 @@ If the folder stands on its own, a one-folder install is the right tool, and the
 Then go back to those star counts with a better question than which is biggest. And if one of these repos already went into a project of yours on the strength of its stars, run `ls -R .claude/skills` there now. A folder holding a lone SKILL.md is the one to open first.
 
 *Method: a single notebook session on an isolated Linux machine with Skillpack CLI 0.3.5, shallow clones of each default branch, no Google or paid API credentials and no Claude Code CLI on the machine, so no plugin marketplace install and no `/seo` or `/geo` command ran, claude-seo's `install.sh` was read without being run to completion, and the star counts are GitHub API reads from that morning. Disclosure: Skillpack is built by The Vibe Company, the author's company.*
+
+```faq
+items:
+  - question: "How do I install claude-seo from GitHub?"
+    answer: "The claude-seo README asks for Claude Code 1.0.33 or newer. Inside it, run `/plugin marketplace add AgriciDaniel/claude-seo`, then `/plugin install claude-seo@agricidaniel-claude-seo`, then `/seo setup`. The README says that last command prepares its own Python environment and a headless browser. For the manual route, clone the repo and run `bash claude-seo/install.sh`. The script downloads the release tag pinned inside it."
+  - question: "Where can I find Claude SEO skills on GitHub?"
+    answer: "The table above lists six repos: claude-seo, geo-seo-claude, open-seo, notfair-plugin, RomeoSEO's seo-skills and mcp-gsc. Open the skill folder on GitHub before you install anything. A lone SKILL.md that points outside its folder needs the repo's own installer."
+```
 
 ```cta
 title: "See where a skill will land before it lands."
