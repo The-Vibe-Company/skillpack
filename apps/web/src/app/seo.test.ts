@@ -37,7 +37,7 @@ describe("technical SEO routes", () => {
       { url: "https://skillpack.app/blog", lastModified: posts.map((post) => post.updated ?? post.date).sort().at(-1) },
       ...posts.map((post) => ({ url: `https://skillpack.app/blog/${post.slug}`, lastModified: post.updated ?? post.date })),
     ]);
-    expect(entries).toContainEqual({ url: "https://skillpack.app/blog/what-is-skill-md", lastModified: "2026-10-13" });
+    expect(entries).toContainEqual({ url: "https://skillpack.app/blog/what-is-skill-md", lastModified: "2026-11-30" });
     // A revised post is listed with its revision day, not its publication day.
     expect(entries).toContainEqual({
       url: "https://skillpack.app/blog/claude-code-subagents-vs-skills",

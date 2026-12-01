@@ -1,18 +1,44 @@
 ---
-title: "SKILL.md Format: Specification, Fields and Examples (2026)"
-description: "SKILL.md format explained: frontmatter fields, naming rules, size limits, an example file and how to validate it. Based on the agentskills.io spec."
+title: "SKILL.md Format: Spec, Fields and Examples to Copy (2026)"
+description: "SKILL.md format in plain words: a complete example file to copy, the required name and description fields, naming rules, size limits and how to validate it."
 slug: what-is-skill-md
 date: 2026-10-13
+updated: 2026-11-30
 tags: ["SKILL.md", "Agent Skills"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# What is SKILL.md? Format, specification and examples (2026)
+# SKILL.md Format: Spec, Fields and Examples to Copy (2026)
 
-Most coding agents can write code. The useful ones know how your team works: the review checklist, the deploy steps, how you triage an incident. In 2026, more and more of that knowledge lives in one file: `SKILL.md`.
+Your coding agent can write code. It doesn't know your review checklist or your deploy steps. One file fixes that.
 
-Here's what a SKILL.md file is, how the format works, and what a good one looks like. Then we'll cover how to keep skills from rotting in gists and Slack threads once your team starts writing them.
+SKILL.md is a Markdown file that teaches an AI agent one task. It opens with YAML frontmatter holding two required fields, `name` and `description`, followed by plain Markdown instructions. The file sits in a folder named like the skill. The format is an open standard at [agentskills.io](https://agentskills.io), read by Claude Code, Codex, Cursor and OpenCode.
+
+## A complete SKILL.md example
+
+Here is a whole file to copy, saved as `pr-review/SKILL.md`:
+
+```markdown
+---
+name: pr-review
+description: Reviews a pull request against the team checklist (tests, naming, security, migrations). Use when the user asks for a PR review or before merging a pull request.
+license: MIT
+compatibility: Requires git and the GitHub CLI
+metadata:
+  author: platform-team
+  version: "1.0.0"
+allowed-tools: Bash(git:*) Bash(gh:*) Read
+---
+
+# PR review
+
+1. Run `gh pr diff` and read every changed file.
+2. Check the items in references/checklist.md, in order.
+3. Report blocking issues first, then suggestions, with file:line references.
+```
+
+The frontmatter uses the six spec fields, and only `name` and `description` are required. The `name` matches the folder. The `description` says what the skill does and when to use it.
 
 Jump to the [SKILL.md format specification](#skillmd-format-specification) if you only need the fields and limits. Not sure whether your instruction belongs in a skill or in `AGENTS.md` or `CLAUDE.md`? Read [CLAUDE.md vs AGENTS.md vs SKILL.md](/blog/skill-md-vs-agents-md-vs-claude-md).
 
@@ -54,7 +80,7 @@ Only `SKILL.md` is required. Everything else is optional and loads on demand.
 
 ## SKILL.md format specification
 
-The format is defined in the [Agent Skills specification](https://agentskills.io/specification) (we read it on November 9, 2026). A `SKILL.md` file has two parts: YAML frontmatter between two `---` lines, then a Markdown body with the instructions. The body has no format restrictions. The spec suggests step-by-step instructions, examples of inputs and outputs, and common edge cases.
+The format is defined in the [Agent Skills specification](https://agentskills.io/specification) (read on November 9, 2026). A `SKILL.md` file has two parts: YAML frontmatter between two `---` lines, then a Markdown body with the instructions. The body has no format restrictions. The spec suggests step-by-step instructions, examples of inputs and outputs, and common edge cases.
 
 ### SKILL.md frontmatter, field by field
 
@@ -74,7 +100,7 @@ Two fields are required. Everything else is optional:
 ```markdown
 ---
 name: code-review
-description: Reviews a diff against our team checklist (tests, naming, security, migrations). Use when the user asks for a code review or before opening a pull request.
+description: Reviews a diff against the team checklist (tests, naming, security, migrations). Use when the user asks for a code review or before opening a pull request.
 ---
 
 # Code review
@@ -89,7 +115,7 @@ description: Reviews a diff against our team checklist (tests, naming, security,
 ```markdown
 ---
 name: deploy
-description: Deploys the web app to staging or production with our release checklist. Use when the user asks to ship, deploy, release or roll back.
+description: Deploys the web app to staging or production with the release checklist. Use when the user asks to ship, deploy, release or roll back.
 license: MIT
 compatibility: Requires git, pnpm and the Vercel CLI
 metadata:
@@ -106,7 +132,9 @@ allowed-tools: Bash(git:*) Bash(pnpm:*) Read
 
 ## Steps
 1. Run `scripts/preflight.sh` and stop if it fails.
-2. ...
+2. Run the deploy command for the target, staging or production.
+3. Open the health URL and check that it responds.
+4. Report the result to the user.
 ```
 
 Two details trip people up. First, the `name` must match the parent directory, so `deploy/SKILL.md` must say `name: deploy`. Second, `metadata` values are strings, which is why `version: "3.0.1"` is quoted.
@@ -126,7 +154,7 @@ The spec defines six frontmatter fields. Claude Code accepts more of its own, su
 
 ### Validate the file
 
-The spec points to the `skills-ref` reference library: `skills-ref validate ./my-skill` checks that the frontmatter is valid and follows the naming rules. Our guide to [checking agent skills in CI](/blog/how-to-check-agent-skills-in-ci) shows how to validate every skill on each pull request with the Skillpack CLI.
+The spec points to the `skills-ref` reference library: `skills-ref validate ./my-skill` checks that the frontmatter is valid and follows the naming rules. The guide to [checking agent skills in CI](/blog/how-to-check-agent-skills-in-ci) shows how to validate every skill on each pull request with the Skillpack CLI.
 
 ### SKILL.md vs the other instruction files
 
@@ -143,7 +171,7 @@ The spec contrasts a good description ("Extracts text and tables from PDF files,
 
 ## Where skills live in each agent
 
-Each agent discovers skills from its own locations (project folders, user folders, plugins). Claude Code, Codex, Cursor and OpenCode all read SKILL.md, but [paths and install mechanics differ](/blog/codex-skills-not-working), so check each tool's docs, for example [Cursor's skills documentation](https://cursor.com/docs/skills) or our [Cursor skills guide](/blog/how-to-use-skills-in-cursor). This is where it gets messy for teams. The same skill ends up copied into several folders on several laptops, and the copies drift.
+Each agent discovers skills from its own locations (project folders, user folders, plugins). Claude Code, Codex, Cursor and OpenCode all read SKILL.md, but [paths and install mechanics differ](/blog/codex-skills-not-working), so check each tool's docs, for example [Cursor's skills documentation](https://cursor.com/docs/skills) or the [Cursor skills guide](/blog/how-to-use-skills-in-cursor). This is where it gets messy for teams. The same skill ends up copied into several folders on several laptops, and the copies drift.
 
 ## The team problem: skills don't travel
 
@@ -156,7 +184,7 @@ Writing your first skill takes ten minutes. Keeping fifteen skills in sync acros
 
 Public directories such as [skills.sh](https://skills.sh) are great for finding community skills. But your internal skills (your deploy process, your conventions, your runbooks) need what the rest of your internal code gets: versioning, access control and a single source of truth.
 
-## How to version, share and install skills with Skillpack
+## Version, share and install skills with Skillpack
 
 [Skillpack](https://skillpack.app) is an open-source, self-hostable Skills Hub built for exactly this. Your team writes, versions and shares SKILL.md packages, then installs them into Claude Code, Codex and OpenCode with one command ([GitHub](https://github.com/The-Vibe-Company/skillpack)).
 
@@ -206,6 +234,8 @@ items:
     answer: "The spec recommends keeping SKILL.md under 500 lines and the instructions under about 5,000 tokens. Move extra detail into `references/` files that load on demand."
   - question: "Can I keep skills private?"
     answer: "Yes. In Skillpack, personal skills are visible only to their creator, and organization skills are shared with members. You can also self-host the whole hub."
+  - question: "How do I upload a SKILL.md to claude.ai?"
+    answer: "Package the skill folder as a ZIP file. In claude.ai, go to Customize > Skills, click +, choose Create skill, then Upload a skill, and upload the ZIP. Claude Help lists upload errors when the SKILL.md file is missing or when the folder name doesn't match the skill name ([Using Skills in Claude](https://support.claude.com/en/articles/12512180-using-skills-in-claude))."
 ```
 
 ## Start your skill library

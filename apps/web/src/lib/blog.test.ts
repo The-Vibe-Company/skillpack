@@ -162,13 +162,13 @@ describe("blog post loading", () => {
     const fileBody = source.slice(source.indexOf("\n---\n", 4) + "\n---\n".length);
 
     expect(post).toMatchObject({
-      title: "SKILL.md Format: Specification, Fields and Examples (2026)",
+      title: "SKILL.md Format: Spec, Fields and Examples to Copy (2026)",
       slug: "what-is-skill-md",
       date: "2026-10-13",
     });
     expect(post?.body).toBe(fileBody);
     expect(createHash("sha256").update(post?.body ?? "").digest("hex")).toBe(
-      "57a6ce3df5ccb9d33ccf2000c507a14d7ff9e15e78bf4a621dc03a75a01f8cda",
+      "b7852573645a16b49d01f8742f0e8086eb83152bb96281f9238d6d8202d7f521",
     );
   });
 
