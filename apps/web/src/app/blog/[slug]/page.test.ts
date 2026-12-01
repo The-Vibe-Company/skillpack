@@ -2,6 +2,7 @@
 
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadBlogPosts } from "@/lib/blog";
 import BlogPostPage, { dynamicParams, generateMetadata, generateStaticParams } from "./page";
@@ -151,6 +152,7 @@ describe("public blog post page", () => {
         description:
           "SKILL.md format explained: frontmatter fields, naming rules, size limits, an example file and how to validate it. Based on the agentskills.io spec.",
         datePublished: "2026-10-13",
+        dateModified: "2026-10-13",
         url: "https://skillpack.app/blog/what-is-skill-md",
         mainEntityOfPage: "https://skillpack.app/blog/what-is-skill-md",
         image: "https://skillpack.app/blog/what-is-skill-md/opengraph-image",
@@ -204,13 +206,29 @@ describe("public blog post page", () => {
     expect(data["@graph"][0]).toMatchObject({ datePublished: "2026-10-27", dateModified: "2026-11-23" });
   });
 
-  it("leaves dateModified and the Updated label out for a post that was never revised", async () => {
+  it("uses the publication day for dateModified and omits the Updated label for an unrevised post", async () => {
     const container = await renderPost(SLUG);
     const data = JSON.parse(container.querySelector("script[type='application/ld+json']")?.textContent ?? "{}");
 
-    expect(data["@graph"][0]).not.toHaveProperty("dateModified");
+    expect(data["@graph"][0]).toMatchObject({ datePublished: "2026-10-13", dateModified: "2026-10-13" });
     expect(container.querySelector(".v10-post__header .v10-postmeta")?.textContent).not.toContain("Updated");
   });
+
+  it("publishes a modification date on or after the publication date for every post", async () => {
+    const posts = loadBlogPosts();
+    expect(posts.length).toBeGreaterThan(0);
+
+    for (const { slug } of posts) {
+      const html = renderToStaticMarkup(await BlogPostPage(routeProps(slug)));
+      const jsonLd = html.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1];
+      const data = JSON.parse(jsonLd ?? "{}");
+      const posting = data["@graph"]?.[0];
+
+      expect(posting, slug).toMatchObject({ "@type": "BlogPosting" });
+      expect(posting.dateModified, slug).toBeTruthy();
+      expect(Date.parse(posting.dateModified), slug).toBeGreaterThanOrEqual(Date.parse(posting.datePublished));
+    }
+  }, 20_000);
 
   it("gives each post its own title, description, canonical and article Open Graph data", async () => {
     const metadata = await generateMetadata(routeProps(SLUG));

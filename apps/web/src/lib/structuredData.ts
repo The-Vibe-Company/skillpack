@@ -53,7 +53,7 @@ export type BlogPostingFacts = {
   headline: string;
   description: string;
   datePublished: string;
-  /** The post's revision day, stated only when the frontmatter sets `updated`. */
+  /** The frontmatter revision day. JSON-LD falls back to `datePublished` when omitted. */
   dateModified?: string;
   url: string;
   /** Absolute URL of the post's generated share image. */
@@ -105,7 +105,7 @@ export function blogPostingStructuredData(facts: BlogPostingFacts): JsonLdDocume
     description: facts.description,
     datePublished: facts.datePublished,
   };
-  if (facts.dateModified) posting.dateModified = facts.dateModified;
+  posting.dateModified = facts.dateModified ?? facts.datePublished;
   posting.url = facts.url;
   posting.mainEntityOfPage = facts.url;
   posting.image = facts.image;
