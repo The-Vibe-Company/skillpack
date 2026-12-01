@@ -1,6 +1,6 @@
 ---
 title: "Claude Skills Marketplace: Where to Find Trustworthy Skills"
-description: "Claude skills marketplace guide: where Anthropic's own skills live, what the independent sites are, and a 5-minute check to run before you install one."
+description: "Claude skills marketplace guide: where Anthropic's own skills live, what the independent sites are, and a quick check to run before you install one."
 slug: claude-skills-marketplace
 date: 2026-12-01
 tags: ["Claude Code", "Claude Skills", "Agent Skills"]
@@ -12,23 +12,22 @@ authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 
 Search for a Claude skills marketplace and page one hands you a crowd of independent sites. On December 1, 2026, one of the top results was a GitHub issue titled "Skills, plugins, and marketplaces - what's a girl to do?".
 
-Fair question. Start with Anthropic's own shelves: the skills directory inside claude.ai, and the official plugin marketplace that Claude Code adds for you. Use every other site for discovery. Then read before you install, because Anthropic doesn't review third-party marketplaces, and Claude Code shows the same trust warning whatever marketplace a plugin comes from.
+Fair question. Start with Anthropic's own shelves of skills (sets of instructions for Claude): the skills directory inside claude.ai, and the official plugin marketplace that Claude Code adds for you. Use every other site for discovery. Then run the check below, two commands and a read of the files, before you install, because Anthropic doesn't review third-party marketplaces, and Claude Code shows the same trust warning whatever marketplace a plugin comes from.
 
-Disclosure: Skillpack, the site you're reading, publishes and installs `SKILL.md` packages. The facts come from Anthropic's docs on [its marketplaces](https://code.claude.com/docs/en/plugins/anthropic-marketplaces) and [plugin security](https://code.claude.com/docs/en/plugins/security), read on December 1, 2026.
+Disclosure: Skillpack, the site you're reading, publishes and installs `SKILL.md` packages. Most facts come from Anthropic's docs on [its marketplaces](https://code.claude.com/docs/en/plugins/anthropic-marketplaces) and [plugin security](https://code.claude.com/docs/en/plugins/security), read on December 1, 2026.
 
 ## Where do Anthropic's own skills live?
 
-Anthropic's own skills live in the claude.ai directory and in the plugin marketplaces for Claude Code.
+Anthropic's own skills live in the claude.ai directory and in the plugin marketplaces for Claude Code. Claude Code installs plugins, which can carry skills (see [skills vs slash commands vs plugins](/blog/claude-code-skills-vs-slash-commands)).
 
-In claude.ai or Claude Desktop, go to Customize > Skills, click the "+" button, then "Browse skills". Click "Add" on a skill and it's enabled by default, so Claude can use it automatically when relevant. You can toggle it off at any time.
+Here's the map, with the independent shelf last.
 
-Claude Code installs plugins, which can carry skills (see [skills vs slash commands vs plugins](/blog/claude-code-skills-vs-slash-commands)). Anthropic publishes two general-purpose plugin marketplaces, official and community.
-
-Claude Code adds the official one, `claude-plugins-official`, the first time you start an interactive terminal session, unless a managed policy or an environment variable blocks it. Type `/plugin` and the Discover tab lists what your marketplaces hold.
-
-That shelf holds a surprise. Most of what the official marketplace lists comes from partners and other authors rather than from Anthropic, which maintains a smaller set of its own.
-
-The community marketplace holds third-party plugins that their authors submitted to Anthropic. You add it with `/plugin marketplace add anthropics/claude-plugins-community`. Nearly every entry there is pinned to a commit SHA, and Claude Code refuses to install a different commit.
+| Shelf | What's in it | How to add it |
+|---|---|---|
+| claude.ai directory | Skills from the directory, enabled by default once added; toggle one off any time | In claude.ai or Claude Desktop: Customize > Skills > "+" > "Browse skills", then "Add" |
+| `claude-plugins-official` | Mostly plugins from partners and other authors, plus a smaller set Anthropic maintains | Claude Code adds it at your first interactive terminal session, unless a managed policy or an environment variable blocks it; type `/plugin` and open the Discover tab |
+| `claude-plugins-community` | Third-party plugins their authors submitted to Anthropic, nearly every entry pinned to a commit SHA | `/plugin marketplace add anthropics/claude-plugins-community` |
+| Author marketplaces and directories | Plugins in their authors' own marketplaces (a GitHub repo with `.claude-plugin/marketplace.json`) and directories like skills.sh; not reviewed by Anthropic | `/plugin marketplace add <owner>/<repo>`, or `npx skills add <owner/repo>` |
 
 Anthropic also publishes topic marketplaces such as [anthropics/skills](https://github.com/anthropics/skills). Add it with `/plugin marketplace add anthropics/skills`, then run `/plugin install example-skills@anthropic-agent-skills`. Its README says the skills are for demonstration and educational purposes, so test them before you rely on them.
 
@@ -36,11 +35,11 @@ On the web, [Claude Marketplace](https://claude.com/marketplace/plugins) shows t
 
 ## What about every other Claude skills marketplace?
 
-The rest are independent sites and GitHub repos, and several on page one call themselves independent. They're handy for discovery, and Anthropic's docs say it doesn't review third-party marketplaces.
+The rest are independent sites and GitHub repos. They're handy for discovery, and Anthropic's docs say it doesn't review third-party marketplaces.
 
-Many popular plugins aren't in any Anthropic marketplace. They sit in their authors' own marketplaces, usually a GitHub repository with a `.claude-plugin/marketplace.json` file, and you add one with `/plugin marketplace add <owner>/<repo>`.
+Many popular plugins aren't in any Anthropic marketplace. You add those from their authors' own repos, as in the table's last row.
 
-Then come the directories. skills.sh calls itself "The Agent Skills Directory". It has a leaderboard, and it installs a skill with `npx skills add <owner/repo>`. Its [Audits page](https://skills.sh/audits) combines security audit results from Gen Agent Trust Hub, Socket, and Snyk.
+Then come the directories. skills.sh calls itself "The Agent Skills Directory". It has a leaderboard. Its [Audits page](https://skills.sh/audits) combines security audit results from Gen Agent Trust Hub, Socket, and Snyk.
 
 The scanners don't always agree. On December 1, 2026, one row on that page read "Safe" for Gen, "0 alerts" for Socket and "Critical" for Snyk. Same skill, same day. So treat a badge as a hint, and keep reading.
 
@@ -48,7 +47,7 @@ For a shortlist, see the [best Claude Code skills](/blog/best-claude-code-skills
 
 ## Why would a markdown file need trust?
 
-A skill is a set of instructions for Claude. Anthropic's docs say skills enter Claude's context as instructions, so they influence what Claude does with the tools it already has.
+Anthropic's docs say skills enter Claude's context as instructions, so they influence what Claude does with the tools it already has.
 
 In Claude Code, a line written as `` !`<command>` `` runs a shell command before the skill content is sent to Claude. The `allowed-tools` field lets Claude use the listed tools without asking during the turn that invokes the skill, and the docs warn that a skill can grant itself broad tool access.
 
@@ -58,13 +57,13 @@ The [Claude Help Center](https://support.claude.com/en/articles/12512180-using-s
 
 ## What should you check before you install?
 
-Check where the skill comes from, then read what it ships. The whole pass takes about five minutes.
+Check where the skill comes from, then read what it ships.
 
 ```bash
-# Step 1: where did each marketplace come from?
+# Step 1 (check the source): where did each marketplace come from?
 claude plugin marketplace list
 
-# Step 4: what does the plugin contain? (clone its repo first)
+# Step 4 (take inventory): what does the plugin contain? (clone its repo first)
 claude --plugin-dir <plugin directory> plugin details <plugin name>
 ```
 
