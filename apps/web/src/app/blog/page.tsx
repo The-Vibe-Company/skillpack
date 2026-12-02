@@ -12,7 +12,7 @@ import "@/styles/blog-label.css";
 // templated, so they carry the suffix themselves.
 const TITLE = "Agent Skills Guides for Claude Code & Codex";
 const SOCIAL_TITLE = `${TITLE} · Skillpack`;
-const DESCRIPTION = "Guides on SKILL.md, Agent Skills, and running a shared skill library for your team's coding agents.";
+const DESCRIPTION = "Guides to SKILL.md and Agent Skills for Claude Code, Codex, Cursor and GitHub Copilot: write, install, check and share skills with your whole team.";
 
 export const metadata: Metadata = {
   title: TITLE,

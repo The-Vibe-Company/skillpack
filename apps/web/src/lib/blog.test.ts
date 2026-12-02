@@ -172,6 +172,14 @@ describe("blog post loading", () => {
     );
   });
 
+  it("keeps every published post description between 140 and 160 characters", () => {
+    const outOfRangeDescriptions = loadBlogPosts()
+      .filter(({ description }) => description.length < 140 || description.length > 160)
+      .map(({ slug, description }) => `${slug} (${description.length} characters)`);
+
+    expect(outOfRangeDescriptions, "Post descriptions must be 140 to 160 characters").toEqual([]);
+  });
+
   it("keeps em and en dashes out of every published post", () => {
     const files = readdirSync(BLOG_CONTENT_DIR).filter((file) => file.endsWith(".md"));
     expect(files.length).toBeGreaterThan(0);
