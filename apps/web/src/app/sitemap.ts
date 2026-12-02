@@ -2,13 +2,10 @@ import type { MetadataRoute } from "next";
 import { blogPostLastModified, blogPostPath, loadBlogPosts } from "@/lib/blog";
 import { CATALOG_PATH, catalogSkillPath, isPublicCatalogEnabled, listAllPublicCatalogSkills } from "@/lib/publicCatalog";
 import { resolveSiteUrl } from "@/lib/siteUrl";
+import { SITEMAP_PATHS } from "@/lib/sitemapPaths";
 
 // Catalog entries follow live listing and moderation, so the sitemap is rendered per request.
 export const dynamic = "force-dynamic";
-
-// Public, indexable pages. Add a path here when a new public page ships; blog posts are listed
-// from content/blog automatically.
-const SITEMAP_PATHS = ["/", "/privacy"] as const;
 
 /**
  * Validated, listed skills only (the anonymous API serves nothing else), and only when the

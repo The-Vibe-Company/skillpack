@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { loadBlogPosts } from "@/lib/blog";
+import { SITEMAP_PATHS } from "@/lib/sitemapPaths";
 import { catalogSkill, catalogSkills } from "../../test/publicCatalogFixtures";
 import { metadata } from "./layout";
 import { metadata as notFoundMetadata } from "./not-found";
@@ -25,22 +26,26 @@ describe("technical SEO routes", () => {
   });
 
   it("lists the public pages and every blog post on the configured origin", async () => {
+    const origin = "https://skillpack.example";
     vi.stubEnv("NODE_ENV", "production");
-    vi.stubEnv("COMPANION_WEB_URL", "https://skillpack.app");
+    vi.stubEnv("COMPANION_WEB_URL", origin);
+    vi.stubEnv("SKILLPACK_PUBLIC_CATALOG", "");
 
     const posts = loadBlogPosts();
     expect(posts.length).toBeGreaterThan(0);
     const entries = await sitemap();
+    const urls = entries.map(({ url }) => url);
+    expect(new Set(urls).size).toBe(urls.length);
+    expect(urls).toEqual(expect.arrayContaining([`${origin}/`, `${origin}/privacy`, `${origin}/blog`]));
     expect(entries).toEqual([
-      { url: "https://skillpack.app/" },
-      { url: "https://skillpack.app/privacy" },
-      { url: "https://skillpack.app/blog", lastModified: posts.map((post) => post.updated ?? post.date).sort().at(-1) },
-      ...posts.map((post) => ({ url: `https://skillpack.app/blog/${post.slug}`, lastModified: post.updated ?? post.date })),
+      ...SITEMAP_PATHS.map((path) => ({ url: `${origin}${path}` })),
+      { url: `${origin}/blog`, lastModified: posts.map((post) => post.updated ?? post.date).sort().at(-1) },
+      ...posts.map((post) => ({ url: `${origin}/blog/${post.slug}`, lastModified: post.updated ?? post.date })),
     ]);
-    expect(entries).toContainEqual({ url: "https://skillpack.app/blog/what-is-skill-md", lastModified: "2026-11-30" });
+    expect(entries).toContainEqual({ url: `${origin}/blog/what-is-skill-md`, lastModified: "2026-11-30" });
     // A revised post is listed with its revision day, not its publication day.
     expect(entries).toContainEqual({
-      url: "https://skillpack.app/blog/claude-code-subagents-vs-skills",
+      url: `${origin}/blog/claude-code-subagents-vs-skills`,
       lastModified: "2026-11-23",
     });
   });
