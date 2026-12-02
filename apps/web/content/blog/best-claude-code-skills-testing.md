@@ -1,18 +1,19 @@
 ---
-title: "Best Claude Code Skills for Testing and TDD (2026)"
-description: "Eight Claude Code skills for testing in 2026, ranked by skills.sh installs: agent-browser, TDD, Playwright, webapp-testing and Vitest, with install steps."
+title: "Best Claude Code Skills for Testing, TDD and QA in 2026"
+description: "Eight Claude Code skills for testing, ranked by installs counted on skills.sh in December 2026. agent-browser and tdd lead. Each one has an install command."
 slug: best-claude-code-skills-testing
 date: 2026-10-26
+updated: 2026-12-02
 tags: ["Claude Code", "Agent Skills", "Testing", "TDD", "Playwright"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 layout: ranking
-dataCollected: 2026-10-26
+dataCollected: 2026-12-02
 ---
 
-# Best Claude Code Skills for Testing in 2026
+# Best Claude Code Skills for Testing, TDD and QA in 2026
 
-The most-installed Claude Code skill for testing is Vercel Labs' **agent-browser**, with 1.17M installs on skills.sh. It drives a real browser, and its own guide covers exploratory testing and QA. Matt Pocock's **tdd** skill is a close second, with 1.15M installs, and it's the most-installed skill for test-driven development. The other six cover strict test-first discipline, Playwright, local web app checks, regression tests for bug fixes and Vitest. Each entry has a one-line command to install it and share it with your team.
+Vercel Labs' **agent-browser** is the most-installed Claude Code testing skill on skills.sh, with 1.74M installs on December 2, 2026. Use it for QA in a real browser. Matt Pocock's **tdd** comes next with 1.31M installs and leads for test-driven development. The other six cover strict test-first discipline, Playwright, local web app checks, regression tests for bug fixes and Vitest.
 
 ```cta
 title: "Install any skill on this page with one command, and share it with your team."
@@ -47,20 +48,20 @@ Agents can already write tests. The trouble is what they write by default. They 
 
 None of them is an MCP server. A skill gives the agent know-how. An MCP server gives it access to a system ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). Addy Osmani's TDD skill is the one entry here that points to an MCP server, Chrome DevTools MCP, for browser checks.
 
-## How we ranked these skills
+## The ranking method
 
-We looked at the most-installed skills on skills.sh whose main job is writing tests or testing an app. We kept one skill per repository and used four public criteria. All numbers were collected on October 26, 2026.
+The list takes the most-installed skills on skills.sh whose main job is writing tests or testing an app. It keeps one skill per repository and uses four public criteria. All numbers were collected on December 2, 2026.
 
 1. **Adoption**: all-time installs reported by [skills.sh](https://skills.sh), the open leaderboard for Agent Skills, through its public search API. The leaderboard can show slightly different totals for the same skill.
 2. **Maintainer**: who maintains the skill, and the GitHub stars of its repository. Stars count the whole repository, not the individual skill.
 3. **License clarity**: whether the skill or its repository declares an open-source license.
 4. **Scope fit**: whether the skill writes tests, runs them in a browser, or checks the agent's own claims.
 
-Adoption sets the order. The other criteria are shown for every skill so you can weigh them yourself. We left out skills tied to a single paid testing product, and copies of the same skill republished under other accounts. Skillpack isn't ranked. The Vibe Company, the author's company, builds Skillpack, the open-source tool used here to install and share skills. It only appears in the install commands.
+Adoption sets the order. The other criteria are shown for every skill so you can weigh them yourself. The list leaves out skills tied to a single paid testing product, and copies of the same skill republished under other accounts. Skillpack isn't ranked. The Vibe Company, the author's company, builds Skillpack, the open-source tool used here to install and share skills. It only appears in the install commands.
 
 ## The best Claude Code skills for testing in 2026
 
-Install counts change every day, so treat this as a snapshot from October 26, 2026. Each command below points at the skill's real folder on GitHub. We ran every one through the Skillpack CLI in dry-run mode on that date. Add `--scope project` to install it in the current repo for Claude Code, Codex and OpenCode. Add `--share-org` to publish a copy to your Skillpack organization.
+Install counts change every day, so treat this as a snapshot from December 2, 2026. Each command below points at the skill's real folder on GitHub. All eight ran through the Skillpack CLI in dry-run mode on that date. Add `--scope project` to install it in the current repo for Claude Code, Codex and OpenCode. Add `--share-org` to publish a copy to your Skillpack organization.
 
 ```skill-card
 rank: 1
@@ -68,9 +69,9 @@ name: agent-browser
 maintainer: "Vercel Labs"
 bestFor: "exploratory testing and QA of a running web app"
 source: { label: vercel-labs/agent-browser, url: "https://github.com/vercel-labs/agent-browser/tree/main/skills/agent-browser" }
-repoStars: "44.6K"
+repoStars: "55.1K"
 installs:
-  count: "1.17M"
+  count: "1.74M"
   url: "https://skills.sh/vercel-labs/agent-browser/agent-browser"
 license:
   name: "Apache 2.0"
@@ -93,9 +94,9 @@ name: tdd
 maintainer: "Matt Pocock"
 bestFor: "test-driven development with tests worth keeping"
 source: { label: mattpocock/skills, url: "https://github.com/mattpocock/skills/tree/main/skills/engineering/tdd" }
-repoStars: "303.5K"
+repoStars: "337.6K"
 installs:
-  count: "1.15M"
+  count: "1.31M"
   url: "https://skills.sh/mattpocock/skills/tdd"
 license:
   name: "MIT"
@@ -119,9 +120,9 @@ title: "test-driven-development (obra)"
 maintainer: "Jesse Vincent (obra)"
 bestFor: "strict test-first discipline the agent can't talk its way out of"
 source: { label: obra/superpowers, url: "https://github.com/obra/superpowers/tree/main/skills/test-driven-development" }
-repoStars: "305.2K"
+repoStars: "331.1K"
 installs:
-  count: "260.6K"
+  count: "299.5K"
   url: "https://skills.sh/obra/superpowers/test-driven-development"
 license:
   name: "MIT"
@@ -133,7 +134,7 @@ description: |
 
   It walks through red, green and refactor, and makes the agent watch each test fail before writing code. Most of its length goes to the excuses an agent uses to skip a step. A table of common rationalizations answers each one, and a list of red flags tells the agent when to stop. The folder adds a guide on writing good tests.
 
-  Pair it with [verification-before-completion](https://skills.sh/obra/superpowers/verification-before-completion) from the same repository (253.2K installs). Its rule is "no completion claims without fresh verification evidence". The agent must run the command and read the output before it says anything passes.
+  Pair it with [verification-before-completion](https://skills.sh/obra/superpowers/verification-before-completion) from the same repository (298.3K installs). Its rule is "no completion claims without fresh verification evidence". The agent must run the command and read the output before it says anything passes.
 suitedFor: |
   teams whose agent keeps skipping tests or claiming success too early, and who want hard rules rather than advice.
 ```
@@ -144,9 +145,9 @@ name: playwright-cli
 maintainer: "Microsoft"
 bestFor: "driving Playwright from the agent and generating tests"
 source: { label: microsoft/playwright-cli, url: "https://github.com/microsoft/playwright-cli/tree/main/skills/playwright-cli" }
-repoStars: "14.6K"
+repoStars: "15.6K"
 installs:
-  count: "196.1K"
+  count: "234.6K"
   url: "https://skills.sh/microsoft/playwright-cli/playwright-cli"
 license:
   name: "Apache 2.0"
@@ -158,7 +159,7 @@ description: |
 
   The agent takes a snapshot of the page and gets a short reference for each element. It then acts on them with commands like click, fill and type. The skill covers tabs, storage, network mocking, tracing and video. Its reference files include a guide to test generation (plan, generate, heal) and one on writing Playwright tests. Another covers attaching screenshots and videos to pull requests.
 
-  It needs Node.js 18 or newer and `npm install -g @playwright/cli@latest`. Like agent-browser, its `allowed-tools` line pre-approves `playwright-cli` and `npx playwright` commands.
+  It needs Node.js 20 or newer and `npm install -g @playwright/cli@latest`. Like agent-browser, its `allowed-tools` line pre-approves `playwright-cli` and `npx playwright` commands.
 suitedFor: |
   teams already on Playwright who want the agent to explore a page and turn what it finds into real test files.
 ```
@@ -169,9 +170,9 @@ name: webapp-testing
 maintainer: "Anthropic"
 bestFor: "testing a local web app with Python Playwright scripts"
 source: { label: anthropics/skills, url: "https://github.com/anthropics/skills/tree/main/skills/webapp-testing" }
-repoStars: "183.8K"
+repoStars: "203.5K"
 installs:
-  count: "188.4K"
+  count: "220.6K"
   url: "https://skills.sh/anthropics/skills/webapp-testing"
 license:
   name: "Apache 2.0"
@@ -194,9 +195,9 @@ name: playwright-best-practices
 maintainer: "Currents"
 bestFor: "writing and maintaining a Playwright test suite in TypeScript"
 source: { label: currents-dev/playwright-best-practices-skill, url: "https://github.com/currents-dev/playwright-best-practices-skill/tree/main/playwright-best-practices" }
-repoStars: "411"
+repoStars: "448"
 installs:
-  count: "98.5K"
+  count: "114.7K"
   url: "https://skills.sh/currents-dev/playwright-best-practices-skill/playwright-best-practices"
 license:
   name: "MIT"
@@ -208,7 +209,7 @@ description: |
 
   It's activity-based. The `SKILL.md` maps tasks to guides, so the agent opens only the file it needs. A task like fixing a flaky test pulls in the debugging guides, not the CI ones. Testing patterns go beyond end-to-end tests: component, API, visual regression, accessibility, Electron and browser extensions.
 
-  Note the gap between its installs and its 411 repository stars. Most of its adoption seems to come from people installing it through skills.sh rather than starring the repo.
+  Note the gap between its installs and its 448 repository stars. Most of its adoption seems to come from people installing it through skills.sh rather than starring the repo.
 suitedFor: |
   teams with a growing Playwright suite who want the agent to follow consistent patterns across every test file.
 ```
@@ -220,9 +221,9 @@ title: "test-driven-development (Addy Osmani)"
 maintainer: "Addy Osmani"
 bestFor: "bug fixes that start with a failing regression test"
 source: { label: addyosmani/agent-skills, url: "https://github.com/addyosmani/agent-skills/tree/main/skills/test-driven-development" }
-repoStars: "110.6K"
+repoStars: "122.0K"
 installs:
-  count: "61.9K"
+  count: "84.4K"
   url: "https://skills.sh/addyosmani/agent-skills/test-driven-development"
 license:
   name: "MIT"
@@ -234,7 +235,7 @@ description: |
 
   Its "Prove-It Pattern" is the part to steal. When a bug is reported, the agent doesn't start with the fix. It writes a test that reproduces the bug, watches it fail, fixes the code, then runs the full suite. The skill also describes a test pyramid with about 80% unit tests, and prefers real implementations over mocks.
 
-  For browser checks it points to Chrome DevTools MCP. The same repository has a separate [browser-testing-with-devtools](https://skills.sh/addyosmani/agent-skills/browser-testing-with-devtools) skill (58.4K installs) that requires that MCP server.
+  For browser checks it points to Chrome DevTools MCP. The same repository has a separate [browser-testing-with-devtools](https://skills.sh/addyosmani/agent-skills/browser-testing-with-devtools) skill (80.6K installs) that requires that MCP server.
 suitedFor: |
   teams who want one skill that covers both the TDD loop and how many tests of each kind to write.
 ```
@@ -245,9 +246,9 @@ name: vitest
 maintainer: "Anthony Fu"
 bestFor: "writing Vitest tests against the current Vitest API"
 source: { label: antfu/skills, url: "https://github.com/antfu/skills/tree/main/skills/vitest" }
-repoStars: "6.0K"
+repoStars: "6.1K"
 installs:
-  count: "43.7K"
+  count: "50.4K"
   url: "https://skills.sh/antfu/skills/vitest"
 license:
   name: "MIT"
@@ -264,11 +265,11 @@ suitedFor: |
   TypeScript and Vite projects that use Vitest and want fewer outdated API calls in agent-written tests.
 ```
 
-A few skills just missed the list. Samber's [golang-testing](https://skills.sh/samber/cc-skills-golang/golang-testing) (43.4K installs) covers testing in Go. Seth Hobson's [python-testing-patterns](https://skills.sh/wshobson/agents/python-testing-patterns) (37.2K) covers pytest and fixtures, and his [e2e-testing-patterns](https://skills.sh/wshobson/agents/e2e-testing-patterns) (24.4K) covers end-to-end tests.
+A few skills just missed the list. Samber's [golang-testing](https://skills.sh/samber/cc-skills-golang/golang-testing) (47.3K installs) covers testing in Go. Seth Hobson's [python-testing-patterns](https://skills.sh/wshobson/agents/python-testing-patterns) (42.3K) covers pytest and fixtures, and his [e2e-testing-patterns](https://skills.sh/wshobson/agents/e2e-testing-patterns) (25.9K) covers end-to-end tests.
 
 ## Side-by-side comparison
 
-Ranked by adoption, with maintainer, license and scope shown for each skill. Data from skills.sh and GitHub, collected October 26, 2026. Stars are for each skill's whole GitHub repository.
+Ranked by adoption, with maintainer, license and scope shown for each skill. Data from skills.sh and GitHub, collected December 2, 2026. Stars are for each skill's whole GitHub repository.
 
 ```skill-comparison
 ```
@@ -310,7 +311,7 @@ rows:
     why: "Servers started for you, and results read before anything is called done"
 ```
 
-## How to install and share these skills with your team
+## Install and share these skills with your team
 
 Each command above installs a public GitHub folder with the Skillpack CLI, without an account. The CLI resolves the branch or tag to an exact commit, shows you the source and any executable files, and asks before copying anything. It never runs package scripts. With `--scope project`, the skill lands in `.agents/skills/`, which OpenCode reads, with managed copies in `.claude/skills/` for Claude Code and `.codex/skills/` for Codex. The exact commit is recorded in `.companion/skills.lock.json`. Commit that lockfile, and `skillpack sync --frozen` gives every teammate and every CI run the same files ([full install guide](/blog/how-to-install-skills-in-claude-code)).
 
@@ -324,14 +325,16 @@ To share a skill with your organization, add `--share-org`. Once the CLI is sign
 skillpack install github:mattpocock/skills/skills/engineering/tdd --scope project --share-org
 ```
 
-Skillpack is open source (MIT) and can run on your own infrastructure. For other use cases, see our rankings for [code review](/blog/best-claude-code-skills-code-review), [frontend design](/blog/best-claude-code-skills-frontend-design), and [planning](/blog/best-claude-code-skills-planning), the [overall top Claude Code skills](/blog/best-claude-code-skills), or [write your own skill](/blog/how-to-create-a-claude-code-skill).
+Skillpack is open source (MIT) and can run on your own infrastructure. For other use cases, see the rankings for [code review](/blog/best-claude-code-skills-code-review), [frontend design](/blog/best-claude-code-skills-frontend-design), and [planning](/blog/best-claude-code-skills-planning), the [overall top Claude Code skills](/blog/best-claude-code-skills), or [write your own skill](/blog/how-to-create-a-claude-code-skill).
 
 ## FAQ
 
 ```faq
 items:
   - question: "What is the best Claude Code skill for testing?"
-    answer: "By installs on skills.sh, it's Vercel Labs' agent-browser, with 1.17M installs on October 26, 2026, for testing a running app in a browser. For writing tests, Matt Pocock's tdd skill leads with 1.15M installs."
+    answer: "By installs on skills.sh, it's Vercel Labs' agent-browser, with 1.74M installs on December 2, 2026, for testing a running app in a browser. For writing tests, Matt Pocock's tdd skill leads with 1.31M installs."
+  - question: "How do I test a Claude skill itself?"
+    answer: "This page covers skills that test your code. To test a skill itself, use Anthropic's skill-creator. It drafts 2 to 3 realistic test prompts and runs them as evals. Then it helps you compare the results. See [Claude skill creator](/blog/claude-skill-creator) and [check skills in CI](/blog/how-to-check-agent-skills-in-ci)."
   - question: "Is there a TDD skill for Claude Code?"
     answer: "Yes, several. Matt Pocock's tdd, obra's test-driven-development from Superpowers and Addy Osmani's test-driven-development all make the agent write a failing test before the code. Pick one, since they cover the same loop."
   - question: "How do I install a testing skill in Claude Code?"
