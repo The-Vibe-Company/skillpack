@@ -87,7 +87,9 @@ describe("public blog index", () => {
     expect(metadata.title).toBe("Agent Skills Guides for Claude Code & Codex");
     expect(metadata.openGraph?.title).toBe("Agent Skills Guides for Claude Code & Codex · Skillpack");
     expect(metadata.twitter?.title).toBe("Agent Skills Guides for Claude Code & Codex · Skillpack");
-    expect(metadata.description).toBeTruthy();
+    const descriptionLength = metadata.description?.length ?? 0;
+    expect(descriptionLength).toBeGreaterThanOrEqual(140);
+    expect(descriptionLength).toBeLessThanOrEqual(160);
     expect(metadata.alternates?.canonical).toBe("/blog");
     expect(metadata.openGraph?.url).toBe("/blog");
   });

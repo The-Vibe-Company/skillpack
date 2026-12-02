@@ -1,6 +1,6 @@
 ---
 title: "Best Claude Code Skills for Marketing & SEO (2026)"
-description: "The 7 most-installed Claude Code marketing and SEO skills in 2026: seo-audit, seo-geo, Addy Osmani's seo and more, with install commands."
+description: "The 7 most-installed Claude Code marketing and SEO skills in 2026: seo-audit, seo-geo, Addy Osmani's seo and more, each with a one-line install command."
 slug: best-claude-code-skills-marketing-seo
 date: 2026-11-05
 tags: ["Claude Code", "Agent Skills", "Marketing", "SEO", "GEO", "AEO"]
