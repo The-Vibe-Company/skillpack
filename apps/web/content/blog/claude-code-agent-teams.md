@@ -1,5 +1,5 @@
 ---
-title: "Claude Code Agent Teams: When One Claude Is Not Enough"
+title: "Claude Code Agent Teams: 3 Questions Before You Turn Them On"
 description: "Claude Code agent teams in plain words: what a team is, when one session or a subagent is enough, and the one setting to try them without surprises."
 slug: claude-code-agent-teams
 date: 2026-12-02
@@ -8,13 +8,13 @@ author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Claude Code Agent Teams: When One Claude Is Not Enough
+# Claude Code Agent Teams: 3 Questions Before You Turn Them On
 
-Claude Code agent teams turn your solo Claude into a small squad that messages itself. Tempting, and most people should leave the switch off for now.
+Claude Code agent teams turn your solo Claude into a small squad that messages itself. Tempting, and most people should leave the switch off for now. Three questions below tell you if you need one.
 
 An agent team is one lead session plus teammates. Each teammate is its own Claude Code session with its own context window. They share a task list and message each other directly. The feature is experimental and off by default, and one setting turns it on. Use a team for parallel, independent work. For sequential tasks or edits to the same files, a single session or a subagent is the better pick.
 
-The facts here come from the [Claude Code docs on agent teams](https://code.claude.com/docs/en/agent-teams) as they stood on December 2, 2026.
+Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the [Claude Code docs on agent teams](https://code.claude.com/docs/en/agent-teams) as they stood on December 2, 2026.
 
 ## What are Claude Code agent teams, in plain words?
 
@@ -22,7 +22,13 @@ An agent team is several Claude Code sessions working on one job. One session is
 
 The teammates work independently. They claim work from the shared task list and talk to each other directly. You can talk to any teammate too, without going through the lead.
 
-That chatter is the difference with subagents. A subagent does its job and returns the result to the caller. Teammates message each other. Per the docs, subagents suit focused tasks where only the result matters, and teams suit complex work that needs discussion. If the basics are still fuzzy, sort out [skill or subagent](/blog/claude-code-subagents-vs-skills) first.
+| | Subagent | Team |
+|---|---|---|
+| Who talks to whom | Results return to the caller; main agent manages all work | Teammates message each other directly; self-coordination |
+| Best use | Focused tasks where only the result matters | Complex work requiring discussion and collaboration |
+| Token cost | Lower token cost | Higher token cost |
+
+If the basics are still fuzzy, sort out [skill or subagent](/blog/claude-code-subagents-vs-skills) first.
 
 ## Do you actually need a team?
 
@@ -34,7 +40,7 @@ Probably not today. Even the docs tell you to check, before you set up a team, w
 
 One "no"? Stay solo, or send a subagent.
 
-## Ready to try it in 5 minutes?
+## Ready to try it?
 
 You need one setting and one prompt. Add this to your `settings.json`:
 
@@ -56,9 +62,7 @@ Keep the squad small. The docs suggest starting with 3 to 5 teammates for most w
 
 Your teammates show up in a panel below the prompt. The up and down arrows select one. Enter opens its transcript and lets you message it directly.
 
-If edits make you nervous, put the lead in [plan mode](/blog/claude-code-plan-mode) first. A teammate spawned from there also works in plan mode until its plan is ready.
-
-## What surprises people once it's on?
+## What changes once it's on?
 
 Teams can form when you didn't ask for one. While the setting is on, a subagent that Claude names launches as a teammate. Claude names ordinary subagents on its own, and Claude Code doesn't ask you to confirm the launch. A token-hungry squad can assemble during plain old delegation.
 
@@ -76,7 +80,7 @@ Skills are part of what a new teammate starts with. When it spawns, a teammate l
 
 So whatever you explained to the lead in chat stays with the lead. A teammate gets the files and the spawn prompt. Know-how every teammate should share belongs in a skill or in CLAUDE.md, and task details go in the spawn prompt. New to skills? Start with [what a SKILL.md file is](/blog/what-is-skill-md).
 
-Stan Girard, who writes this blog, has between 5 and 25 agents running at the same time per project, in his own setup rather than this feature. His rule for them works for teammates too: give each one a precise objective.
+Stan Girard, who writes this blog, has between 5 and 25 agents running at the same time per project, in his own setup rather than this feature.
 
 You can also add a check before a teammate clocks out. [Hooks](/blog/claude-code-hooks-vs-skills) can act as quality gates. `TeammateIdle` runs when a teammate is about to go idle, and `TaskCompleted` runs when a task is being marked complete.
 
