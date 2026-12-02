@@ -76,7 +76,7 @@ Skills are part of what a new teammate starts with. When it spawns, a teammate l
 
 So whatever you explained to the lead in chat stays with the lead. A teammate gets the files and the spawn prompt. Know-how every teammate should share belongs in a skill or in CLAUDE.md, and task details go in the spawn prompt. New to skills? Start with [what a SKILL.md file is](/blog/what-is-skill-md).
 
-Stan Girard, who writes this blog, has between 5 and 25 agents running at the same time per project. Those are his own agents, a different setup from this feature, and his line about them fits teammates too: "I want to give it precise objectives."
+Stan Girard, who writes this blog, has between 5 and 25 agents running at the same time per project, in his own setup rather than this feature. His rule for them works for teammates too: give each one a precise objective.
 
 You can also add a check before a teammate clocks out. [Hooks](/blog/claude-code-hooks-vs-skills) can act as quality gates. `TeammateIdle` runs when a teammate is about to go idle, and `TaskCompleted` runs when a task is being marked complete.
 
@@ -89,5 +89,5 @@ items:
   - question: "What is the difference between agent teams and subagents?"
     answer: "Subagents return their results to the caller, and the main agent manages all the work. In agent teams, teammates message each other directly and coordinate themselves. Per the docs, subagents fit focused tasks where only the result matters, at a lower token cost, and agent teams fit complex work requiring discussion and collaboration, at a higher token cost."
   - question: "Can a teammate spawn its own team?"
-    answer: "No, a teammate cannot spawn its own teammates. The Claude Code docs list no nested teams among the current limitations: only the lead can manage the team, and a session has one team."
+    answer: "No, a teammate cannot spawn its own teammates. The Claude Code docs list 'no nested teams' among the current limitations: only the lead can manage the team, and a session has one team."
 ```
