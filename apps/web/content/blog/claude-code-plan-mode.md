@@ -84,7 +84,7 @@ The mistake, when there is one, hides in what nobody decided beforehand, and rar
 
 ## What should you do instead of reading plans?
 
-Settle the decisions on the ticket, before Claude plans anything. I spend that time with Grill Me, a skill by Matt Pocock.
+Settle the decisions on the ticket, before Claude plans anything. I spend that time with [Grill Me](/blog/grill-me-skill), a skill by Matt Pocock.
 
 You start it by typing `/grill-me`. The agent won't reach for it on its own. It interviews you in rounds and writes no files. Start it in a fresh conversation, and follow the [Grill Me docs](https://github.com/mattpocock/skills/blob/main/docs/productivity/grill-me.md) on one point: "Leave plan mode off. Plan mode makes the agent hurry to produce a plan, when you want it to keep asking questions."
 
