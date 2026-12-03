@@ -263,15 +263,16 @@ describe("ranking blog post page", () => {
     const container = await renderPost(RANKING_SLUG);
     const header = container.querySelector(".v10-rankhead");
 
-    expect(header?.querySelector("h1")?.textContent).toBe("Best Claude Code Skills for Frontend Design in 2026: the Buyer's Shortlist");
-    expect(header?.querySelector(".v10-rankhead__eyebrow")?.textContent).toBe("Ranking · 7 skills");
+    expect(header?.querySelector("h1")?.textContent).toBe("Best Claude Code Skills for Frontend Design and UI in 2026");
+    expect(header?.querySelector(".v10-rankhead__eyebrow")?.textContent).toBe("Ranking · 9 skills");
     expect(header?.querySelector(".v10-rankhead__lead")?.textContent).toMatch(/^The best Claude Code skill for frontend design in 2026 is frontend-design/);
     expect(header?.querySelector(".v10-postmeta__author")?.textContent).toBe(
       "By Stan Girard, co-founder of The Vibe Company, which builds Skillpack",
     );
     expect(Array.from(header?.querySelectorAll(".v10-postmeta time") ?? []).map((time) => time.parentElement?.textContent)).toEqual([
       "Published October 15, 2026",
-      "Data collected October 15, 2026",
+      "Updated December 3, 2026",
+      "Data collected December 3, 2026",
     ]);
     // The lead moved to the header, so the body does not repeat it; the generic banner is left out.
     expect(container.querySelector("#article-body")?.textContent).not.toContain("The best Claude Code skill for frontend design in 2026 is");
@@ -286,7 +287,9 @@ describe("ranking blog post page", () => {
       "skill-frontend-design",
       "skill-react-best-practices",
       "skill-web-design-guidelines",
+      "skill-design-taste-frontend",
       "skill-emil-design-eng",
+      "skill-ui-ux-pro-max",
       "skill-impeccable",
       "skill-webapp-testing",
       "skill-web-artifacts-builder",
@@ -294,8 +297,8 @@ describe("ranking blog post page", () => {
     const first = cards[0];
     expect(first?.querySelector("h3")?.textContent).toBe("1. frontend-design");
     expect(Array.from(first?.querySelectorAll(".v10-badge") ?? []).map((badge) => badge.textContent)).toEqual([
-      "988.5Kinstalls",
-      "181.1Krepo stars",
+      "1.20Minstalls",
+      "203.9Krepo stars",
       "Apache 2.0license",
     ]);
     expect(first?.querySelector("[data-code-block] pre code")?.textContent).toBe(
@@ -315,12 +318,12 @@ describe("ranking blog post page", () => {
     const rows = Array.from(container.querySelectorAll(".v10-rtable--compare tbody tr"));
     const cells = (row: Element | undefined) => Array.from(row?.querySelectorAll("td") ?? []).map((cell) => cell.textContent);
 
-    expect(rows).toHaveLength(7);
+    expect(rows).toHaveLength(9);
     expect(rows[1]?.querySelector("th a")?.getAttribute("href")).toBe("#skill-react-best-practices");
     expect(rows[1]?.querySelector("th")?.textContent).toBe("2react-best-practicesVercel");
-    expect(cells(rows[1])).toEqual(["802.6K", "32.4K", "MIT", "React/Next.js performance"]);
+    expect(cells(rows[1])).toEqual(["955.4K", "35.4K", "MIT", "React/Next.js performance"]);
     expect(rows[1]?.querySelector("td")?.getAttribute("data-label")).toBe("Installs (skills.sh)");
-    expect(container.querySelectorAll(".v10-rtable--usecases tbody tr")).toHaveLength(5);
+    expect(container.querySelectorAll(".v10-rtable--usecases tbody tr")).toHaveLength(7);
   });
 
   it("renders the FAQ as closed disclosures and publishes the same questions as FAQPage JSON-LD", async () => {
@@ -331,7 +334,7 @@ describe("ranking blog post page", () => {
     );
     const faqPage = scripts.flatMap((data) => data["@graph"]).find((node) => node["@type"] === "FAQPage");
 
-    expect(items).toHaveLength(7);
+    expect(items).toHaveLength(8);
     expect(items.every((item) => !item.hasAttribute("open") && item.querySelector(".lp-faq__a")?.textContent)).toBe(true);
     expect(faqPage.mainEntity.map((entry: { name: string }) => entry.name)).toEqual(
       items.map((item) => item.querySelector("summary")?.textContent),

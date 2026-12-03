@@ -1,18 +1,19 @@
 ---
-title: "Best Claude Code Skills for Frontend Design (2026)"
-description: "7 widely installed Claude Code skills for frontend design in 2026, ranked by public installs, with maintainer, license, scope and install commands."
+title: "Best Claude Code Skills for Frontend Design and UI in 2026"
+description: "Nine Claude Code skills for frontend design in 2026, ranked by skills.sh installs: frontend-design, Taste Skill, UI/UX Pro Max, Impeccable and more."
 slug: best-claude-code-skills-frontend-design
 date: 2026-10-15
+updated: 2026-12-03
 tags: ["Claude Code", "Agent Skills", "Frontend"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 layout: ranking
-dataCollected: 2026-10-15
+dataCollected: 2026-12-03
 ---
 
-# Best Claude Code Skills for Frontend Design in 2026: the Buyer's Shortlist
+# Best Claude Code Skills for Frontend Design and UI in 2026
 
-The best Claude Code skill for frontend design in 2026 is **frontend-design** from Anthropic. It's the most-installed design skill on skills.sh, with 988.5K installs, and it ships under Apache 2.0. Below are seven Claude Code skills for frontend design, ranked on public install counts, maintainer, license and scope. Each comes with the exact command to install it and share it with your team.
+The best Claude Code skill for frontend design in 2026 is **frontend-design** from Anthropic. It's still the default pick. It's the most-installed design skill on skills.sh, with 1.20M installs on December 3, 2026, and it ships under Apache 2.0. Below are nine skills ranked by installs. Each one comes with its maintainer, license, scope and an install command.
 
 ```cta
 title: "Install any skill on this page with one command, and share it with your team."
@@ -26,7 +27,7 @@ items:
   - lead: "frontend-design (Anthropic) is the default pick."
     text: "It's the most-installed frontend skill on skills.sh. It pushes Claude toward deliberate palette, typography and layout choices instead of templated defaults."
   - lead: "Pair a taste skill with a review skill."
-    text: "frontend-design, Impeccable or emil-design-eng shape how the UI looks and feels. Vercel's web-design-guidelines checks the result against a published rule set."
+    text: "frontend-design, Taste Skill, Impeccable or emil-design-eng shape how the UI looks and feels. Vercel's web-design-guidelines checks the result against a published rule set."
   - lead: "React teams should add react-best-practices."
     text: "Vercel's MIT-licensed skill packs 70 performance rules for React and Next.js, ordered by impact."
   - lead: "Check the license before shipping."
@@ -41,13 +42,13 @@ A Claude Code skill is a folder with a `SKILL.md` file. It holds instructions, a
 
 They aren't component libraries. A skill doesn't add buttons, tokens or a design system to your code. It changes how the agent writes and critiques interface code. Some skills do ship helper scripts. Anthropic's webapp-testing, for example, includes a script that starts your dev server so the agent can drive a browser with Playwright. The skill is still the method. The script is just a tool it tells the agent to use.
 
-They aren't MCP servers either. An MCP server gives the agent access to a system, such as a browser or Figma. A skill gives it the know-how to use that access well ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). The two combine: a review skill can tell the agent to fetch rules from the web before checking your files.
+They aren't MCP servers either. An MCP server gives the agent access to a system, such as a browser or Figma. A skill gives it the know-how to use that access well ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). The two combine. A skill can also reach a system on its own: webapp-testing drives a real browser through Playwright scripts that Claude writes.
 
-They also come with trade-offs. A skill only loads when its description matches your request. Two overlapping design skills can give the agent contradictory instructions, one asking for bold choices and the other for restraint. Third-party skills can also tell the agent to run commands, so read the source before installing. That's why this shortlist says what each skill is best for. Pick two or three that complement each other. Don't install all seven.
+They also come with trade-offs. A skill only loads when its description matches your request. Two overlapping design skills can give the agent contradictory instructions, one asking for bold choices and the other for restraint. Third-party skills can also tell the agent to run commands, so read the source before installing. That's why this shortlist says what each skill is best for. Pick two or three that complement each other. Don't install all nine.
 
-## How We Ranked These Skills
+## Ranking criteria for these frontend skills
 
-We used four public, checkable criteria. All numbers were collected on October 15, 2026.
+The ranking rests on four public, checkable criteria. All numbers were collected on December 3, 2026.
 
 1. **Adoption**: all-time installs reported on [skills.sh](https://skills.sh), the open leaderboard for Agent Skills.
 2. **Maintainer**: whether a vendor (Anthropic, Vercel) or a named individual maintains the skill, and the GitHub stars of its repository. Stars count the whole repository, not the individual skill.
@@ -58,7 +59,7 @@ Adoption sets the order. The other three criteria are shown for every skill, so 
 
 ## The Best Claude Code Skills for Frontend Design in 2026
 
-Install counts change every day, so treat this as a snapshot from October 15, 2026. Each entry gives the source, what the skill does, the numbers we could verify, and a Skillpack install command that points at the skill's real folder on GitHub. Add `--scope project` to install it in the current repo for Claude Code, Codex and OpenCode (the default tools), and `--share-org` to publish a copy to your Skillpack organization.
+Install counts change every day, so treat this as a snapshot from December 3, 2026. Each entry gives the source, what the skill does, the numbers that could be checked, and a Skillpack install command that points at the skill's real folder on GitHub. Add `--scope project` to install it in the current repo for Claude Code, Codex and OpenCode (the default tools), and `--share-org` to publish a copy to your Skillpack organization.
 
 ```skill-card
 rank: 1
@@ -66,9 +67,9 @@ name: frontend-design
 maintainer: "Anthropic"
 bestFor: "distinctive new UI"
 source: { label: anthropics/skills, url: "https://github.com/anthropics/skills/tree/main/skills/frontend-design" }
-repoStars: "181.1K"
+repoStars: "203.9K"
 installs:
-  count: "988.5K"
+  count: "1.20M"
   url: "https://skills.sh/anthropics/skills/frontend-design"
 license:
   name: "Apache 2.0"
@@ -91,9 +92,9 @@ name: react-best-practices
 maintainer: "Vercel"
 bestFor: "React and Next.js performance"
 source: { label: vercel-labs/agent-skills, url: "https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices" }
-repoStars: "32.4K"
+repoStars: "35.4K"
 installs:
-  count: "802.6K"
+  count: "955.4K"
   url: "https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices"
   note: "listed under its SKILL.md name"
 license:
@@ -117,9 +118,9 @@ name: web-design-guidelines
 maintainer: "Vercel"
 bestFor: "reviewing UI against a rule set"
 source: { label: vercel-labs/agent-skills, url: "https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines" }
-repoStars: "32.4K"
+repoStars: "35.4K"
 installs:
-  count: "737.8K"
+  count: "936.7K"
   url: "https://skills.sh/vercel-labs/agent-skills/web-design-guidelines"
 license:
   name: "None declared"
@@ -130,22 +131,48 @@ install: "skillpack install github:vercel-labs/agent-skills/skills/web-design-gu
 description: |
   web-design-guidelines is a reviewer, not a designer. It triggers on requests like "review my UI", "check accessibility", "audit design" or "check my site against best practices". It then checks the files you name, or asks which ones to review.
 
-  The skill is short on purpose. It doesn't embed the rules. Instead, it tells Claude to fetch the latest version of Vercel's Web Interface Guidelines from the [web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) repository before every review, then apply every rule to your code. Findings come back in a terse `file:line` format that's easy to act on, or to paste into a pull request.
+  The skill is short on purpose. The rules now ship inside it as `references/command.md`. That file is a snapshot of Vercel's Web Interface Guidelines, pinned to a specific commit of the [web-interface-guidelines](https://github.com/vercel-labs/web-interface-guidelines) repository and recorded with a SHA-256 hash. The skill tells Claude to read it before each review and not to fetch rules from the network. Findings come back in a terse `file:line` format that's easy to act on, or to paste into a pull request.
 
-  The upside: the rules stay current without reinstalling the skill. There are two trade-offs. The agent needs web access at review time, and the output depends on a file that can change between two reviews. Keep that in mind if you need reproducible reviews in CI. The other caveat is legal: neither the skill nor its repository declares a license, so check with your legal team before redistributing it inside a company.
+  The upside: reviews are reproducible and need no web access. The trade-off: the rules only change when you, or Vercel, update the snapshot. To update it yourself, download a newer `command.md` (the SKILL.md gives the steps, with `gh api` and `curl`), then update the pinned source and hash. The other caveat is legal: neither the skill nor its repository declares a license, so check with your legal team before redistributing it inside a company.
 suitedFor: |
   teams that want a consistent UI and accessibility pass before merging frontend changes. It works best as the second half of a pair, after a design skill has produced the interface.
 ```
 
 ```skill-card
 rank: 4
+name: design-taste-frontend
+title: "Taste Skill"
+maintainer: "Leonxlnx"
+bestFor: "landing pages that must not look AI-made"
+source: { label: leonxlnx/taste-skill, url: "https://github.com/leonxlnx/taste-skill/tree/main/skills/taste-skill" }
+repoStars: "125.0K"
+installs:
+  count: "857.0K"
+  url: "https://skills.sh/leonxlnx/taste-skill/design-taste-frontend"
+license:
+  name: "MIT"
+  note: "repository LICENSE"
+focus: "Anti-slop website builds"
+install: "skillpack install github:leonxlnx/taste-skill/skills/taste-skill --scope project --max-skill-size 50000000"
+description: |
+  Taste Skill (named `design-taste-frontend` in its SKILL.md) describes itself as "tasteskill 2.5.1, the anti-slop frontend skill". It builds company websites "at the level of figma.com and x.ai". Its description tells Claude to use it when you say a page looks generic, templated or "AI-made".
+
+  The skill is opinionated. Nine house rules win over everything else in it, such as one section per screen and equal left and right content edges. It asks for real photographs and real product UI. It also checks its own work: a Stop hook runs `scripts/gate.mjs`, the finish gate that checks the page in a real browser.
+
+  The setup is heavy. The skill needs Node 22+ and Chrome, Edge or Chromium. Its folder weighs about 36 MB because it bundles photos and other assets. That's over the Skillpack CLI's default limit of 25 MB, so the command above adds `--max-skill-size`. At install, the CLI also lists the skill's `.mjs` scripts, such as `gate.mjs` and `photos.mjs`, as executables.
+suitedFor: |
+  marketing sites and landing pages. It's less useful for app UI inside a strict design system, since it's built for company websites. Plan for the heavy setup.
+```
+
+```skill-card
+rank: 5
 name: emil-design-eng
 maintainer: "Emil Kowalski"
 bestFor: "motion and interaction polish"
 source: { label: emilkowalski/skills, url: "https://github.com/emilkowalski/skills/tree/main/skills/emil-design-eng" }
-repoStars: "46.3K"
+repoStars: "62.4K"
 installs:
-  count: "353.7K"
+  count: "504.7K"
   url: "https://skills.sh/emilkowalski/skills/emil-design-eng"
 license:
   name: "MIT"
@@ -153,7 +180,7 @@ license:
 focus: "Motion and polish"
 install: "skillpack install github:emilkowalski/skills/skills/emil-design-eng --scope project"
 description: |
-  emil-design-eng encodes Emil Kowalski's design-engineering philosophy: "UI polish, component design, animation decisions, and the invisible details that make software feel great." Kowalski is the author of the Sonner toast library, and his repository holds 15 skills in total, including this one and animate, review-animations, improve-animations and pick-ui-library.
+  emil-design-eng encodes Emil Kowalski's design-engineering philosophy: "UI polish, component design, animation decisions, and the invisible details that make software feel great." Kowalski is the author of the Sonner toast library, and his repository holds 21 skills in total, including this one and animate, review-animations, improve-animations and pick-ui-library.
 
   The skill reads more like a point of view than a checklist. It argues that taste is trained, not innate, that unseen details compound, and that "beauty is leverage" in a world where most software is good enough. In practice, it steers Claude toward the details users never consciously notice but always feel: timing, easing, focus states, interactions that behave exactly as expected.
 
@@ -163,40 +190,66 @@ suitedFor: |
 ```
 
 ```skill-card
-rank: 5
+rank: 6
+name: ui-ux-pro-max
+title: "UI/UX Pro Max"
+maintainer: "nextlevelbuilder"
+bestFor: "picking a style, palette and fonts fast"
+source: { label: nextlevelbuilder/ui-ux-pro-max-skill, url: "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/tree/main/.claude/skills/ui-ux-pro-max" }
+repoStars: "158.0K"
+installs:
+  count: "487.2K"
+  url: "https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max"
+license:
+  name: "MIT"
+  note: "repository LICENSE"
+focus: "Design system lookup"
+install: "skillpack install github:nextlevelbuilder/ui-ux-pro-max-skill/.claude/skills/ui-ux-pro-max --scope project"
+description: |
+  UI/UX Pro Max is searchable design data that lives in the skill folder. Its SKILL.md counts 80 styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 25 chart types and 23 technology stacks.
+
+  Claude queries that data with a script. `python scripts/search.py "<query>" --design-system` returns a whole visual direction for a product type. The script needs Python 3 and no external dependencies. Because the skill ships Python scripts, the Skillpack CLI flags them as executables during install.
+
+  It works as a lookup library. Pair it with frontend-design for a point of view, or with a review skill.
+suitedFor: |
+  teams starting a new product UI or design system who want concrete options (style, palette, font pair) instead of a blank page.
+```
+
+```skill-card
+rank: 7
 name: impeccable
 title: "Impeccable"
 maintainer: "Paul Bakaus"
 bestFor: "auditing and polishing an existing interface"
 source: { label: pbakaus/impeccable, url: "https://github.com/pbakaus/impeccable/tree/main/.claude/skills/impeccable" }
-repoStars: "81.3K"
+repoStars: "121.3K"
 installs:
-  count: "333.5K"
+  count: "455.7K"
   url: "https://skills.sh/pbakaus/impeccable/impeccable"
 license:
   name: "Apache 2.0"
-  note: "declared in SKILL.md and in the repository; version 4.5.2 at time of writing"
+  note: "declared in SKILL.md and in the repository; version 4.13.1 on December 3, 2026"
 focus: "Audit and polish commands"
 install: "skillpack install github:pbakaus/impeccable/.claude/skills/impeccable --scope project"
 description: |
-  Impeccable is the broadest skill on this list. Its description covers designing, redesigning, critiquing, auditing, polishing, hardening, optimizing, animating and theming frontend interfaces. That spans websites, dashboards, app shells, forms, onboarding and empty states, plus accessibility, performance, responsive behavior, typography, color, motion and UX copy.
+  Impeccable is the broadest skill on this list. Its description covers designing, redesigning, critiquing, auditing, polishing or animating a frontend. That spans websites, landing pages, dashboards, app UI, components and native iOS/Android screens, plus a design system kept in `DESIGN.md`.
 
-  It works as a set of commands. You call it with a verb and a target: `audit`, `critique`, `polish`, `harden`, `bolder`, `quieter`, `typeset`, `colorize`, `distill`, `onboard` and more, as listed in its argument hint. That makes it practical on an existing product. "Audit the settings page", then "polish" it, is a more controlled loop than asking for a redesign. Its stated ambition is "out-of-distribution craft": production-grade code and a clear point of view, rather than safe, measured output.
+  It works as a set of commands. You call it with a verb and a target: `shape`, `audit`, `critique`, `animate`, `bolder`, `colorize`, `delight`, `layout`, `overdrive`, `quieter`, `typeset`, `adapt`, `clarify`, `distill`, `harden`, `onboard`, `optimize`, `polish` and more, as listed in its argument hint. That makes it practical on an existing product. "Audit the settings page", then "polish" it, is a more controlled loop than asking for a redesign. Its stated ambition is "out-of-distribution craft": production-grade code and a clear point of view.
 
-  The skill's source lives in the repository's `skill/` folder as a template. A build generates an installable copy for each agent (.claude, .cursor, .agents, .opencode and others) plus a Claude Code plugin in `plugin/`, and the repository commits those copies so it can be installed straight from GitHub. The command above uses the generated Claude Code copy, `.claude/skills/impeccable`. That copy ships a `scripts/` folder with a launcher that downloads the Impeccable engine binary on first run, so the Skillpack CLI lists those files as executables when you install it.
+  The skill's source lives in the repository's `skill/` folder as a template. A build generates an installable copy for each agent (.claude, .cursor, .agents, .opencode and others) plus a Claude Code plugin in `plugin/`, and the repository commits those copies so it can be installed straight from GitHub. The command above uses the generated Claude Code copy, `.claude/skills/impeccable`. That copy ships a `scripts/` folder with a launcher that downloads the Impeccable engine binary on first run, so the Skillpack CLI lists those files as executables when you install it. The maintainer also ships its own installer, `npx impeccable install`.
 suitedFor: |
   teams with a live product that needs a structured design review and targeted fixes, rather than a blank-page redesign. Its breadth overlaps with frontend-design, so install one of the two as your main design skill.
 ```
 
 ```skill-card
-rank: 6
+rank: 8
 name: webapp-testing
 maintainer: "Anthropic"
 bestFor: "checking the UI in a real browser"
 source: { label: anthropics/skills, url: "https://github.com/anthropics/skills/tree/main/skills/webapp-testing" }
-repoStars: "181.1K"
+repoStars: "203.9K"
 installs:
-  count: "177.8K"
+  count: "221.4K"
   url: "https://skills.sh/anthropics/skills/webapp-testing"
 license:
   name: "Apache 2.0"
@@ -214,14 +267,14 @@ suitedFor: |
 ```
 
 ```skill-card
-rank: 7
+rank: 9
 name: web-artifacts-builder
 maintainer: "Anthropic"
 bestFor: "complex React artifacts in claude.ai"
 source: { label: anthropics/skills, url: "https://github.com/anthropics/skills/tree/main/skills/web-artifacts-builder" }
-repoStars: "181.1K"
+repoStars: "203.9K"
 installs:
-  count: "108.9K"
+  count: "127.1K"
   url: "https://skills.sh/anthropics/skills/web-artifacts-builder"
 license:
   name: "Apache 2.0"
@@ -242,7 +295,7 @@ suitedFor: |
 
 ## Side-by-Side Comparison
 
-Ranked by adoption, with maintainer, license and scope shown for each skill. Data from skills.sh and GitHub, collected October 15, 2026. Stars are for each skill's whole GitHub repository.
+Ranked by adoption, with maintainer, license and scope shown for each skill. Data from skills.sh and GitHub, collected December 3, 2026. Stars are for each skill's whole GitHub repository.
 
 ```skill-comparison
 ```
@@ -278,11 +331,19 @@ rows:
     start: "web-artifacts-builder"
     add: "frontend-design"
     why: "A single-file artifact that doesn't look templated"
+  - useCase: "Marketing site that must not look AI-made"
+    start: "design-taste-frontend"
+    add: "web-design-guidelines"
+    why: "Opinionated build, then a rule-based review"
+  - useCase: "New design system from zero"
+    start: "ui-ux-pro-max"
+    add: "frontend-design"
+    why: "Concrete style and palette options, then a point of view"
 ```
 
 Working on animation or product videos rather than layouts? See [the best Claude Code skills for video and motion design](/blog/best-claude-code-skills-video-motion-design).
 
-## How to install and share these skills with your team
+## Installing and sharing these skills with your team
 
 Each command above installs a public GitHub folder with the Skillpack CLI, without an account. The CLI resolves the branch or tag to an exact commit, shows you the source and any executable files, and asks before copying anything. It never runs package scripts. With `--scope project`, the skill lands in `.agents/skills/`, which OpenCode reads, with managed copies in `.claude/skills/` for Claude Code and `.codex/skills/` for Codex. The exact commit is recorded in `.companion/skills.lock.json`. Commit that lockfile, and `skillpack sync --frozen` gives every teammate and every CI run the same files ([full install guide](/blog/how-to-install-skills-in-claude-code)).
 
@@ -301,7 +362,7 @@ Skillpack is open source (MIT) and self-hostable. The Free plan includes up to 2
 ```faq
 items:
   - question: "What is the best Claude Code skill for frontend design?"
-    answer: "By installs on skills.sh, it's Anthropic's frontend-design, with 988.5K installs on October 15, 2026. It's Apache 2.0 and maintained in anthropics/skills."
+    answer: "By installs on skills.sh, it's Anthropic's frontend-design, with 1.20M installs on December 3, 2026. It's Apache 2.0 and maintained in anthropics/skills."
   - question: "How do I install a Claude Code skill from GitHub?"
     answer: "Run `skillpack install github:owner/repo/path`, for example `skillpack install github:anthropics/skills/skills/frontend-design`. Add `--scope project` to install it in the current repository. You can also copy the skill's folder into `.claude/skills/` by hand."
   - question: "How many design skills should I install?"
@@ -311,7 +372,9 @@ items:
   - question: "How do I keep the same skills across my team?"
     answer: "Pin each skill to an exact commit in a lockfile committed to the repo, and share it through one workspace. See [how to share Claude Code skills with your team](/blog/how-to-share-claude-code-skills-with-your-team)."
   - question: "What licenses do these skills use?"
-    answer: "Six of the seven are Apache 2.0 or MIT. web-design-guidelines declares no license, so check before redistributing it."
+    answer: "Eight of the nine are Apache 2.0 or MIT. web-design-guidelines declares no license, so check before redistributing it."
+  - question: "Taste Skill or UI/UX Pro Max: which one should I install?"
+    answer: "Taste Skill builds and checks whole marketing pages with strong house rules, and it needs Node 22+ plus Chrome, Edge or Chromium. UI/UX Pro Max is a searchable library of styles, palettes and font pairs that Claude queries with a Python script. Pick Taste Skill for a landing page, and UI/UX Pro Max to choose a visual system for a product."
   - question: "Are third-party skills safe to install?"
     answer: "Not automatically. A skill's instructions can make your agent run commands, so read the source first and pin a reviewed commit."
 ```
