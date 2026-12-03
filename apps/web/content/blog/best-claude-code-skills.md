@@ -12,7 +12,7 @@ dataCollected: 2026-11-10
 
 # The Best Claude Code Skills in 2026
 
-The best Claude skills for Claude Code, by installs on skills.sh on November 10, 2026, start with Vercel's **find-skills**, at 4.29M installs. It helps the agent find an existing skill before you write one. Matt Pocock's **grill-me** comes next, then HeyGen's **hyperframes**, 126 installs ahead of Vercel's **agent-browser** in that snapshot. This page ranks nine general-purpose skills, one per repository and one per job, from planning and browser automation to design, video, SEO and testing. Each one comes with a command to install it and share it with your team.
+The best Claude skills for Claude Code, by installs on skills.sh on November 10, 2026, start with Vercel's **find-skills**, at 4.29M installs. It helps the agent find an existing skill before you write one. Matt Pocock's [**grill-me**](/blog/grill-me-skill) comes next, then HeyGen's **hyperframes**, 126 installs ahead of Vercel's **agent-browser** in that snapshot. This page ranks nine general-purpose skills, one per repository and one per job, from planning and browser automation to design, video, SEO and testing. Each one comes with a command to install it and share it with your team.
 
 Disclosure: Skillpack is built by The Vibe Company, the author's company. Skillpack is the open-source CLI used throughout this page to install and share skills. It doesn't rank skills, and it isn't ranked here.
 
