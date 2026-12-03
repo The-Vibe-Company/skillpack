@@ -8,6 +8,7 @@ import {
   BLOG_CONTENT_DIR,
   type BlogPost,
   blogPostAuthor,
+  blogPostLastModified,
   findBlogPost,
   formatBlogDate,
   loadBlogPosts,
@@ -107,6 +108,19 @@ describe("blog post parsing", () => {
     );
   });
 
+  it("requires a revision on or after data collection when data was refreshed after publication", () => {
+    const frontmatter = VALID_FRONTMATTER.replace("2026-10-13", "2026-10-01");
+    const refreshed = `${frontmatter}\ndataCollected: 2026-10-05`;
+    const message = "a-post.md: invalid frontmatter (updated: updated must be set, on or after dataCollected, when data was re-collected after publication)";
+
+    expect(() => parseBlogPost(postSource(refreshed), "a-post.md")).toThrow(message);
+    expect(() => parseBlogPost(postSource(`${refreshed}\nupdated: 2026-10-04`), "a-post.md")).toThrow(message);
+    expect(parseBlogPost(postSource(`${refreshed}\nupdated: 2026-10-05`), "a-post.md").updated).toBe("2026-10-05");
+    expect(parseBlogPost(postSource(`${frontmatter}\ndataCollected: 2026-10-01`), "a-post.md")).toMatchObject({
+      dataCollected: "2026-10-01",
+    });
+  });
+
   it("fails the build when a heading takes a block's fixed anchor", () => {
     const takeaways = "```takeaways\ntitle: Key Takeaways\nitems:\n  - { lead: One., text: Two. }\n```";
     const body = `\n# Title\n\n## Key Takeaways\n\n${takeaways}\n`;
@@ -170,6 +184,14 @@ describe("blog post loading", () => {
     expect(createHash("sha256").update(post?.body ?? "").digest("hex")).toBe(
       "43460535044ebd0e01cbfe1c1b493fafe0a4e3429c44dd31cbb963c453290985",
     );
+  });
+
+  it("keeps every published post's last-modified day on or after its data-collection day", () => {
+    for (const post of loadBlogPosts()) {
+      if (post.dataCollected === undefined) continue;
+
+      expect(blogPostLastModified(post) >= post.dataCollected, `${post.slug}: last-modified day is before dataCollected`).toBe(true);
+    }
   });
 
   it("keeps every published post description between 140 and 160 characters", () => {

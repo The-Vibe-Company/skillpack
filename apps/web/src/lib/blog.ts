@@ -54,6 +54,13 @@ const blogFrontmatterSchema = z
   .refine((frontmatter) => frontmatter.updated === undefined || frontmatter.updated >= frontmatter.date, {
     message: "updated must not be before date",
     path: ["updated"],
+  })
+  // A data refresh after publication needs a revision on or after the collection day.
+  .refine(({ date, dataCollected, updated }) => (
+    dataCollected === undefined || dataCollected <= date || (updated !== undefined && updated >= dataCollected)
+  ), {
+    message: "updated must be set, on or after dataCollected, when data was re-collected after publication",
+    path: ["updated"],
   });
 
 export type BlogPost = z.infer<typeof blogFrontmatterSchema> & {
