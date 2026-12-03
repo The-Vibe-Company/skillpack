@@ -20,7 +20,7 @@ items:
   - lead: "Always-on vs on-demand"
     text: "AGENTS.md and CLAUDE.md are read at the start of a session. A skill's body loads only when it's used (Claude Code docs)."
   - lead: "AGENTS.md is the portable one"
-    text: "It's plain Markdown with no required fields, read by Codex and listed as supported by Cursor, Gemini CLI, Copilot's coding agent and others (agents.md)."
+    text: "It's plain Markdown with no required fields, read by Codex and listed as supported by Cursor, Gemini CLI, [Copilot's coding agent](/blog/github-copilot-skills) and others (agents.md)."
   - lead: "Claude Code reads AGENTS.md only if there is no CLAUDE.md"
     text: "If both exist, Claude reads CLAUDE.md files only, unless you import AGENTS.md or change the Project instructions setting."
   - lead: "A procedure belongs in a skill"

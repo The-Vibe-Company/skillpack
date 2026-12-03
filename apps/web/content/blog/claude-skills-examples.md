@@ -172,7 +172,7 @@ secondary: { label: "How to install skills in Claude Code", href: /blog/how-to-i
 
 The folders were read from public GitHub on November 3, 2026. Install and validate commands ran that day with Skillpack CLI 0.3.5. Claude Code itself was not run on these skills. Trigger behavior is inferred from their descriptions and the [Claude Code skills docs](https://code.claude.com/docs/en/skills).
 
-Install counts move. Treat skills.sh numbers as a discovery signal, not a quality score. Open the folder and read it.
+Install counts move. Treat skills.sh numbers as [a discovery signal, not a quality score](/blog/claude-skills-marketplace). Open the folder and read it.
 
 ## Anti-patterns these examples avoid
 

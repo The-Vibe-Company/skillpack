@@ -161,7 +161,7 @@ secondary: { label: "How to share skills with your team", href: /blog/how-to-sha
 - **Turning every procedure into a subagent.** A subagent starts with no context and has to gather it again, which adds latency. If the task needs back-and-forth or depends on the conversation, a skill is usually faster.
 - **Forking a skill that has no task.** `context: fork` on a style guide returns nothing useful. Keep reference skills inline, or preload them into a subagent.
 - **Long descriptions.** Both skill and subagent descriptions sit in context all the time. Claude Code shows a startup warning when your custom subagents' descriptions pass 15,000 tokens combined. Keep descriptions short and put detail in the body.
-- **Expecting CLAUDE.md everywhere.** Most subagents load your CLAUDE.md files, but the built-in Explore and Plan agents skip them. A forked skill with `agent: Explore` only gets the skill content and the agent's own prompt.
+- **Expecting CLAUDE.md everywhere.** Most subagents load [your CLAUDE.md files](/blog/claude-code-memory), but the built-in Explore and Plan agents skip them. A forked skill with `agent: Explore` only gets the skill content and the agent's own prompt.
 
 ## Sharing skills and subagents with a team
 

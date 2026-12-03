@@ -80,7 +80,7 @@ Do not skip the `preview` line. [GitHub says it plainly](https://docs.github.com
 Two more habits worth stealing:
 
 - Want a version that never moves? Add `--pin` with a tag or commit, and `gh skill update` will leave it alone.
-- Be stingy with `allowed-tools: shell` in the frontmatter. It lets the skill run terminal commands without asking you first. GitHub's own warning: only do it for skills you've read and fully trust.
+- Be stingy with `allowed-tools: shell` in the frontmatter. It lets the skill run terminal commands without asking you first. GitHub's own warning: only do it for [skills you've read and fully trust](/blog/claude-skills-marketplace).
 
 ## Do your Claude Code skills work in Copilot?
 
