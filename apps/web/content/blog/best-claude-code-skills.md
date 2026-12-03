@@ -3,6 +3,7 @@ title: "Best Claude Code Skills in 2026: 9 Ranked by Installs"
 description: "The best Claude skills for Claude Code in 2026, ranked by skills.sh installs: find-skills, grill-me, hyperframes and more, with install commands."
 slug: best-claude-code-skills
 date: 2026-10-22
+updated: 2026-11-10
 tags: ["Claude Code", "Agent Skills", "Skills List"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
