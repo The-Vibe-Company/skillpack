@@ -1,5 +1,5 @@
 ---
-title: "Grill Me Skill: Let Claude Interrogate Your Plan First"
+title: "Grill Me Skill: What It Does and the Yes-to-All Trap"
 description: "The grill me skill makes Claude interview you about your plan before it writes code. Install it, start it with /grill-me, and dodge the yes-to-all trap."
 slug: grill-me-skill
 date: 2026-12-03
@@ -8,9 +8,9 @@ author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Grill Me Skill: Let Claude Interrogate Your Plan First
+# Grill Me Skill: What It Does and the Yes-to-All Trap
 
-The grill me skill is one of Matt Pocock's most popular skills, and it doesn't write a single file. It asks you questions until your plan stops being vague.
+The trap the docs name is saying yes to everything and walking out with a plan the agent wrote and you nodded at. The grill me skill is one of Matt Pocock's most popular skills, and it doesn't write a single file. It asks you questions until your plan stops being vague.
 
 Grill-me lives in the [mattpocock/skills](https://github.com/mattpocock/skills) repo, under an MIT license. It makes your agent interview you about a plan or a design before anyone builds anything. You start it by typing `/grill-me`, and the agent won't reach for it on its own. The questions arrive in numbered rounds, each with a recommended answer you can accept with a plain "yes". One catch: the body of its [SKILL.md file](/blog/what-is-skill-md) is a single line that calls a second skill, `grilling`. Install both.
 
@@ -28,7 +28,7 @@ The session is done when no question is left open. Even then, the agent doesn't 
 
 Nothing lands on disk. Per the docs, the only result is "a clearer version of the idea, in your own head". Grill-me needs no repo, and the subject doesn't have to be code. People use it for business decisions and for writing too.
 
-## Ready to try it on your next feature?
+## What do you need before you type /grill-me?
 
 You need two installs and one sentence about your idea. Here is the pair with the Skillpack CLI, which works without an account:
 
@@ -39,7 +39,7 @@ skillpack install github:mattpocock/skills/skills/productivity/grilling --scope 
 
 For Claude Code, the files go to `.claude/skills/grill-me` and `.claude/skills/grilling`. Skillpack only copies files and never runs package scripts. The pair is also a tidy [example of one skill handing off to another](/blog/claude-skills-examples).
 
-There's an official route too. In Claude Code, `claude plugin install mattpocock-skills@claude-plugins-official` installs Matt Pocock's whole set, and the plugin updates itself. His README warns that installing both the plugin and a copied set gives you every skill twice, so pick one route per agent.
+There's an official route too. In Claude Code, `claude plugin install mattpocock-skills@claude-plugins-official` installs Matt Pocock's whole set, and the plugin updates itself. His README says to pick one install method per agent, the plugin or copied files, not both, because installing both gives you every skill twice.
 
 Now set the table:
 
