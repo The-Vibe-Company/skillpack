@@ -39,7 +39,7 @@ skillpack install github:mattpocock/skills/skills/productivity/grilling --scope 
 
 For Claude Code, the files go to `.claude/skills/grill-me` and `.claude/skills/grilling`. Skillpack only copies files and never runs package scripts. The pair is also a tidy [example of one skill handing off to another](/blog/claude-skills-examples).
 
-There's an official route too. In Claude Code, `claude plugin install mattpocock-skills@claude-plugins-official` installs Matt Pocock's whole set, and the plugin updates itself. His README says to pick one install method per agent, because doubling up gives you every skill twice.
+There's an official route too. In Claude Code, `claude plugin install mattpocock-skills@claude-plugins-official` installs Matt Pocock's whole set, and the plugin updates itself. His README warns that installing both the plugin and a copied set gives you every skill twice, so pick one route per agent.
 
 Now set the table:
 
