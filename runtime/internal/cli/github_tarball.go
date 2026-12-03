@@ -2,6 +2,7 @@ package cli
 
 import (
 	"archive/tar"
+	"bytes"
 	"compress/gzip"
 	"context"
 	"crypto/sha1"
@@ -449,9 +450,6 @@ func (p *githubTarballParser) entry(h *tar.Header, archive io.Reader) error {
 	if !ok {
 		return fail(5, "GitHub tarball contains an unexpected file")
 	}
-	if h.Size != expected.Size {
-		return fail(5, "GitHub tarball file size differs from Git tree")
-	}
 	if err := p.limits.check(h.Size, p.selectedTotal, p.selectedCount); err != nil {
 		return err
 	}
@@ -463,7 +461,14 @@ func (p *githubTarballParser) entry(h *tar.Header, archive io.Reader) error {
 	if _, err := io.ReadFull(archive, data); err != nil {
 		return p.archiveError(err, p.compressed, p.decompressed)
 	}
-	if !githubTarballBlobMatches(data, expected.SHA) {
+	// Codeload tarballs are `git archive` output. Size and SHA from the Trees
+	// API describe the stored blob, which can differ from the archived bytes
+	// when a .gitattributes `text eol=crlf` rule converts LF to CRLF.
+	// On a CRLF match, keep the archived bytes: that is the intended checkout form.
+	if !((githubTarballBlobMatches(data, expected.SHA) && h.Size == expected.Size) || githubTarballCRLFCheckoutMatches(data, expected)) {
+		if h.Size != expected.Size {
+			return fail(5, fmt.Sprintf("GitHub tarball file size differs from Git tree (%s: tarball %d, git %d)", rel, h.Size, expected.Size))
+		}
 		return fail(5, "GitHub tarball file checksum differs from Git tree")
 	}
 	p.files[rel] = data
@@ -587,6 +592,20 @@ func githubTarballBlobMatches(data []byte, expected string) bool {
 	_, _ = h.Write([]byte{0})
 	_, _ = h.Write(data)
 	return strings.EqualFold(fmt.Sprintf("%x", h.Sum(nil)), expected)
+}
+
+// githubTarballCRLFCheckoutMatches reports whether data is the `text eol=crlf`
+// checkout of the expected Git blob. GitHub's codeload archive applies that
+// conversion, so a blob stored with LF is emitted with CRLF and a larger size.
+func githubTarballCRLFCheckoutMatches(data []byte, expected githubTreeEntry) bool {
+	if int64(len(data)) == expected.Size || !bytes.Contains(data, []byte("\r\n")) {
+		return false
+	}
+	normalized := bytes.ReplaceAll(data, []byte("\r\n"), []byte("\n"))
+	if int64(len(normalized)) != expected.Size {
+		return false
+	}
+	return githubTarballBlobMatches(normalized, expected.SHA)
 }
 
 func portablePathKey(name string) string {
