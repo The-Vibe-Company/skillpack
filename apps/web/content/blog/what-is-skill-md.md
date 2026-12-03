@@ -182,7 +182,7 @@ Writing your first skill takes ten minutes. Keeping fifteen skills in sync acros
 - Nobody knows which copy is current, or who changed it.
 - A skill with an API key in plain text sits on someone's laptop.
 
-Public directories such as [skills.sh](https://skills.sh) are great for finding community skills. But your internal skills (your deploy process, your conventions, your runbooks) need what the rest of your internal code gets: versioning, access control and a single source of truth.
+Public directories such as [skills.sh](https://skills.sh) are [great for finding community skills](/blog/claude-skills-marketplace). But your internal skills (your deploy process, your conventions, your runbooks) need what the rest of your internal code gets: versioning, access control and a single source of truth.
 
 ## Version, share and install skills with Skillpack
 

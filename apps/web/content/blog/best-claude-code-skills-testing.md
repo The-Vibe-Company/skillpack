@@ -40,7 +40,7 @@ items:
 
 A Claude Code skill is a folder with a `SKILL.md` file. It holds instructions, and sometimes scripts or reference files, that the agent loads when a task matches the skill's description ([what is SKILL.md](/blog/what-is-skill-md)).
 
-Agents can already write tests. The trouble is what they write by default. They often write the code first and the tests after, mock the very thing under test, or assert whatever the code happens to return. They also say "all tests pass" without running them. The skills below fix that in two ways.
+Agents can already write tests. The trouble is what they write by default. They often write the code first and the tests after, mock the very thing under test, or assert whatever the code happens to return. They also [say "all tests pass" without running them](/blog/claude-code-verify-skill). The skills below fix that in two ways.
 
 **Test-writing skills** give the agent a method. They force a failing test before any production code, decide where tests belong, and list the anti-patterns to avoid. Some are framework references, like the Vitest skill.
 
