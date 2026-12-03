@@ -442,3 +442,73 @@ func TestGitHubTarballRejectsFileAsSelectedRootAndFinalTrailingBytes(t *testing.
 		t.Fatal("final n+EOF trailing bytes accepted", e)
 	}
 }
+
+func TestGitHubTarballAcceptsCRLFCheckoutOfLFBlob(t *testing.T) {
+	skill := []byte("---\nname: review\ndescription: fixture\n---\n")
+	// Stored Git blob uses LF, as Git normalizes `text` files. The codeload
+	// archive applies `text eol=crlf` and emits CRLF, which is also what a
+	// Windows checkout (and cmd.exe) needs.
+	blob := []byte("@echo off\nsetlocal\nexit /b 0\n")
+	archived := bytes.ReplaceAll(blob, []byte("\n"), []byte("\r\n"))
+	if bytes.Equal(blob, archived) || len(archived) != len(blob)+bytes.Count(blob, []byte("\n")) {
+		t.Fatalf("fixture did not produce a CRLF checkout")
+	}
+	root := "repo-" + githubTarballTestCommit
+	expected := githubTarballTestExpected(skill, "100644")
+	expected["scripts"] = githubTreeEntry{Path: "review/scripts", Mode: "040000", Type: "tree", SHA: strings.Repeat("b", 40)}
+	expected["scripts/impeccable.cmd"] = githubTreeEntry{
+		Path: "review/scripts/impeccable.cmd", Mode: "100644", Type: "blob",
+		SHA: githubTestBlobSHA(blob), Size: int64(len(blob)),
+	}
+	archive := githubTarballTestArchive(t,
+		githubTarballTestEntry{name: root, mode: 0755, kind: tar.TypeDir},
+		githubTarballTestEntry{name: root + "/review/SKILL.md", mode: 0644, kind: tar.TypeReg, data: skill},
+		githubTarballTestEntry{name: root + "/review/scripts", mode: 0755, kind: tar.TypeDir},
+		githubTarballTestEntry{name: root + "/review/scripts/impeccable.cmd", mode: 0644, kind: tar.TypeReg, data: archived},
+	)
+	r := githubTarballTestResolver(t, archive, nil)
+	files, _, err := r.downloadTarball(context.Background(), githubSource{Type: "github", Repository: "acme/skills", Path: "review", Commit: githubTarballTestCommit}, expected)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(files["scripts/impeccable.cmd"], archived) {
+		t.Fatalf("installed bytes should keep the archived CRLF form, got %q", files["scripts/impeccable.cmd"])
+	}
+}
+
+func TestGitHubTarballRejectsSizeMismatchThatIsNotCRLFCheckout(t *testing.T) {
+	skill := []byte("---\nname: review\ndescription: fixture\n---\n")
+	blob := []byte("@echo off\nsetlocal\nexit /b 0\n")
+	root := "repo-" + githubTarballTestCommit
+	expected := githubTarballTestExpected(skill, "100644")
+	expected["scripts"] = githubTreeEntry{Path: "review/scripts", Mode: "040000", Type: "tree", SHA: strings.Repeat("b", 40)}
+	expected["scripts/impeccable.cmd"] = githubTreeEntry{
+		Path: "review/scripts/impeccable.cmd", Mode: "100644", Type: "blob",
+		SHA: githubTestBlobSHA(blob), Size: int64(len(blob)),
+	}
+	archive := githubTarballTestArchive(t,
+		githubTarballTestEntry{name: root, mode: 0755, kind: tar.TypeDir},
+		githubTarballTestEntry{name: root + "/review/SKILL.md", mode: 0644, kind: tar.TypeReg, data: skill},
+		githubTarballTestEntry{name: root + "/review/scripts/impeccable.cmd", mode: 0644, kind: tar.TypeReg, data: append(append([]byte{}, blob...), 'x')},
+	)
+	r := githubTarballTestResolver(t, archive, nil)
+	_, _, err := r.downloadTarball(context.Background(), githubSource{Type: "github", Repository: "acme/skills", Path: "review", Commit: githubTarballTestCommit}, expected)
+	if githubCode(err) != 5 || !strings.Contains(err.Error(), "file size differs from Git tree") || !strings.Contains(err.Error(), "scripts/impeccable.cmd") {
+		t.Fatalf("error = %v", err)
+	}
+}
+
+func TestGitHubTarballCRLFCheckoutMatches(t *testing.T) {
+	blob := []byte("a\nb\n")
+	archived := []byte("a\r\nb\r\n")
+	entry := githubTreeEntry{SHA: githubTestBlobSHA(blob), Size: int64(len(blob))}
+	if !githubTarballCRLFCheckoutMatches(archived, entry) {
+		t.Fatal("expected CRLF checkout of the LF blob to match")
+	}
+	if githubTarballCRLFCheckoutMatches(blob, entry) {
+		t.Fatal("identical LF bytes are not a CRLF checkout")
+	}
+	if githubTarballCRLFCheckoutMatches([]byte("a\r\nb\r\nX"), entry) {
+		t.Fatal("CRLF checkout with extra content must not match")
+	}
+}
