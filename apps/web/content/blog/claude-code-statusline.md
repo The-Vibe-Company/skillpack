@@ -10,9 +10,9 @@ authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 
 # Claude Code Statusline: Show What Matters Under the Prompt
 
-The Claude Code statusline is the bar under your prompt, and until you set it up, it shows nothing. Give it five minutes and it tells you which model you're on and how full your context is.
+The Claude Code statusline is that bar under your prompt, and you decide what goes in it. Give it five minutes and it tells you which model you're on and how full your context is.
 
-The status line is a customizable bar at the bottom of Claude Code that runs a shell script you choose. Claude Code hands that script your session data as JSON, a plain text format, and displays whatever the script prints. You don't have to write the script yourself. Type `/statusline` plus what you want in plain words, and Claude Code generates the script and updates your settings. The bar runs locally and doesn't consume API tokens.
+The status line is a customizable bar at the bottom of Claude Code that runs a shell script you choose. Claude Code hands that script your session data as JSON and displays whatever the script prints. You don't have to write the script yourself. Type `/statusline` plus what you want in plain words, and Claude Code generates the script and updates your settings. The bar runs locally and doesn't consume API tokens.
 
 Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Claude Code docs page [Customize your status line](https://code.claude.com/docs/en/statusline) and the [ccstatusline README](https://github.com/sirmalloc/ccstatusline) as they stood on December 4, 2026.
 
