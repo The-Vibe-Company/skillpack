@@ -41,7 +41,7 @@ Start Claude Code in the repo and run these checks in order, all from the [Claud
 | What you see | Likely cause | Go to |
 | :- | :- | :- |
 | Not in `/skills`, `/name` unknown | Wrong folder, file name, or refused name | Causes 1 and 3 |
-| Works on your laptop, "not found" in a cloud session or scheduled task | Personal skill not available in the cloud | Cause 1 |
+| Works on your laptop, missing in a cloud session, "not found" in a cloud scheduled task | Personal skill not available in the cloud | Cause 1 |
 | `/name` works, Claude never picks it alone | Frontmatter didn't parse, or vague description | Causes 2 and 4 |
 | Listed with a "user-only" badge | Model invocation is off | Cause 5 |
 | A different version of the skill runs | Duplicate in another scope | Cause 6 |
