@@ -100,7 +100,7 @@ A style shapes every reply in a session. Skills and hooks are its cousins, with 
 - **Skill:** instructions for one kind of task, loaded when you invoke it or the task matches. See [what SKILL.md is](/blog/what-is-skill-md).
 - **Hook:** something that must happen every time, like formatting after each edit or blocking a command. See [hooks vs skills](/blog/claude-code-hooks-vs-skills).
 
-The docs are blunt about it: an output style is an instruction, not a guarantee. And what Claude should know about your project belongs in [CLAUDE.md](/blog/skill-md-vs-agents-md-vs-claude-md).
+The docs are blunt about it: an output style is an instruction, not a guarantee. And what Claude should know about your project belongs in [CLAUDE.md](/blog/skill-md-vs-agents-md-vs-claude-md). There's another way to change what you see in the terminal: the [Claude Code statusline](/blog/claude-code-statusline), a bar under your prompt that you set up with `/statusline`.
 
 ```faq
 items:

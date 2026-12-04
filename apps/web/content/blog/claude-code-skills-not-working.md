@@ -1,18 +1,19 @@
 ---
-title: "Claude Code Skills Not Working? 8 Causes and Fixes"
-description: "Claude Code skill not loading or never triggering? Check the folder, scope, SKILL.md frontmatter, description, duplicates and Codex or Cursor paths."
+title: "Claude Code Skills Not Working or Not Triggering? Fix It"
+description: "Claude Code skills not working or not triggering? Find which of 8 causes it is: folder, frontmatter, name, description, invocation, duplicates, reloads."
 slug: claude-code-skills-not-working
 date: 2026-11-02
+updated: 2026-12-04
 tags: ["Claude Code", "Agent Skills", "Troubleshooting", "Codex", "Cursor", "Skillpack CLI"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Claude Code skills not working? 8 causes and how to fix each
+# Claude Code Skills Not Working or Not Triggering? Fix It
 
-You wrote or installed a skill, and Claude Code ignores it. Either it never shows up, or it shows up and Claude never uses it. Those are two different problems. Most of the time, one of eight causes is behind it.
+You wrote or installed a skill, and Claude Code ignores it. Run `/skills` first. If your skill isn't listed, it didn't load. Check the folder, the file name, the frontmatter and whether Claude Code refused the name. If it's listed and Claude never uses it, the matching fails. Check the description, the invocation settings and any duplicate copy.
 
-How we checked: the loading rules for Claude Code, Codex and Cursor come from their official docs, read on November 2, 2026. The commands and exit codes come from Skillpack CLI 0.3.5, run the same day in a scratch repo. We didn't run Claude Code, Codex or Cursor for this guide, so anything we say about how they behave comes from their docs rather than from our own runs.
+Those are two different problems. Most of the time, one of eight causes is behind it.
 
 ```takeaways
 title: Key Takeaways
@@ -40,6 +41,7 @@ Start Claude Code in the repo and run these checks in order, all from the [Claud
 | What you see | Likely cause | Go to |
 | :- | :- | :- |
 | Not in `/skills`, `/name` unknown | Wrong folder, file name, or refused name | Causes 1 and 3 |
+| Works on your laptop, "not found" in a cloud session or scheduled task | Personal skill not available in the cloud | Cause 1 |
 | `/name` works, Claude never picks it alone | Frontmatter didn't parse, or vague description | Causes 2 and 4 |
 | Listed with a "user-only" badge | Model invocation is off | Cause 5 |
 | A different version of the skill runs | Duplicate in another scope | Cause 6 |
@@ -59,12 +61,13 @@ The locations Claude Code reads:
 | Nested | `<subdir>/.claude/skills/<skill-name>/SKILL.md` |
 | Plugin | `<plugin>/skills/<skill-name>/SKILL.md`, run as `/plugin-name:skill-name` |
 
-Four common traps:
+Five common traps:
 
-- **The file name.** We tested a folder with a lowercase `skill.md`. `skillpack skills validate` rejected it with `SKILL.md is missing or oversized` (exit 5). Use the exact name `SKILL.md`.
+- **The file name.** `skillpack skills validate` rejected a test folder with a lowercase `skill.md`. The message was `SKILL.md is missing or oversized` (exit 5). Use the exact name `SKILL.md`.
 - **One level too deep.** Unzipping often gives `.claude/skills/deploy/deploy/SKILL.md`. `SKILL.md` must sit directly in the skill folder.
 - **Subdirectories load late.** Claude Code reads `.claude/skills/` in the start directory and every parent up to the repo root. A `.claude/skills/` folder below where you started only loads once Claude reads or edits a file in that subdirectory. Run `/add-dir` with its path to load it sooner (v2.1.257 or later, per the docs).
 - **`.agents/skills` is not a Claude Code location.** Codex and Cursor read it; Claude Code's docs don't list it.
+- **Cloud sessions don't see your home folder.** Per the [Claude Code skills docs](https://code.claude.com/docs/en/skills), Cowork sessions and cloud sessions, including cloud scheduled tasks, don't read `~/.claude/skills/` on your machine. If a skill lives only there, Claude Code reports it as not found when a cloud scheduled task invokes it. Enable the skill for your claude.ai account. For cloud sessions, you can also commit it to the repo's `.claude/skills/`. Desktop scheduled tasks run locally, so they do load it.
 
 New to the format? [What is SKILL.md?](/blog/what-is-skill-md) covers the folder layout.
 
@@ -79,9 +82,9 @@ Two rules from the docs:
 
 The most common YAML error is a colon inside an unquoted value. `description: Use when: the user asks about deploys` is not valid YAML. Wrap the value in quotes.
 
-You can catch most of this before Claude Code sees the file. We broke skill folders on purpose and ran `skillpack skills validate ./<folder> --json` on each:
+You can catch most of this before Claude Code sees the file. Run `skillpack skills validate ./<folder> --json` on the folder. On skill folders broken on purpose, it gave:
 
-| What we broke | Message | Exit code |
+| What was broken | Message | Exit code |
 | :- | :- | :- |
 | No frontmatter at all | `SKILL.md needs YAML frontmatter` | 5 |
 | Blank line before the opening `---` | `SKILL.md needs YAML frontmatter` | 5 |
@@ -91,7 +94,7 @@ You can catch most of this before Claude Code sees the file. We broke skill fold
 | `description` of 1,025 characters | `invalid skill name or description` | 5 |
 | Valid skill | `valid: true` | 0 |
 
-A 1,024-character description passed. Claude Code has its own command for this, `claude plugin validate .claude/skills`, which the docs say finds `SKILL.md` files whose frontmatter doesn't parse (v2.1.233 or later). We didn't run it. To check skills on every pull request, see [how to check agent skills in CI](/blog/how-to-check-agent-skills-in-ci).
+A 1,024-character description passed. Claude Code has its own command for this, `claude plugin validate .claude/skills`, which the docs say finds `SKILL.md` files whose frontmatter doesn't parse (v2.1.233 or later). This guide didn't run it. To check skills on every pull request, see [how to check agent skills in CI](/blog/how-to-check-agent-skills-in-ci).
 
 ## Cause 3: the name is refused or doesn't match
 
@@ -129,6 +132,8 @@ Both tools shorten them:
 - **Claude Code** caps each entry at 1,536 characters (description plus `when_to_use`). With many skills, the listing is trimmed to a budget of 1% of the context window, and the least-used skills lose their descriptions first. Run `/doctor` to see the listing's cost and `/skill-doctor` to find skills you never use.
 - **Codex** keeps the initial skill list to 2% of the context window, or 8,000 characters if it doesn't know the window size. It shortens descriptions first and can drop skills from the list with a warning.
 
+To raise the budget in Claude Code, set `skillListingBudgetFraction` in settings (for example, `0.02` = 2%). To free room, set low-priority skills to `"name-only"` in `skillOverrides`, so they list without a description.
+
 No validator judges wording: `skillpack skills validate` passed `Helps with stuff.` with exit 0. The real test is to ask for the task a few different ways and watch whether the skill fires. [How to create a Claude Code skill](/blog/how-to-create-a-claude-code-skill) walks through that loop.
 
 Also check `paths`. If the frontmatter sets it, Claude Code only activates the skill for matching files inside its current working directory.
@@ -159,9 +164,9 @@ So a project skill you're editing loses to an old copy in your home folder. Syml
 
 Codex and Cursor handle duplicates their own way. Codex doesn't merge two skills with the same name, and both can show up in the selector. Cursor reads `.agents/skills`, `.cursor/skills`, `.claude/skills` and `.codex/skills`, so one skill copied into all of them is found several times. Its docs don't say how it handles that.
 
-To list every copy on a machine, we ran `skillpack doctor` after installing the same skill at project scope and at user scope. It printed each copy with its path, its scope (`user` or `project`) and a status: `verified`, or `modified` for the copy we had edited by hand. Exit code 0. Running the same project install twice did not create a second folder: it reported the previous commit and kept one copy per target.
+To list every copy on a machine, run `skillpack doctor`. In a test with the same skill installed at project scope and at user scope, it printed each copy with its path, its scope (`user` or `project`) and a status: `verified`, or `modified` for the copy edited by hand. Exit code 0. Running the same project install twice did not create a second folder: it reported the previous commit and kept one copy per target.
 
-That `modified` copy is also why a reinstall can fail. After we added a line to `.claude/skills/webapp-testing/SKILL.md`, `skillpack install` stopped with `local customization detected; existing files preserved` (exit 9), even with `--force`. `skillpack sync --frozen` gave exit 9 too. Deleting the edited copy and running `skillpack sync --frozen` restored it from the shared copy (`restored: 1`, exit 0). If the edit was intentional, put it in the source skill and publish a new version instead.
+That `modified` copy is also why a reinstall can fail. With one line added to `.claude/skills/webapp-testing/SKILL.md`, `skillpack install` stopped with `local customization detected; existing files preserved` (exit 9), even with `--force`. `skillpack sync --frozen` gave exit 9 too. Deleting the edited copy and running `skillpack sync --frozen` restored it from the shared copy (`restored: 1`, exit 0). If the edit was intentional, put it in the source skill and publish a new version instead.
 
 ```cta
 title: "One version of each skill, everywhere"
@@ -184,7 +189,7 @@ A skill in `.claude/skills/` works in Claude Code and Cursor, not Codex. One in 
 
 Cursor Cloud Agents add one more trap: per Cursor's docs, they don't get `~/.agents/skills/` or unsynced local skills. Only `~/.cursor/skills/` syncs, and only once you turn that on.
 
-Here's where Skillpack CLI 0.3.5 wrote files in our tests:
+Here's where Skillpack CLI 0.3.5 wrote files in these tests:
 
 - `--scope project --tools claude-code,codex` (dry run): `.claude/skills/`, `.codex/skills/` and a shared copy in `.agents/skills/`, which is the folder Codex reads.
 - `--scope project --tools claude-code`: `.claude/skills/` and `.agents/skills/`.
@@ -214,6 +219,8 @@ Codex detects changes too, and its docs say to restart Codex if an update doesn'
 
 If your team keeps fixing the same skill on different laptops, a free [Skillpack workspace](/login) keeps one published version and installs it everywhere.
 
+Sources: the Claude Code skills docs, re-read on December 4, 2026, the debug guide and the Codex and Cursor docs, read on November 2, 2026, and Skillpack CLI 0.3.5 runs from November 2, 2026.
+
 ```faq
 items:
   - question: "Why is my Claude Code skill not showing up in /skills?"
@@ -230,4 +237,6 @@ items:
     answer: "Run skillpack skills validate on the folder. With CLI 0.3.5 it exited 5 on broken frontmatter, a missing description or an invalid name, and 0 on a valid skill. It doesn't judge whether the description is clear."
   - question: "Does Cursor load Claude Code skills?"
     answer: "Yes. Per Cursor's docs, it also loads .claude/skills/ and ~/.claude/skills/, along with .agents/skills/, .cursor/skills/ and the Codex folders."
+  - question: "Why does Claude stop following my skill partway through a session?"
+    answer: "Claude Code adds the skill's content when the skill is invoked and doesn't re-read the file on later turns. After the conversation is compacted, Claude Code can keep only the start of the skill. Invoke the skill again, and put the key instructions near the top of SKILL.md. A rule that must hold every time belongs in a hook."
 ```
