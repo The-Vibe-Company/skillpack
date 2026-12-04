@@ -1,5 +1,5 @@
 ---
-title: "Claude Code Statusline: Show What Matters Under the Prompt"
+title: "Claude Code Statusline: Set One Up Without a Script"
 description: "Set up a Claude Code statusline: one /statusline sentence or one npx command, a short list of what is worth showing, and the fixes when it stays blank."
 slug: claude-code-statusline
 date: 2026-12-04
@@ -8,9 +8,9 @@ author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Claude Code Statusline: Show What Matters Under the Prompt
+# Claude Code Statusline: Set One Up Without a Script
 
-The Claude Code statusline is that bar under your prompt, and you decide what goes in it. It can tell you which model you're on and how full your context is.
+The Claude Code statusline is that bar under your prompt, and you decide what goes in it. Type `/statusline` plus what you want in plain words, and it can tell you which model you're on and how full your context is.
 
 The status line is a customizable bar at the bottom of Claude Code that runs a shell script you choose. Claude Code hands that script your session data as JSON and displays whatever the script prints. You don't have to write the script yourself. Type `/statusline` plus what you want in plain words, and Claude Code generates the script and updates your settings. The bar runs locally and doesn't consume API tokens.
 
@@ -82,7 +82,7 @@ Seeing `--` or empty values right after you start? Fields may be `null` before t
 
 No. A statusline is a setting that runs a script on your machine. A skill is a folder with a [SKILL.md file](/blog/what-is-skill-md) of instructions that teaches an AI agent one task. Different jobs, and you can have both.
 
-Open Claude Code, type `/statusline` and name your three things. If the bar stays blank, start with the trust dialog. And once your setup has skills worth keeping, remember that Skillpack is a tool to share skills with your whole team. You can [create a free Skillpack workspace](/login) when they're ready to pass around.
+Open Claude Code, type `/statusline` and name what you want to see. If the bar stays blank, start with the trust dialog. And once your setup has skills worth keeping, remember that Skillpack is a tool to share skills with your whole team. You can [create a free Skillpack workspace](/login) when they're ready to pass around.
 
 ```faq
 items:
