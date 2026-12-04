@@ -1,6 +1,6 @@
 ---
 title: "Claude Code Statusline: Show What Matters Under the Prompt"
-description: "Set up a Claude Code statusline in 5 minutes: one /statusline sentence or one npx command, the 3 things worth showing, and the fixes when it stays blank."
+description: "Set up a Claude Code statusline: one /statusline sentence or one npx command, a short list of what is worth showing, and the fixes when it stays blank."
 slug: claude-code-statusline
 date: 2026-12-04
 tags: ["Claude Code", "Statusline", "Tips"]
@@ -10,7 +10,7 @@ authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 
 # Claude Code Statusline: Show What Matters Under the Prompt
 
-The Claude Code statusline is that bar under your prompt, and you decide what goes in it. Give it five minutes and it tells you which model you're on and how full your context is.
+The Claude Code statusline is that bar under your prompt, and you decide what goes in it. It can tell you which model you're on and how full your context is.
 
 The status line is a customizable bar at the bottom of Claude Code that runs a shell script you choose. Claude Code hands that script your session data as JSON and displays whatever the script prints. You don't have to write the script yourself. Type `/statusline` plus what you want in plain words, and Claude Code generates the script and updates your settings. The bar runs locally and doesn't consume API tokens.
 
@@ -24,7 +24,7 @@ There is one trade. With a custom status line, Claude Code stops showing some fo
 
 It also ducks out now and then. The bar temporarily hides during certain moments, including the help menu and permission prompts. If yours vanishes while Claude asks for permission, that's why.
 
-## Want one in 5 minutes?
+## Want one without writing a script?
 
 Type one sentence in Claude Code, or run one command in your terminal. Either way, you write no script yourself.
 
@@ -55,13 +55,13 @@ Save the file. Claude Code reloads settings automatically and runs your script r
 
 ## Which three things are worth showing?
 
-Show the model, the context percentage, and one extra of your choice. Keep the output short, as the docs advise, because the bar has limited width and long output may get truncated.
+A useful pick, not a rule from the docs, is the model, the context percentage, and one extra of your choice. The docs only say to keep the output short, because the bar has limited width and long output may get truncated.
 
 The model name is the easy one. Context is the useful one, and it has a quirk. The status line reports the counts from the last API response, while `/context` adds an estimate for messages added since then. So `/context` can read higher until the next response. The docs point to `used_percentage` as the simplest accurate reading.
 
 The third slot is yours. Git branch is a classic, and it comes from your own script. There's a "Git status with colors" example in the docs to copy. Session cost is tempting, but read the label first. It's an estimate computed on your machine that may differ from your actual bill. It also resets to $0 when `/clear` starts a new session.
 
-Then there's the session name. Stan Girard, who writes this blog, runs between 5 and 25 agents at once per project; at that point a label telling sessions apart stops being decoration. The docs list working across multiple sessions that you need to distinguish among the reasons to set up a status line. The session name field holds the name you set with `--name` or `/rename`, or else the AI-generated session title. If parallel sessions are your thing, [agent teams](/blog/claude-code-agent-teams) are worth a read too.
+Then there's the session name. Stan Girard, who writes this blog, runs between 5 and 25 agents at once per project. The docs list working across multiple sessions that you need to distinguish among the reasons to set up a status line. The session name field holds the name you set with `--name` or `/rename`, or else the AI-generated session title. If parallel sessions are your thing, [agent teams](/blog/claude-code-agent-teams) are worth a read too.
 
 One more field for the curious: the name of your current [output style](/blog/claude-code-output-styles).
 
