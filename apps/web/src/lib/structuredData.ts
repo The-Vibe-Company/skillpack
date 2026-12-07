@@ -12,8 +12,8 @@ const WEBSITE_ID = `${PRODUCTION_SITE_URL}/#website`;
 export const SKILLPACK_GITHUB_URL = "https://github.com/The-Vibe-Company/skillpack";
 
 // Facts about the Skillpack product itself, so they stay pinned to skillpack.app even on
-// self-hosted deployments. Only add properties the product can back up: no ratings and no prices
-// (skillpack.app bills workspaces, so no free offer is claimed), and only the GitHub repository as a profile.
+// self-hosted deployments. Only add properties the product can back up: no ratings, a single free
+// offer (Skillpack is free, matching the home FAQ), and only the GitHub repository as a profile.
 export const HOME_STRUCTURED_DATA: JsonLdDocument = {
   "@context": "https://schema.org",
   "@graph": [
@@ -23,6 +23,7 @@ export const HOME_STRUCTURED_DATA: JsonLdDocument = {
       description: HOME_DESCRIPTION,
       applicationCategory: "DeveloperApplication",
       operatingSystem: "Web",
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
       url: PRODUCTION_SITE_URL,
       publisher: { "@id": ORGANIZATION_ID },
     },

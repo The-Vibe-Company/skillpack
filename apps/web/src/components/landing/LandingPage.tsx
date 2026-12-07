@@ -44,7 +44,7 @@ const COPY = {
   heroTitleMark: "Skills Hub",
   heroTitlePost: " for Claude Code, Codex & OpenCode",
   heroSub:
-    "A private, versioned skills registry for your team. Write and validate SKILL.md packages, share them across your organization, then install an exact version into Claude Code, Codex and OpenCode with one command. Self-host it or use skillpack.app.",
+    "A private, versioned skills registry for your team. Write and validate SKILL.md packages, share them across your organization, then install an exact version into Claude Code, Codex and OpenCode with one command. Self-host it or use skillpack.app. Skillpack is free.",
   ctaPrimary: "Start your library",
   ctaSecondary: "See how it works",
   heroCommand: "skillpack install code-review",

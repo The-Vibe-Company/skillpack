@@ -24,6 +24,10 @@ export const HOME_FAQ: readonly HomeFaqEntry[] = [
     answer: "Yes. Skillpack's source code is on GitHub under the MIT License.",
   },
   {
+    question: "Is Skillpack free?",
+    answer: "Yes. Skillpack is free.",
+  },
+  {
     question: "Can I self-host Skillpack?",
     answer:
       "Yes. Skillpack runs as a Next.js web app, an API, a background worker and a one-shot migration service, backed by PostgreSQL and S3-compatible object storage. The repository includes deployment configs for Railway. If you'd rather not run it yourself, use skillpack.app.",
