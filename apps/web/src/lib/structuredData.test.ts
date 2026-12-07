@@ -40,11 +40,12 @@ describe("home structured data", () => {
     expect(metadata.twitter?.description).toBe(metadata.description);
   });
 
-  it("claims no ratings or prices, and no social profile but the public GitHub repository", () => {
+  it("claims no ratings, one free offer, and no social profile but the public GitHub repository", () => {
     const serialized = JSON.stringify(HOME_STRUCTURED_DATA);
-    for (const property of ["aggregateRating", "review", "offers", "price"]) {
+    for (const property of ["aggregateRating", "review"]) {
       expect(serialized).not.toContain(`"${property}"`);
     }
+    expect(HOME_STRUCTURED_DATA["@graph"][0]).toMatchObject({ offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } });
     const profiles = HOME_STRUCTURED_DATA["@graph"].flatMap((node) => (Array.isArray(node.sameAs) ? node.sameAs : node.sameAs ? [node.sameAs] : []));
     expect(profiles).toEqual(["https://github.com/The-Vibe-Company/skillpack"]);
   });

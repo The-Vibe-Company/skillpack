@@ -20,7 +20,7 @@ describe("FaqSection", () => {
 
     expect(section?.querySelector("h2")?.textContent).toBe("Frequently asked questions");
     expect(HOME_FAQ.length).toBeGreaterThanOrEqual(6);
-    expect(HOME_FAQ.length).toBeLessThanOrEqual(8);
+    expect(HOME_FAQ.length).toBeLessThanOrEqual(9);
     expect(items).toHaveLength(HOME_FAQ.length);
     items.forEach((item, i) => {
       expect(item.querySelector("summary")?.textContent).toBe(HOME_FAQ[i]?.question);
@@ -60,6 +60,6 @@ describe("FaqSection", () => {
     expect(text).toContain("--tools claude-code,codex,opencode");
     expect(text).toContain(".companion/skills.lock.json");
     expect(text).toContain("skillpack sync --frozen");
-    expect(text).not.toMatch(/cursor|npm install|skills install|\bfree\b|soc 2|\biso\b/i);
+    expect(text).not.toMatch(/cursor|npm install|skills install|soc 2|\biso\b/i);
   });
 });
