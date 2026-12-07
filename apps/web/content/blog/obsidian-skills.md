@@ -12,17 +12,15 @@ authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 
 Your agent can write Markdown all day and still fumble an Obsidian note the moment it needs a wikilink or a callout. Obsidian skills are the official fix: a pack that teaches your agent the house rules.
 
-The pack lives at [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills). It holds 7 skills that teach an agent to write Obsidian Markdown, build Bases and Canvas files, and drive the Obsidian CLI, among other jobs. They follow the Agent Skills specification, so they work with any agent that supports skills, Claude Code and Cursor included. You don't need all 7 on day one. The docs don't rank them, so here's an editorial pick: start with `obsidian-markdown` and add the others when you need them.
+The pack lives at [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills). It holds 7 skills, folders of instructions your agent loads for one task: writing Obsidian Markdown, building Bases and Canvas files, driving the Obsidian CLI, among other jobs. They follow the [Agent Skills specification](https://agentskills.io/specification), so they work with any agent that supports skills, Claude Code and Cursor included. You don't need all 7 on day one. The docs don't rank them, so here's an editorial pick: start with `obsidian-markdown` and add the others when you need them.
 
 Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the obsidianmd/obsidian-skills repo (its README and each SKILL.md), the Obsidian Help page [Connectors](https://help.obsidian.md/connectors) and the community plugin page for Claude Code Skills, as they stood on December 7, 2026.
 
 ## What are Obsidian skills, exactly?
 
-They're instructions for your agent, published by Obsidian for its own formats and tools. A skill is a folder with a [SKILL.md file](/blog/what-is-skill-md) of instructions that teaches an AI agent one task.
+They're instructions for your agent, published by Obsidian for its own formats and tools, each one in its own [SKILL.md file](/blog/what-is-skill-md). Obsidian's help center calls them Connectors.
 
-Obsidian's help center calls them Connectors. In its words, they "let you easily give agents access to Obsidian, while keeping total ownership of your data."
-
-Its plugin README says it contains skills only, with no MCP server, hooks, or background processes.
+The pack's [plugin README](https://github.com/obsidianmd/obsidian-skills/blob/main/plugins/obsidian/README.md) says it contains skills only, with no MCP server, hooks, or background processes.
 
 ## Which of the 7 do you actually need?
 
@@ -46,7 +44,7 @@ The editorial pick again: `obsidian-markdown` for everyone, and the other two if
 
 ## Want the whole pack or just one skill?
 
-Both work. Your agent's plugin directory or a single command gets you the whole pack, and the Skillpack CLI installs one skill alone.
+Both work. The plugin routes below give you the whole pack. For just one skill, copy its folder or hand its URL to the Skillpack CLI.
 
 In Claude Code, the whole pack takes two lines in your terminal:
 
@@ -60,31 +58,37 @@ The first line adds the repo as a marketplace, and the second installs the `obsi
 Other agents have their own door:
 
 - **Cursor.** Install Obsidian from the Cursor Marketplace. The guide to [skills in Cursor](/blog/how-to-use-skills-in-cursor) covers the basics.
-- **ChatGPT and Codex.** Add Obsidian from the ChatGPT plugin directory. The README says the plugin works in ChatGPT, Codex and Dots.
+- **ChatGPT and Codex.** Add Obsidian from the ChatGPT plugin directory. The README says the plugin works in both.
 - **Kiro.** Run `kiro-cli powers install obsidian`.
 - **GitHub Copilot, OpenCode and other agents.** Run `npx skills add https://github.com/obsidianmd/obsidian-skills`, which asks which agents to install into. Or copy the folders in `plugins/obsidian/skills/` into your agent's skills folder, such as `~/.copilot/skills/`, the by-hand way to [add skills to Copilot](/blog/github-copilot-skills).
 
-Just want `obsidian-markdown`? The Skillpack CLI takes the skill's folder URL:
+Just want `obsidian-markdown`? Copy its folder from `plugins/obsidian/skills/`. Or use the Skillpack CLI: grab `install.sh` (macOS, Linux) or `install.ps1` (Windows) from the [Skillpack releases](https://github.com/The-Vibe-Company/skillpack/releases), then give it the folder URL:
 
 ```bash
 skillpack install https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-markdown --scope project
 ```
 
-Add `--dry-run` to preview without changing files. The Skillpack team ran that dry run on December 7, 2026. It listed three project targets: `.agents/skills/obsidian-markdown` (shared), `.codex/skills/obsidian-markdown` for Codex and `.claude/skills/obsidian-markdown` for Claude Code. The run pinned the source to a commit and reported no executable files. It also warned that Skillpack has not verified this third-party skill, then added: "Skillpack will only copy files; it will never run package scripts."
+Add `--dry-run` to preview without changing files. The Skillpack team ran that dry run on December 7, 2026. It showed where the skill would land:
+
+- `.agents/skills/obsidian-markdown`, shared
+- `.codex/skills/obsidian-markdown` for Codex
+- `.claude/skills/obsidian-markdown` for Claude Code
+
+It named the exact version it would copy and found no files that run code. It also warned that Skillpack has not verified this third-party skill, and promised: "Skillpack will only copy files; it will never run package scripts."
 
 ## Is the Claude Code Skills plugin the same thing?
 
-No. Claude Code Skills is a separate community plugin listed on community.obsidian.md, and it isn't the official pack.
+No. Similar name, different thing: Claude Code Skills is a separate community plugin listed on [community.obsidian.md](https://community.obsidian.md/plugins/claude-code-skills), and it isn't the official pack.
 
 You highlight text in a note and right-click to pick one of your Claude Code skills. The answer streams into a side panel. The plugin is desktop only. It needs the Claude Code CLI installed and reads skills from `~/.claude/skills/`.
 
 ## Anything to know before pointing it at your vault?
 
-Yes, two things: your notes join the conversation, and a failed CLI command can still exit with status 0.
+Yes, two things the install steps skip: your notes join the conversation, and a failed CLI command can still exit with status 0.
 
-The Connectors page says Obsidian Connectors don't send anything by themselves. When an agent uses them, the notes it reads become part of the conversation, and the AI model you use processes them. Review your agent's privacy policy before you point it at a vault with sensitive notes.
+The Connectors page promises "total ownership of your data" and says Connectors don't send anything by themselves. But when an agent uses them, the notes it reads become part of the conversation, and the AI model you use processes them. Review your agent's privacy policy before you point it at a vault with sensitive notes.
 
-The second one is sneaky. Per the `obsidian-cli` skill, the CLI exits with status 0 even when a command fails. The skill tells the agent to read the output before reporting that a command succeeded. If your agent says "done" a little too fast, ask what the output said.
+The second one is sneaky. Per the [`obsidian-cli` skill](https://github.com/obsidianmd/obsidian-skills/blob/main/plugins/obsidian/skills/obsidian-cli/SKILL.md), the CLI exits with status 0 even when a command fails. The skill tells the agent to read the output before reporting that a command succeeded. If your agent says "done" a little too fast, ask what the output said.
 
 For skills beyond note-taking, browse these [Claude skill examples](/blog/claude-skills-examples).
 
