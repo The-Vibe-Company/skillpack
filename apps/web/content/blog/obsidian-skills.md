@@ -62,7 +62,7 @@ Other agents have their own door:
 - **Kiro.** Run `kiro-cli powers install obsidian`.
 - **GitHub Copilot, OpenCode and other agents.** Run `npx skills add https://github.com/obsidianmd/obsidian-skills`, which asks which agents to install into. Or copy the folders in `plugins/obsidian/skills/` into your agent's skills folder, such as `~/.copilot/skills/`, the by-hand way to [add skills to Copilot](/blog/github-copilot-skills).
 
-Just want `obsidian-markdown`? Copy its folder from `plugins/obsidian/skills/`. Or use the Skillpack CLI: grab `install.sh` (macOS, Linux) or `install.ps1` (Windows) from the [Skillpack releases](https://github.com/The-Vibe-Company/skillpack/releases), then give it the folder URL:
+Just want `obsidian-markdown`? Copy its folder from `plugins/obsidian/skills/`. Or use the Skillpack CLI: grab `install.sh` (macOS, Linux) or `install.ps1` (Windows) from the [Skillpack releases](https://github.com/The-Vibe-Company/skillpack/releases) to install it, then give the CLI the folder URL:
 
 ```bash
 skillpack install https://github.com/obsidianmd/obsidian-skills/tree/main/plugins/obsidian/skills/obsidian-markdown --scope project
@@ -84,9 +84,9 @@ You highlight text in a note and right-click to pick one of your Claude Code ski
 
 ## Anything to know before pointing it at your vault?
 
-Yes, two things the install steps skip: your notes join the conversation, and a failed CLI command can still exit with status 0.
+Yes, two things the install steps don't mention: your notes join the conversation, and a failed CLI command can still exit with status 0.
 
-The Connectors page promises "total ownership of your data" and says Connectors don't send anything by themselves. But when an agent uses them, the notes it reads become part of the conversation, and the AI model you use processes them. Review your agent's privacy policy before you point it at a vault with sensitive notes.
+The Connectors page says you keep "total ownership of your data" and that Connectors don't send anything by themselves. But when an agent uses them, the notes it reads become part of the conversation, and the AI model you use processes them. Review your agent's privacy policy before you point it at a vault with sensitive notes.
 
 The second one is sneaky. Per the [`obsidian-cli` skill](https://github.com/obsidianmd/obsidian-skills/blob/main/plugins/obsidian/skills/obsidian-cli/SKILL.md), the CLI exits with status 0 even when a command fails. The skill tells the agent to read the output before reporting that a command succeeded. If your agent says "done" a little too fast, ask what the output said.
 
