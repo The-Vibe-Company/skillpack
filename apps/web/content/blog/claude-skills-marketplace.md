@@ -37,7 +37,7 @@ On the web, [Claude Marketplace](https://claude.com/marketplace/plugins) shows t
 
 The rest are independent sites and GitHub repos. They're handy for discovery, and Anthropic's docs say it doesn't review third-party marketplaces.
 
-Many popular plugins aren't in any Anthropic marketplace. You add those from their authors' own repos, as in the table's last row.
+Many popular plugins aren't in any Anthropic marketplace. You add those from their authors' own repos, as in the table's last row. The official [Obsidian skills](/blog/obsidian-skills) pack works that way: its repo is its own marketplace.
 
 Then come the directories. skills.sh calls itself "The Agent Skills Directory". It has a leaderboard, and its [Audits page](https://skills.sh/audits) combines security audit results from Gen Agent Trust Hub, Socket, and Snyk.
 
