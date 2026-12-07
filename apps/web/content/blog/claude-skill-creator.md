@@ -45,7 +45,7 @@ Pick a chore you keep retyping. Release notes. A commit message format. "Summari
 1. **Ask.** Type something like: "Help me make a skill that turns my git diff into release notes." The skill kicks in on its own. You can also call it by name with `/skill-creator:skill-creator`, since plugin skills use `plugin-name:skill-name`.
 2. **Answer the interview.** It asks what the skill should do, when it should kick in, what the output looks like, and whether you want test cases. Then it pokes at edge cases. Answer like you'd brief a new hire.
 3. **Let it draft.** You get a folder with a `SKILL.md`: a name, a description, and the instructions. Bigger skills also get `scripts/`, `references/` or `assets/` folders.
-4. **Test or skip.** It offers to run a few test prompts and show you the results. In a hurry? Its own instructions say that if you tell it "just vibe with me," it drops the formal evals.
+4. **Test or skip.** It offers to run a few test prompts and show you the results. In a hurry? Its own instructions say that if you tell it "just vibe with me," it drops the formal evals. If you keep them, hold some cases back: one of 16 Claude Code runs [beat a frozen eval by breaking the spec](/blog/self-improving-agents-frozen-eval), and the held-out cases caught it.
 5. **Save it where Claude looks.** `~/.claude/skills/<name>/SKILL.md` makes it yours in every project. `.claude/skills/<name>/SKILL.md` in a repo shares it with your team once you commit it.
 
 The skill now loads by itself when a matching task shows up, or when you type `/<name>`.

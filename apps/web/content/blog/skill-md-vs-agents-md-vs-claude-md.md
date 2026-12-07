@@ -96,7 +96,7 @@ Ask two questions about each line you're about to write.
 | `pnpm test` runs the unit tests | `AGENTS.md` / `CLAUDE.md` |
 | Use 2-space indentation | `AGENTS.md` / `CLAUDE.md` |
 | API handlers live in `src/api/handlers/` | `AGENTS.md` / `CLAUDE.md` |
-| Use plan mode for changes under `src/billing/` | `CLAUDE.md` (Claude-specific) |
+| [Use plan mode](/blog/claude-code-plan-mode) for changes under `src/billing/` | `CLAUDE.md` (Claude-specific) |
 | Ten steps to ship a release | `SKILL.md` |
 | Review checklist for a pull request | `SKILL.md` |
 | Rules that apply only to `src/api/**/*.ts` | Path-scoped rule in `.claude/rules/` |
