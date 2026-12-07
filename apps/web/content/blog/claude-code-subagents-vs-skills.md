@@ -102,7 +102,7 @@ Use a subagent when:
 - the job is self-contained and a summary is enough, such as "find every call site of this function";
 - you want to run research in parallel, or route routine work to a cheaper model.
 
-If the job needs your conversation history, a regular subagent won't cut it. The docs point to forking the conversation instead, which hands the subagent everything discussed so far.
+If the job needs your conversation history, a regular subagent won't cut it. The docs point to forking the conversation instead, which hands the subagent everything discussed so far. For more parallel work than one subagent can take, [Claude Code agent teams](/blog/claude-code-agent-teams) covers what a team is and when one session or a subagent is enough.
 
 ## Using skills and subagents together
 
