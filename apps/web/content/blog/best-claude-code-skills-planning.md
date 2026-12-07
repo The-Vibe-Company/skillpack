@@ -39,7 +39,7 @@ items:
 
 A Claude Code skill is a folder with a `SKILL.md` file. It holds instructions, and sometimes scripts or reference files, that the agent loads when a task matches the skill's description ([what is SKILL.md](/blog/what-is-skill-md)).
 
-Claude Code already has a plan mode. What it lacks is a method. Left alone, an agent tends to guess what you meant, fill the gaps with its own assumptions, and start writing code early. The skills below slow that down.
+[Claude Code already has a plan mode](/blog/claude-code-plan-mode). What it lacks is a method. Left alone, an agent tends to guess what you meant, fill the gaps with its own assumptions, and start writing code early. The skills below slow that down.
 
 **Interview skills** make the agent ask before it builds. They work through open decisions one round at a time and keep going until nothing is left assumed.
 
