@@ -14,7 +14,7 @@ Your agent can write Markdown all day and still fumble an Obsidian note the mome
 
 The pack lives at [obsidianmd/obsidian-skills](https://github.com/obsidianmd/obsidian-skills). It holds 7 skills that teach an agent to write Obsidian Markdown, build Bases and Canvas files, and drive the Obsidian CLI, among other jobs. They follow the Agent Skills specification, so they work with any agent that supports skills, Claude Code and Cursor included. You don't need all 7 on day one. The docs don't rank them, so here's an editorial pick: start with `obsidian-markdown` and add the others when you need them.
 
-Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the obsidianmd/obsidian-skills repo (its README and each SKILL.md) and the Obsidian Help page [Connectors](https://help.obsidian.md/connectors) as they stood on December 7, 2026.
+Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the obsidianmd/obsidian-skills repo (its README and each SKILL.md), the Obsidian Help page [Connectors](https://help.obsidian.md/connectors) and the community plugin page for Claude Code Skills, as they stood on December 7, 2026.
 
 ## What are Obsidian skills, exactly?
 
@@ -80,7 +80,7 @@ You highlight text in a note and right-click to pick one of your Claude Code ski
 
 ## Anything to know before pointing it at your vault?
 
-Yes, two things: your notes join the conversation, and the CLI can fail without saying so.
+Yes, two things: your notes join the conversation, and a failed CLI command can still exit with status 0.
 
 The Connectors page says Obsidian Connectors don't send anything by themselves. When an agent uses them, the notes it reads become part of the conversation, and the AI model you use processes them. Review your agent's privacy policy before you point it at a vault with sensitive notes.
 
