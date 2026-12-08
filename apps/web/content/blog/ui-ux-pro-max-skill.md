@@ -22,7 +22,7 @@ It gives your agent a catalog to search and a priority list. The catalog covers 
 
 The priority list sits in the skill's [SKILL.md file](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md), the instruction file the agent reads. New to the [SKILL.md format](/blog/what-is-skill-md)? Start there. The file ranks its rule categories. Accessibility and touch come first, both marked critical. Charts and data come last. The checks get concrete: no emoji as icons, no removing focus rings.
 
-The same file names work to skip, such as pure backend logic or database design, unless the task changes how something "looks, feels, moves, or is interacted with".
+The same file also lists work to skip, such as pure backend logic or database design, unless the task changes how something "looks, feels, moves, or is interacted with".
 
 ## What happens before your agent designs anything?
 
@@ -76,7 +76,7 @@ Skill staying quiet when you ask for UI work? Name it. One README prompt opens w
 
 No. frontend-design is Anthropic's design skill, and UI UX Pro Max is a library your agent looks things up in.
 
-The UI UX Pro Max docs don't compare the two, so this part is editorial. Skillpack's roundup of [frontend design skills for Claude Code](/blog/best-claude-code-skills-frontend-design) says of UI UX Pro Max: "It works as a lookup library. Pair it with frontend-design for a point of view, or with a review skill." The wider shortlist is in the [best Claude Code skills](/blog/best-claude-code-skills).
+The UI UX Pro Max docs don't compare the two, so this part is editorial. Skillpack's roundup of [frontend design skills for Claude Code](/blog/best-claude-code-skills-frontend-design) says of UI UX Pro Max: "It works as a lookup library. Pair it with frontend-design for a point of view, or with a review skill." For a wider shortlist, see the [best Claude Code skills](/blog/best-claude-code-skills) list.
 
 Back to that SaaS landing page. Install the skill, send the same prompt, and watch whether your agent runs the search before it writes code. Once your setup has skills worth keeping, you can [create a free Skillpack workspace](/login) and pass them around your team.
 
