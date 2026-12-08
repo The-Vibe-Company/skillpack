@@ -1,5 +1,5 @@
 ---
-title: "Best Claude Code Skills in 2026: 9 Claude Skills Ranked"
+title: "Best Claude Code Skills in 2026: 9 Claude Skills by Installs"
 description: "The best Claude Code skills in 2026, ranked by skills.sh installs: find-skills, agent-browser, hyperframes, grill-me and more, plus where to find Claude skills."
 slug: best-claude-code-skills
 date: 2026-10-22
@@ -11,9 +11,9 @@ layout: ranking
 dataCollected: 2026-12-08
 ---
 
-# Best Claude Code Skills in 2026: 9 Claude Skills Ranked
+# Best Claude Code Skills in 2026: 9 Claude Skills by Installs
 
-The best Claude Code skills, by all-time installs on skills.sh on December 8, 2026, start with Vercel's **find-skills** at 4.73M installs. Next come Vercel's **agent-browser**, HeyGen's **hyperframes**, Matt Pocock's [**grill-me**](/blog/grill-me-skill) and Anthropic's **frontend-design**. This page ranks nine general-purpose Claude skills, one per repository and one per job. Each has an install command.
+The best Claude Code skills, by all-time installs on skills.sh on December 8, 2026, start with Vercel's **find-skills** at 4.73M, then **agent-browser**, **hyperframes**, [**grill-me**](/blog/grill-me-skill) and **frontend-design**. Installs show adoption, not quality: two skills above 1.7M installs are left out because their repositories have about 55 stars. Each entry comes from reading the skill's SKILL.md.
 
 find-skills helps the agent find an existing skill before you write one. The nine cover jobs from planning and browser automation to design, video, SEO and testing. The same command can share a skill with your team.
 
@@ -42,7 +42,7 @@ items:
 
 ## A Claude Code skill packages instructions in one folder
 
-A Claude Code skill is a folder with a `SKILL.md` file. It holds instructions, and sometimes scripts or reference files. Claude Code only sees each skill's name and description at first, and loads the rest when a task matches ([what is SKILL.md](/blog/what-is-skill-md)). A skill teaches the agent how to do a job. An MCP server gives it access to a system ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). None of the nine skills below needs an MCP server. Claude Code also ships bundled skills such as `/code-review`, `/debug`, `/batch` and `/loop`. You install the nine below yourself.
+A Claude Code skill is a folder with a `SKILL.md` file. It holds instructions, and sometimes scripts or reference files. Claude Code only sees each skill's name and description at first, and loads the rest when a task matches ([what is SKILL.md](/blog/what-is-skill-md)). A skill teaches the agent how to do a job. An MCP server gives it access to a system ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). None of the nine skills below needs an MCP server. Claude Code also ships bundled skills such as `/code-review`, `/debug`, `/batch` and `/loop`, per [the Claude Code docs](https://code.claude.com/docs/en/skills). You install the nine below yourself.
 
 ## Best Claude skills vs best Claude Code skills
 
@@ -64,7 +64,7 @@ The list starts from the all-time leaderboard on [skills.sh](https://skills.sh),
 4. **Believable numbers.** This filter drops skills whose installs don't match their repository, and skill copies published under several accounts.
 5. **Installs with one command.** The Skillpack CLI installed every skill below from its GitHub folder.
 
-**What this list does not test.** Each skill below went through a Skillpack CLI install and a read of its SKILL.md. None was benchmarked on a fixed task set, so these install counts show adoption, not quality.
+**What this list does not test.** Each skill below went through a Skillpack CLI install and a read of its SKILL.md. The nine SKILL.md files were read on December 8, 2026. None was benchmarked on a fixed task set, so these install counts show adoption, not quality.
 
 Adoption then sets the order. Skill, installs, repo stars, license and focus are shown for each entry below, so you can weigh them yourself. Skillpack isn't ranked; it appears only in the install commands.
 
@@ -345,20 +345,6 @@ rows:
     why: "Start here, then open the [marketing and SEO ranking](/blog/best-claude-code-skills-marketing-seo) for GEO, AEO and audit alternatives"
 ```
 
-## Where to find and install Claude Code skills
-
-Start inside Claude Code. It installs plugins, and a plugin adds its skills. Run `/plugin` and the panel opens on the Discover tab. Anthropic's official marketplace, `claude-plugins-official`, is added automatically the first time you start an interactive session. Install from it with `/plugin install <name>@claude-plugins-official`. On [claude.com/marketplace](https://claude.com/marketplace), a Claude Code button copies the install command. A plugin can run hooks and MCP servers, so read its details pane before you install.
-
-The anthropics/skills repository is a marketplace too. Add it with `/plugin marketplace add anthropics/skills`, then run `/plugin install document-skills@anthropic-agent-skills` or `/plugin install example-skills@anthropic-agent-skills`.
-
-For discovery, try a directory:
-
-- [skills.sh](https://skills.sh) is the open directory whose all-time install leaderboard this page uses.
-- [SkillsMP](https://skillsmp.com) describes itself as a search over 4.5M+ public SKILL.md skills.
-- Curated GitHub lists also help, such as [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), at 81.2K stars on December 8, 2026.
-
-Whichever you pick, read the source repository before installing. Any public skill folder on GitHub also installs with the Skillpack CLI (`skillpack install github:owner/repo/path`), pinned to a commit. The [Claude skills marketplace guide](/blog/claude-skills-marketplace) covers the check to run first.
-
 ## Install and share them with one command
 
 Each command above installs a public GitHub folder with the Skillpack CLI, without an account. The CLI resolves the branch to an exact commit and shows you the source and any executable files. It asks before copying anything, and it never runs package scripts. With `--scope project`, the skill lands in `.agents/skills/`, which OpenCode reads, with managed copies in `.claude/skills/` for Claude Code and `.codex/skills/` for Codex. The commit goes into `.companion/skills.lock.json`. Commit that lockfile, and `skillpack sync --frozen` gives every teammate and every CI run the same files ([full install guide](/blog/how-to-install-skills-in-claude-code)).
@@ -374,6 +360,20 @@ skillpack install github:mattpocock/skills/skills/productivity/grill-me --scope 
 ```
 
 For more SEO and marketing skills, see [best Claude Code skills for marketing and SEO](/blog/best-claude-code-skills-marketing-seo). Can't find a skill for your job? [Write your own](/blog/how-to-create-a-claude-code-skill). Skillpack is open source under the MIT license, and its README describes it as self-hostable.
+
+## Where to find and install Claude Code skills
+
+These nine are a snapshot of one leaderboard. To look beyond them, start inside Claude Code. Per [Claude Code's plugin docs](https://code.claude.com/docs/en/plugins/install), it installs plugins, and a plugin adds its skills. Run `/plugin` and the panel opens on the Discover tab. Anthropic's official marketplace, `claude-plugins-official`, is added automatically the first time you start an interactive session. Install from it with `/plugin install <name>@claude-plugins-official`. On [claude.com/marketplace](https://claude.com/marketplace), a Claude Code button copies the install command. A plugin can run hooks and MCP servers, so read its details pane before you install.
+
+The anthropics/skills repository is a marketplace too. Add it with `/plugin marketplace add anthropics/skills`, then run `/plugin install document-skills@anthropic-agent-skills` or `/plugin install example-skills@anthropic-agent-skills`.
+
+For discovery, try a directory:
+
+- [skills.sh](https://skills.sh) is the open directory whose all-time install leaderboard this page uses.
+- [SkillsMP](https://skillsmp.com) describes itself as a search over 4.5M+ public SKILL.md skills.
+- Curated GitHub lists also help, such as [ComposioHQ/awesome-claude-skills](https://github.com/ComposioHQ/awesome-claude-skills), at 81.2K stars on December 8, 2026.
+
+Whichever you pick, read the source repository before installing. Any public skill folder on GitHub also installs with the Skillpack CLI (`skillpack install github:owner/repo/path`), pinned to a commit. The [Claude skills marketplace guide](/blog/claude-skills-marketplace) covers the check to run first.
 
 ## FAQ
 
