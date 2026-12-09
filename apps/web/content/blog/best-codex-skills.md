@@ -1,18 +1,21 @@
 ---
-title: "Best Codex Skills in 2026: Ranked by Real Installs"
-description: "The best Codex skills on November 12, 2026, ranked by skills.sh installs: 8 picks, what each one needs, and how to pin them so your team runs one version."
+title: "Best Codex Skills in 2026: 8 Codex Skills Ranked"
+description: "The best Codex skills in December 2026, ranked by skills.sh installs: 8 picks, how to add skills to Codex, and how to pin them so your team runs one version."
 slug: best-codex-skills
 date: 2026-11-12
+updated: 2026-12-09
 tags: ["Codex", "Agent Skills", "OpenAI", "Superpowers", "Skillpack CLI"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 layout: ranking
-dataCollected: 2026-11-12
+dataCollected: 2026-12-09
 ---
 
-# Best Codex Skills in 2026
+# Best Codex Skills in 2026: 8 Codex Skills Ranked
 
-The best Codex skills on November 12, 2026 start with two from a community repository, Jesse Vincent's obra/superpowers: brainstorming (425.9K installs on skills.sh) and systematic-debugging (329.9K). The next six come from OpenAI's own catalog, openai/skills, led by security-best-practices (12.4K) and gh-fix-ci (11.9K). That catalog's [README](https://github.com/openai/skills#readme) now begins with a warning: "This repository is deprecated." So six of the eight skills on this page live in a repository whose own README sends you elsewhere. And the install counts beside them cover every agent, Codex or otherwise.
+The best Codex skills on December 9, 2026 are brainstorming (460.4K installs on skills.sh) and systematic-debugging (368.3K) from Jesse Vincent's obra/superpowers. Six from OpenAI's own catalog, openai/skills, follow, led by security-best-practices (14.5K) and gh-fix-ci (12.6K). To add one to Codex, put its folder in `.agents/skills` at your repo root, or run the command on its card.
+
+That catalog's [README](https://github.com/openai/skills#readme) now begins with a warning: "This repository is deprecated." So six of the eight skills on this page live in a repository whose own README sends you elsewhere. And the install counts beside them cover every agent, Codex or otherwise.
 
 ```takeaways
 title: Key Takeaways
@@ -33,31 +36,31 @@ items:
 
 The Codex docs define a skill as "a directory with a `SKILL.md` file plus optional scripts and references", and that file must include a `name` and a `description`. Codex starts with each skill's name, description and file path, then loads the full instructions when it decides to use the skill. You can also call one yourself. In the Codex CLI or the IDE extension, type `$` to mention it.
 
-In a repository, Codex [scans `.agents/skills`](https://developers.openai.com/codex/skills#where-codex-loads-local-skills) in every directory from where you launched it up to the repository root. The guide on [how to use skills in Codex](/blog/how-to-use-skills-in-codex) covers the personal, admin and system locations. For this ranking, one folder matters: `.agents/skills` at the root of your repo, which the docs describe as the place for skills "relevant to everyone using the repository". Before you add anything to it, check what Codex already gave you.
+In a repository, Codex [scans `.agents/skills`](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills) in every directory from where you launched it up to the repository root. The guide on [how to use skills in Codex](/blog/how-to-use-skills-in-codex) covers the personal, admin and system locations. For this ranking, one folder matters: `.agents/skills` at the root of your repo, which the docs describe as the place for skills "relevant to everyone using the repository". Before you add anything to it, check what Codex already gave you.
 
 ## Codex already ships skill-creator and skill-installer
 
-The Codex docs list a system location, "Bundled with Codex by OpenAI", which "Includes `skill-creator` and `skill-installer`" and is "Enabled by default." The openai/skills README adds that skills in its `.system` folder "are automatically installed in the latest version of Codex". On November 12, 2026 that folder held five: imagegen, openai-docs, plugin-creator, skill-creator and skill-installer.
+The Codex docs list a system location, "Bundled with Codex by OpenAI", which "Includes `skill-creator` and `skill-installer`" and is "Enabled by default." The openai/skills README adds that skills in its `.system` folder "are automatically installed in the latest version of Codex". On December 9, 2026 that folder held five: imagegen, openai-docs, plugin-creator, skill-creator and skill-installer.
 
-This list ranks none of the five, because you already have them. For reference, skills.sh shows 6.9K installs for openai-docs, 6.2K for imagegen, 5.2K for skill-creator, 3.9K for skill-installer and 2.7K for plugin-creator.
+This list ranks none of the five, because you already have them. For reference, skills.sh shows 8.1K installs for openai-docs, 7.2K for imagegen, 5.5K for skill-creator, 4.2K for skill-installer and 3.0K for plugin-creator.
 
 Three of them have one specific job each. openai-docs answers from the official OpenAI developer docs, with citations. imagegen generates or edits raster images. plugin-creator scaffolds a plugin directory with its `.codex-plugin/plugin.json`. The other two shape everything else on this page.
 
 skill-installer fetches OpenAI's curated skills by name. The README's example is `$skill-installer gh-address-comments`. Its `SKILL.md` says it installs into `$CODEX_HOME/skills/<skill-name>`, which defaults to `~/.codex/skills`. That's a folder in your home directory, outside the repository your teammates clone. It's the reason the commands on this page write into the repo instead.
 
-skill-creator is where your own skill starts. Type `$skill-creator` and, in the words of [the docs](https://developers.openai.com/codex/skills#create-a-skill), "The creator asks what the skill does, when it should trigger, and whether it should stay instruction-only or include scripts." Instruction-only is the default. Its `SKILL.md` lays out six steps, from concrete examples to a validation script that checks the frontmatter format, the required fields and the naming rules. For a longer walkthrough of writing a `SKILL.md`, see [how to create a skill](/blog/how-to-create-a-claude-code-skill).
+skill-creator is where your own skill starts. Type `$skill-creator` and, in the words of [the docs](https://learn.chatgpt.com/docs/build-skills#create-a-skill), "The creator asks what the skill does, when it should trigger, and whether it should stay instruction-only or include scripts." Instruction-only is the default. Its `SKILL.md` lays out six steps, from concrete examples to a validation script that checks the frontmatter format, the required fields and the naming rules. For a longer walkthrough of writing a `SKILL.md`, see [how to create a skill](/blog/how-to-create-a-claude-code-skill).
 
 So Codex hands you the tools to fetch and to write skills. Which ones to fetch is the open question, and it needs a rule.
 
 ## Installs set the order, and they count every agent
 
-The pool is what OpenAI itself distributes for Codex, which means two catalogs. The older one is openai/skills, deprecated in its README but not archived. The current one is openai/plugins, with 536 `SKILL.md` files. It includes a superpowers plugin whose manifest names Jesse Vincent as author and github.com/obra/superpowers as its homepage. That's how a community repository ends up at the top of a list drawn from OpenAI's catalogs.
+The pool is what OpenAI itself distributes for Codex, which means two catalogs. The older one is openai/skills, deprecated in its README but not archived. The current one is openai/plugins, with 541 `SKILL.md` files. It includes a superpowers plugin whose manifest names Jesse Vincent as author and github.com/obra/superpowers as its homepage. That's how a community repository ends up at the top of a list drawn from OpenAI's catalogs.
 
 From that pool, this list keeps skills for general software work. It drops anything that needs an account with a third-party product such as Linear, Figma or Sentry. It drops anything tied to one framework or platform, and domain packs such as life sciences or investing. Each job gets one skill. No repository gets more than two, because without that cap four more superpowers skills would sit above every openai/skills entry on this page.
 
-What remains is ordered by the install count on each skill's skills.sh page, read on November 12, 2026. Know what that number measures. The [skills.sh FAQ](https://skills.sh/docs/faq) says the leaderboard "is powered by anonymous telemetry data from the skills CLI". So a count means installs made with that CLI, for any agent. No Codex-only split exists on the page. Stars are coarser still. skills.sh shows the star count of the whole repository, which is why the six openai/skills entries share the same 28.7K.
+What remains is ordered by the install count on each skill's skills.sh page, read on December 9, 2026. Know what that number measures. The [skills.sh FAQ](https://skills.sh/docs/faq) says the leaderboard "is powered by anonymous telemetry data from the skills CLI". So a count means installs made with that CLI, for any agent. No Codex-only split exists on the page. Stars are coarser still. skills.sh shows the star count of the whole repository, which is why the six openai/skills entries share the same 29.4K.
 
-The author ran every install command on this page through a Skillpack CLI 0.3.5 dry run that same day, and each one exited with code 0. The research did not include running Codex itself, so each card describes what the skill's `SKILL.md` says today. Disclosure: Skillpack is built by The Vibe Company, the author's company. Skillpack is not ranked and only appears as the install command.
+The author ran every install command on this page through a Skillpack CLI 0.3.5 dry run on December 9, 2026, and each one exited with code 0. The research did not include running Codex itself, so each card describes what the skill's `SKILL.md` says today. Disclosure: Skillpack is built by The Vibe Company, the author's company. Skillpack is not ranked and only appears as the install command.
 
 ## The best Codex skills, ranked by skills.sh installs
 
@@ -69,9 +72,9 @@ name: brainstorming
 maintainer: "Jesse Vincent (obra)"
 bestFor: "Settling the design before Codex writes any code"
 source: { label: obra/superpowers, url: "https://github.com/obra/superpowers/tree/main/skills/brainstorming" }
-repoStars: "316.3K"
+repoStars: "335.0K"
 installs:
-  count: "425.9K"
+  count: "460.4K"
   url: "https://skills.sh/obra/superpowers/brainstorming"
 license:
   name: "MIT"
@@ -92,9 +95,9 @@ name: systematic-debugging
 maintainer: "Jesse Vincent (obra)"
 bestFor: "Finding the root cause before any fix"
 source: { label: obra/superpowers, url: "https://github.com/obra/superpowers/tree/main/skills/systematic-debugging" }
-repoStars: "316.3K"
+repoStars: "335.0K"
 installs:
-  count: "329.9K"
+  count: "368.3K"
   url: "https://skills.sh/obra/superpowers/systematic-debugging"
 license:
   name: "MIT"
@@ -109,7 +112,7 @@ suitedFor: |
   Any bug, test failure or unexpected behavior, per its description. Limit: the implementation phase calls on two other superpowers skills, `test-driven-development` and `verification-before-completion`, and this command installs neither.
 ```
 
-After rank 2 the counts fall from 329.9K to 12.4K, and the source changes with them. skills.sh doesn't split installs by agent, so the gap shows how widely superpowers is installed across agents, not how often Codex users pick it. Ranks 3 to 8 are OpenAI's own skills from openai/skills, each with an Apache 2.0 `LICENSE.txt` in its folder.
+After rank 2 the counts fall from 368.3K to 14.5K, and the source changes with them. skills.sh doesn't split installs by agent, so the gap shows how widely superpowers is installed across agents, not how often Codex users pick it. Ranks 3 to 8 are OpenAI's own skills from openai/skills, each with an Apache 2.0 `LICENSE.txt` in its folder.
 
 ```skill-card
 rank: 3
@@ -117,9 +120,9 @@ name: security-best-practices
 maintainer: "OpenAI"
 bestFor: "Security reviews in Python, JavaScript/TypeScript and Go"
 source: { label: openai/skills, url: "https://github.com/openai/skills/tree/main/skills/.curated/security-best-practices" }
-repoStars: "28.7K"
+repoStars: "29.4K"
 installs:
-  count: "12.4K"
+  count: "14.5K"
   url: "https://skills.sh/openai/skills/security-best-practices"
 license:
   name: "Apache 2.0"
@@ -140,9 +143,9 @@ name: gh-fix-ci
 maintainer: "OpenAI"
 bestFor: "Failing GitHub Actions checks on a pull request"
 source: { label: openai/skills, url: "https://github.com/openai/skills/tree/main/skills/.curated/gh-fix-ci" }
-repoStars: "28.7K"
+repoStars: "29.4K"
 installs:
-  count: "11.9K"
+  count: "12.6K"
   url: "https://skills.sh/openai/skills/gh-fix-ci"
 license:
   name: "Apache 2.0"
@@ -163,9 +166,9 @@ name: playwright
 maintainer: "OpenAI"
 bestFor: "Driving a real browser from the terminal"
 source: { label: openai/skills, url: "https://github.com/openai/skills/tree/main/skills/.curated/playwright" }
-repoStars: "28.7K"
+repoStars: "29.4K"
 installs:
-  count: "9.4K"
+  count: "11.0K"
   url: "https://skills.sh/openai/skills/playwright"
 license:
   name: "Apache 2.0"
@@ -186,9 +189,9 @@ name: screenshot
 maintainer: "OpenAI"
 bestFor: "Desktop and window screenshots at the OS level"
 source: { label: openai/skills, url: "https://github.com/openai/skills/tree/main/skills/.curated/screenshot" }
-repoStars: "28.7K"
+repoStars: "29.4K"
 installs:
-  count: "6.4K"
+  count: "6.8K"
   url: "https://skills.sh/openai/skills/screenshot"
 license:
   name: "Apache 2.0"
@@ -209,9 +212,9 @@ name: jupyter-notebook
 maintainer: "OpenAI"
 bestFor: "Scaffolding experiment and tutorial notebooks"
 source: { label: openai/skills, url: "https://github.com/openai/skills/tree/main/skills/.curated/jupyter-notebook" }
-repoStars: "28.7K"
+repoStars: "29.4K"
 installs:
-  count: "5.9K"
+  count: "6.5K"
   url: "https://skills.sh/openai/skills/jupyter-notebook"
 license:
   name: "Apache 2.0"
@@ -232,9 +235,9 @@ name: gh-address-comments
 maintainer: "OpenAI"
 bestFor: "Working through pull request review comments"
 source: { label: openai/skills, url: "https://github.com/openai/skills/tree/main/skills/.curated/gh-address-comments" }
-repoStars: "28.7K"
+repoStars: "29.4K"
 installs:
-  count: "5.1K"
+  count: "5.6K"
   url: "https://skills.sh/openai/skills/gh-address-comments"
 license:
   name: "Apache 2.0"
@@ -257,7 +260,7 @@ primary: { label: "Create a free Skillpack workspace", href: /login }
 
 ## Eight skills side by side
 
-The table repeats four fields from the cards: installs, repo stars, license and focus. The installs column separates the skills. The stars column can't. The site shows one star count per repository, so both superpowers skills read 316.3K and the other six read 28.7K.
+The table repeats four fields from the cards: installs, repo stars, license and focus. The installs column separates the skills. The stars column can't. The site shows one star count per repository, so both superpowers skills read 335.0K and the other six read 29.4K.
 
 ```skill-comparison
 ```
@@ -298,15 +301,15 @@ rows:
 
 The table stays inside this page's pool. For skills from other publishers, the [best Claude Code skills](/blog/best-claude-code-skills) hub ranks a wider field.
 
-## The filters cut five skills with more installs than rank 3
+## The filters cut five skills with more installs than rank 4
 
-Install counts did not decide everything. OpenAI's pdf skill shows 13.8K installs, above security-best-practices, but it handles documents and this list covers software work. Four more superpowers skills dwarf the OpenAI entries: writing-plans (301.0K), requesting-code-review (278.7K), test-driven-development (277.3K) and subagent-driven-development (254.0K). The two-per-repository cap keeps them out, and the superpowers plugin in openai/plugins includes all four.
+Install counts did not decide everything. OpenAI's pdf skill shows 14.3K installs, more than gh-fix-ci, but it handles documents and this list covers software work. Four more superpowers skills dwarf the OpenAI entries: writing-plans (332.0K), test-driven-development (308.2K), requesting-code-review (307.6K) and subagent-driven-development (281.4K). The two-per-repository cap keeps them out, and the superpowers plugin in openai/plugins includes all four.
 
-Three other skills from openai/skills fell to a filter. The linear skill (10.8K) needs a Linear account. The one-skill-per-job filter cut the other two: security-threat-model (9.0K) duplicates security-best-practices, and playwright-interactive (5.7K) duplicates playwright.
+Three other skills from openai/skills fell to a filter. The linear skill (11.2K) needs a Linear account. The one-skill-per-job filter cut the other two: security-threat-model (10.5K) duplicates security-best-practices, and playwright-interactive (6.2K) duplicates playwright.
 
-The top two cards point at obra/superpowers, the upstream repository. OpenAI's copies inside openai/plugins have their own skills.sh pages, at 40 installs for brainstorming and 44 for systematic-debugging. The brainstorming copy differs from upstream today in its description and its body. The 425.9K figure belongs to the upstream skill, so that's the one each command installs.
+The top two cards point at obra/superpowers, the upstream repository. OpenAI's copies inside openai/plugins have their own skills.sh pages, at 45 installs for brainstorming and 55 for systematic-debugging. On November 12, 2026 the brainstorming copy differed from upstream in its description and its body. The 460.4K figure belongs to the upstream skill, so that's the one each command installs.
 
-If the superpowers plugin appears in your plugin browser, it's a fair route to the whole set. In the Codex CLI, enter `/plugins` to [open that browser](https://developers.openai.com/codex/plugins#plugin-browser-in-codex-cli), and start a new session before you use a plugin's bundled skills. That route has one limit. The Codex docs say the IDE extension [doesn't support plugins](https://developers.openai.com/codex/plugins#use-plugins-from-a-supported-surface), while standalone skills are available there.
+If the superpowers plugin appears in your plugin browser, it's a fair route to the whole set. In the Codex CLI, enter `/plugins` to [open that browser](https://learn.chatgpt.com/docs/plugins#plugin-browser-in-codex-cli), and start a new session before you use a plugin's bundled skills. That route has one limit. The Codex docs say the IDE extension [doesn't support plugins](https://learn.chatgpt.com/docs/plugins#use-plugins-from-a-supported-surface), while standalone skills are available there.
 
 A count tells you a skill is popular. It says nothing about which version lands in your repo, and for a deprecated catalog that's the part to settle before you install.
 
@@ -353,17 +356,19 @@ The catalog can stay deprecated. `skillpack sync --frozen` restores the commit i
 ```faq
 items:
   - question: "What are the best Codex skills?"
-    answer: "The best Codex skills by skills.sh installs on November 12, 2026, among the skills OpenAI distributes for Codex, are brainstorming (425.9K) and systematic-debugging (329.9K) from obra/superpowers. Six from OpenAI's openai/skills catalog follow: security-best-practices (12.4K), gh-fix-ci (11.9K), playwright (9.4K), screenshot (6.4K), jupyter-notebook (5.9K) and gh-address-comments (5.1K). Those counts cover installs through the skills CLI for any agent."
+    answer: "The best Codex skills by skills.sh installs on December 9, 2026, among the skills OpenAI distributes for Codex, are brainstorming (460.4K) and systematic-debugging (368.3K) from obra/superpowers. Six from OpenAI's openai/skills catalog follow: security-best-practices (14.5K), gh-fix-ci (12.6K), playwright (11.0K), screenshot (6.8K), jupyter-notebook (6.5K) and gh-address-comments (5.6K). Those counts cover installs through the skills CLI for any agent."
+  - question: "How do I add skills to Codex CLI?"
+    answer: "To add a skill to the Codex CLI, put its folder, with its `SKILL.md`, in `.agents/skills` at the root of your repository. For a skill you want in every repository, use `$HOME/.agents/skills`. Type `$` in the CLI to mention it, and restart Codex if it doesn't show up. The bundled `$skill-installer` also fetches OpenAI's curated skills by name, into `~/.codex/skills` by default."
   - question: "Where does Codex look for skills?"
     answer: "Codex reads skills from repository, user, admin and system locations, according to the Codex docs. In a repository, Codex scans `.agents/skills` in every directory from your current working directory up to the repository root. User skills live in `$HOME/.agents/skills` and admin skills in `/etc/codex/skills`. System skills are bundled with Codex by OpenAI and include skill-creator and skill-installer."
   - question: "Is the openai/skills repository deprecated?"
-    answer: "Yes. The openai/skills README states \"This repository is deprecated.\" and points to the OpenAI Plugins repository for current Codex skill and plugin examples. On November 12, 2026 the repository was not archived, its last push dated from October 28, 2026, and the README still explained how to install curated skills by name with `$skill-installer`. If you install from openai/skills, record the commit you installed."
+    answer: "Yes. The openai/skills README states \"This repository is deprecated.\" and points to the OpenAI Plugins repository for current Codex skill and plugin examples. On December 9, 2026 the repository was not archived, its last push dated from October 28, 2026, and the README still explained how to install curated skills by name with `$skill-installer`. If you install from openai/skills, record the commit you installed."
   - question: "Do Claude Code skills work in Codex?"
     answer: "A Claude Code skill can work in Codex if it follows the open agent skills standard, because the Codex docs say Codex skills build on that standard: a directory with a `SKILL.md` file that includes `name` and `description`. The Codex docs don't mention Claude Code, and `.claude/skills` is not among the locations they list, so place the folder in `.agents/skills`. This article did not test a Claude Code skill in Codex."
   - question: "How do I create my own Codex skill?"
     answer: "To create your own Codex skill, invoke `$skill-creator` in Codex. The Codex docs say the creator asks what the skill does, when it should trigger, and whether it should stay instruction-only or include scripts. You can also create a folder by hand with a `SKILL.md` file that includes `name` and `description`. A third route in the docs is Record & Replay, which drafts a skill from a recorded workflow."
   - question: "Are skills.sh install counts specific to Codex?"
-    answer: "No, skills.sh install counts are not specific to Codex. The skills.sh FAQ says its leaderboard is powered by anonymous telemetry data from the skills CLI, so a count reflects installs made with that CLI for any agent. The skill pages read on November 12, 2026 show one total per skill, with no split by agent. The GitHub Stars figure on those pages counts the whole repository."
+    answer: "No, skills.sh install counts are not specific to Codex. The skills.sh FAQ says its leaderboard is powered by anonymous telemetry data from the skills CLI, so a count reflects installs made with that CLI for any agent. The skill pages read on December 9, 2026 show one total per skill, with no split by agent. The GitHub Stars figure on those pages counts the whole repository."
   - question: "How do I share a Codex skill with my team?"
     answer: "To share a Codex skill with your team, commit the skill folder to `.agents/skills` in the repository. The Codex docs describe skills at the repository root as available to any subfolder. To keep one version, a Skillpack project install with `--tools opencode` writes `.agents/skills/<name>` and the lockfile `.companion/skills.lock.json`, and `skillpack sync --frozen` restores from it. For reusable distribution of your own skills, the Codex docs say to prefer plugins."
 ```
