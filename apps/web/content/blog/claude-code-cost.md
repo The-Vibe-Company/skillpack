@@ -10,7 +10,7 @@ authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 
 # Claude Code Cost: What Fills the Bill and What Trims It
 
-Your Claude Code cost is mostly not paying for the code you ship. It pays for everything Claude rereads to get there.
+A big chunk of your Claude Code cost has little to do with the code you ship. It pays for everything Claude rereads to get there.
 
 Claude Code charges by tokens, the small chunks of text the model reads and writes. On a Pro, Max or Ultra plan, your terminal work and your chats draw from one pool of limits. Claude Code resends your whole conversation with every request, so long sessions get pricey. Some things keep running while you're away. Extra agents each send their own requests. Opus costs more than Sonnet, and thinking is billed too. Three reflexes trim it: `/clear` between tasks, `/usage` to see what eats your limits, and a model sized to the job.
 
@@ -22,7 +22,7 @@ Into rereading. Token costs scale with context, which is everything Claude has i
 
 Claude Code sends your full conversation with every request. Each time Claude uses tools, it sends another request carrying that batch of results. So a one-line question in a session that has been open all day still draws usage for the whole conversation. Prompt caching rereads that history at a cheaper rate. Cheaper, though. The meter still moves.
 
-Paying per token through the API? Then tokens are your bill. On a subscription, usage is included in your plan, and the docs say the session cost figure in `/usage` isn't relevant for billing. What you spend there is limits.
+Paying per token through the API? Then tokens are your bill. On a subscription, usage is included in your plan, and the docs say the session cost figure in `/usage` isn't relevant for billing. There, the thing you burn is your plan's limits.
 
 ## What fills the bill while you're not even typing?
 
