@@ -35,7 +35,7 @@ Start Claude Code in the repo and run these checks in order, all from the [Claud
 1. Type `/skills`. It lists the skills Claude Code found from project, user and plugin sources.
 2. Ask "What skills are available?" and see if yours is named.
 3. Type `/your-skill-name`. If that works, the skill loaded fine and the problem is matching.
-4. Run `/context` to see what sits in the context window, including the skill listing.
+4. Run `/context` to see what sits in the context window, including the skill listing. A [statusline](/blog/claude-code-statusline) can keep the context percentage on screen.
 5. Restart with `claude --debug` and read the debug log for parse errors or refused names.
 
 | What you see | Likely cause | Go to |

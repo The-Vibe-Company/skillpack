@@ -103,7 +103,7 @@ $skill-installer linear
 $skill-installer install https://github.com/<owner>/<repo>/tree/main/<skill-folder>
 ```
 
-One thing to know: the [openai/skills](https://github.com/openai/skills) repository, the original source of curated skills, is now marked deprecated. OpenAI points to [openai/plugins](https://github.com/openai/plugins) for current examples. For distributing your own skills to other people, OpenAI recommends packaging them as a [plugin](https://developers.openai.com/codex/plugins/build).
+One thing to know: the [openai/skills](https://github.com/openai/skills) repository, the original source of curated skills, is now marked deprecated. OpenAI points to [openai/plugins](https://github.com/openai/plugins) for current examples. For distributing your own skills to other people, OpenAI recommends packaging them as a [plugin](https://developers.openai.com/codex/plugins/build). Not sure which curated skills to start with? See [the best Codex skills](/blog/best-codex-skills).
 
 ### 2. Copy the folder yourself
 
