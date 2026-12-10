@@ -59,7 +59,7 @@ A useful pick, not a rule from the docs, is the model, the context percentage, a
 
 The model name is the easy one. Context is the useful one, and it has a quirk. The status line reports the counts from the last API response, while `/context` adds an estimate for messages added since then. So `/context` can read higher until the next response. The docs point to `used_percentage` as the simplest accurate reading.
 
-The third slot is yours. Git branch is a classic, and it comes from your own script. There's a "Git status with colors" example in the docs to copy. Session cost is tempting, but read the label first. It's an estimate computed on your machine that may differ from your actual bill. It also resets to $0 when `/clear` starts a new session.
+The third slot is yours. Git branch is a classic, and it comes from your own script. There's a "Git status with colors" example in the docs to copy. Session cost is tempting, but read the label first. It's an estimate computed on your machine that may differ from your actual bill. It also resets to $0 when `/clear` starts a new session. For what actually drives the bill, see [Claude Code cost](/blog/claude-code-cost).
 
 Then there's the session name. Stan Girard, who writes this blog, runs between 5 and 25 agents at once per project. The docs list working across multiple sessions that you need to distinguish among the reasons to set up a status line. The session name field holds the name you set with `--name` or `/rename`, or else the AI-generated session title. If parallel sessions are your thing, [agent teams](/blog/claude-code-agent-teams) are worth a read too.
 
