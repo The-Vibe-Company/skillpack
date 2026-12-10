@@ -59,7 +59,7 @@ Other agents have their own door:
 
 - **Cursor.** Install Obsidian from the Cursor Marketplace. The guide to [skills in Cursor](/blog/how-to-use-skills-in-cursor) covers the basics.
 - **ChatGPT and Codex.** Add Obsidian from the ChatGPT plugin directory. The README says the plugin works in both.
-- **Kiro.** Run `kiro-cli powers install obsidian`.
+- **Kiro.** Run `kiro-cli powers install obsidian`. Kiro ships it as a power, and [Kiro skills vs powers](/blog/kiro-skills-vs-powers) explains the difference.
 - **GitHub Copilot, OpenCode and other agents.** Run `npx skills add https://github.com/obsidianmd/obsidian-skills`, which asks which agents to install into. Or copy the folders in `plugins/obsidian/skills/` into your agent's skills folder, such as `~/.copilot/skills/`, the by-hand way to [add skills to Copilot](/blog/github-copilot-skills).
 
 Just want `obsidian-markdown`? Copy its folder from `plugins/obsidian/skills/`. Or use the Skillpack CLI: grab `install.sh` (macOS, Linux) or `install.ps1` (Windows) from the [Skillpack releases](https://github.com/The-Vibe-Company/skillpack/releases) to install it, then give the CLI the folder URL:

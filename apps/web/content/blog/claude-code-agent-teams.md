@@ -36,7 +36,7 @@ Probably not today. Even the docs tell you to check, before you set up a team, w
 
 1. **Can the work split into independent pieces?** Teams work best when teammates can operate independently. Sequential tasks and work with many dependencies go better in a single session or with subagents.
 2. **Is it research or review?** That's where the docs send newcomers: tasks with clear boundaries and no code to write, like reviewing a PR or investigating a bug. If everyone would edit the same files, skip the team.
-3. **Is it worth many more tokens?** A team burns significantly more tokens than one session would, and the count climbs with each active teammate. For routine work, one session is the more cost-effective choice.
+3. **Is it worth many more tokens?** A team burns significantly more tokens than one session would, and the count climbs with each active teammate. For routine work, one session is the more cost-effective choice. The [Claude Code cost guide](/blog/claude-code-cost) has three reflexes to trim that spend.
 
 One "no"? Stay solo, or send a subagent.
 

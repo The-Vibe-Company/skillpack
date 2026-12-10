@@ -69,7 +69,7 @@ Claude Code only, everything: the plugin. Another agent: the `uipro` CLI, a comm
 /plugin install ui-ux-pro-max@ui-ux-pro-max-skill
 ```
 
-**The CLI.** Run these inside your project. Swap `claude` for `cursor`, `codex`, `copilot` or `kiro`, among others. `uipro init --dry-run` previews without writing files.
+**The CLI.** Run these inside your project. Swap `claude` for `cursor`, `codex`, `copilot` or `kiro`, among others. `uipro init --dry-run` previews without writing files. If you work in Kiro, [Kiro skills vs powers](/blog/kiro-skills-vs-powers) shows where skills fit next to powers and steering.
 
 ```bash
 npm install -g ui-ux-pro-max-cli
