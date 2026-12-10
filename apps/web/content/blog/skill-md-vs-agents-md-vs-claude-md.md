@@ -51,7 +51,7 @@ The [agents.md](https://agents.md) site says the format is now stewarded by the 
 
 ## What CLAUDE.md is
 
-`CLAUDE.md` is the file Claude Code loads into every session as persistent instructions. It comes in four scopes: managed policy, user (`~/.claude/CLAUDE.md`), project (`./CLAUDE.md` or `./.claude/CLAUDE.md`) and local (`./CLAUDE.local.md`, kept out of Git) ([Claude Code docs](https://code.claude.com/docs/en/memory)).
+`CLAUDE.md` is the file Claude Code loads into every session as [persistent instructions](/blog/claude-code-memory). It comes in four scopes: managed policy, user (`~/.claude/CLAUDE.md`), project (`./CLAUDE.md` or `./.claude/CLAUDE.md`) and local (`./CLAUDE.local.md`, kept out of Git) ([Claude Code docs](https://code.claude.com/docs/en/memory)).
 
 Three details people miss, all from the same page:
 

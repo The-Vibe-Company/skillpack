@@ -78,7 +78,7 @@ More fine print before you flip it:
 
 Skills are part of what a new teammate starts with. When it spawns, a teammate loads the same project context as a regular session: CLAUDE.md, MCP servers, and skills. The lead's conversation history does not carry over.
 
-So whatever you explained to the lead in chat stays with the lead. A teammate gets the files and the spawn prompt. Know-how every teammate should share belongs in a skill or in CLAUDE.md, and task details go in the spawn prompt. New to skills? Start with [what a SKILL.md file is](/blog/what-is-skill-md).
+So whatever you explained to the lead in chat stays with the lead. A teammate gets the files and the spawn prompt. Know-how every teammate should share belongs in a skill or in [CLAUDE.md](/blog/claude-code-memory), and task details go in the spawn prompt. New to skills? Start with [what a SKILL.md file is](/blog/what-is-skill-md).
 
 Stan Girard, who writes this blog, has between 5 and 25 agents running at the same time per project, in his own setup rather than this feature.
 

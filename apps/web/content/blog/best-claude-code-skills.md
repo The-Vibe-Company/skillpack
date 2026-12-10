@@ -52,7 +52,7 @@ Anthropic's [Agent Skills overview](https://platform.claude.com/docs/en/agents-a
 - **Skills don't sync between surfaces.** A skill uploaded to claude.ai isn't available in the API. Claude Code skills are separate from both, per the same page.
 - **Some skills need a local CLI.** agent-browser, hyperframes and playwright-cli each drive their own command-line tool. Claude Code gives a skill the same network access as any other program on your computer. The Claude API runs skills with no network access and no runtime package installation, so those three belong in Claude Code.
 
-The ranking below is about Claude Code. All nine skills work there.
+The ranking below is about Claude Code. All nine skills work there. Using Codex instead? See [the best Codex skills](/blog/best-codex-skills).
 
 ## Five filters picked the best Claude skills
 
@@ -297,7 +297,7 @@ suitedFor: |
   teams that already use Playwright for tests and want the agent to work in the same tool. If you don't, agent-browser covers similar ground.
 ```
 
-A few skills just missed the list. leonxlnx's [design-taste-frontend](https://skills.sh/leonxlnx/taste-skill/design-taste-frontend) (878.6K installs) and Next Level Builder's [ui-ux-pro-max](https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) (498.4K) are strong design picks, but design already has its entry. Vercel's [vercel-react-best-practices](https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) (971.0K) only applies to React. Remotion's [remotion-best-practices](https://skills.sh/remotion-dev/skills/remotion-best-practices) (1.03M) is covered in the video ranking. For code review, see [the code review ranking](/blog/best-claude-code-skills-code-review).
+A few skills just missed the list. leonxlnx's [design-taste-frontend](https://skills.sh/leonxlnx/taste-skill/design-taste-frontend) (878.6K installs) and Next Level Builder's [ui-ux-pro-max](https://skills.sh/nextlevelbuilder/ui-ux-pro-max-skill/ui-ux-pro-max) (498.4K) are strong design picks, but design already has its entry. The [UI UX Pro Max skill guide](/blog/ui-ux-pro-max-skill) covers the second one. Vercel's [vercel-react-best-practices](https://skills.sh/vercel-labs/agent-skills/vercel-react-best-practices) (971.0K) only applies to React. Remotion's [remotion-best-practices](https://skills.sh/remotion-dev/skills/remotion-best-practices) (1.03M) is covered in the video ranking. For code review, see [the code review ranking](/blog/best-claude-code-skills-code-review).
 
 The leaderboard also lists two skills with installs above 1.7M each, from repositories with about 55 GitHub stars apiece. That gap between installs and stars doesn't look like real adoption, so this list leaves them out. The same holds for several copies of the same AI video and image skills, published under different account names with near-identical install counts.
 

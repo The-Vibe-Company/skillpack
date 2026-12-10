@@ -208,7 +208,7 @@ install: "skillpack install github:nextlevelbuilder/ui-ux-pro-max-skill/.claude/
 description: |
   UI/UX Pro Max is searchable design data that lives in the skill folder. Its SKILL.md counts 80 styles (51 active), 194 product palettes and reasoning profiles, 74 font pairings, 141 UX guidelines, 25 chart types and 23 technology stacks.
 
-  Claude queries that data with a script. `python scripts/search.py "<query>" --design-system` returns a whole visual direction for a product type. The script needs Python 3 and no external dependencies. Because the skill ships Python scripts, the Skillpack CLI flags them as executables during install.
+  Claude queries that data with a script. `python scripts/search.py "<query>" --design-system` returns a whole visual direction for a product type. The script needs Python 3 and no external dependencies. Because the skill ships Python scripts, the Skillpack CLI flags them as executables during install. The [UI UX Pro Max skill guide](/blog/ui-ux-pro-max-skill) shows which install to pick.
 
   It works as a lookup library. Pair it with frontend-design for a point of view, or with a review skill.
 suitedFor: |
