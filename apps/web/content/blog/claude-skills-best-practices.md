@@ -1,15 +1,18 @@
 ---
-title: "Claude Skills Best Practices: Measure Every Change"
-description: "Claude skills best practices start with an eval, not a line count. See what happens when features pile up with no gate, and how to measure every change."
+title: "Claude Skills Best Practices: Length, Evals, When to Split"
+description: "Claude skills best practices in one page: Anthropic's 500 line rule, the description checklist, why every change needs an eval, and when to split a skill."
 slug: claude-skills-best-practices
 date: 2026-11-13
+updated: 2026-12-10
 dataCollected: 2026-11-13
 tags: ["Claude Skills", "Agent Skills", "SKILL.md", "Skill evals", "SkillOpt", "Progressive disclosure"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# What are Claude skills best practices?
+# Claude Skills Best Practices: Length, Evals, When to Split
+
+**Short answer:** keep the SKILL.md body under 500 lines, write the description in third person with what the skill does and when to use it, keep reference files one level deep, and build at least three evaluations before you ship. Then keep a change only when it beats the previous version on them.
 
 Ask for Claude skills best practices and the first thing you usually get back is a number. Keep the SKILL.md body [under 500 lines](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices), move the detail into reference files, and let progressive disclosure load the rest when it's needed.
 
@@ -26,6 +29,19 @@ The reasoning behind it is progressive disclosure. [Anthropic's Agent Skills ove
 If you want the file format itself, there's a separate explainer on [what a SKILL.md file is and what goes in it](/blog/what-is-skill-md), and a [step-by-step guide to creating a Claude Code skill](/blog/how-to-create-a-claude-code-skill) if you'd rather build one first.
 
 Further down, though, the page with the line limit says something a line counter can't help you with: "Build evaluations first." Then it adds, "There is not currently a built-in way to run these evaluations." So the docs that hand you the number also tell you the number comes second, and that the first thing is yours to build.
+
+## Claude skills best practices checklist from Anthropic's docs
+
+Anthropic's [skill authoring best practices](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/best-practices) end with a checklist to run before sharing a skill. The short version:
+
+- **Name:** 64 characters at most, lowercase letters, numbers and hyphens only. Anthropic suggests the gerund form, like `processing-pdfs`.
+- **Description:** say what the skill does and when to use it, with the key terms people will type. Always third person: "Processes Excel files", not "I can help you".
+- **Length:** SKILL.md body under 500 lines, extra detail in separate files.
+- **References:** one level deep, each file linked straight from SKILL.md.
+- **Content:** concrete examples, one term per idea, no time-sensitive info.
+- **Testing:** at least three evaluations, real usage scenarios, and a run on Haiku, Sonnet and Opus if you plan to use all three.
+
+Most people stop at the first four lines. The test below shows why the last one matters most.
 
 ## So a notebook test added features one at a time and watched what moved
 
@@ -60,7 +76,7 @@ Microsoft Research describes the same drift Stan does. Its [SkillOpt blog post](
 
 SkillOpt's answer is a gate. In [Microsoft's SkillOpt paper](https://arxiv.org/abs/2605.23904), the skill file is trainable state outside a frozen model: an optimizer proposes bounded edits, and a candidate is accepted only if it scores strictly higher on a held-out validation split. Ties are rejected. What survives is small. Across six case studies, the blog reports a median final skill of roughly 920 tokens, with only one to four edits accepted into each file. On OfficeQA, with GPT-5.5 in direct chat, the score went from 33.1 to 72.1 on a single accepted edit.
 
-Skill Creator brings that discipline to the skills you maintain yourself. If you are interested in Stan's Skill Creator, you can [contact Stan](https://cal.com/stangirard/thevibecompany). The public package, `create-skill-tools` in [The Vibe Company's companion-skills repository](https://github.com/The-Vibe-Company/companion-skills), tells you to edit one target file per iteration when possible, keep the edit bounded, and compare against a snapshot of the previous version as well as against no skill. It accepts only strict improvements on [held-out or previously unused prompts](/blog/self-improving-agents-frozen-eval), rejects ties and logs the rejected edits. It also says to test the description as a routing surface, which is the exact spot where v3 lost the changelog prompt.
+Skill Creator brings that discipline to the skills you maintain yourself. The public package, `create-skill-tools` in [The Vibe Company's companion-skills repository](https://github.com/The-Vibe-Company/companion-skills), tells you to edit one target file per iteration when possible, keep the edit bounded, and compare against a snapshot of the previous version as well as against no skill. It accepts only strict improvements on [held-out or previously unused prompts](/blog/self-improving-agents-frozen-eval), rejects ties and logs the rejected edits. It also says to test the description as a routing surface, which is the exact spot where v3 lost the changelog prompt.
 
 That package's own SKILL.md body runs 494 lines, 6 under Anthropic's limit, with the deeper material in reference files. The line rule and the measuring habit get along fine. Only one of them would have caught v3.
 
@@ -84,7 +100,7 @@ Run that loop on the commit skill and the argument happens at v1, when a require
 
 ```cta
 title: "Try the measuring habit on your next skill"
-text: "If you are interested in Stan's Skill Creator, you can [contact Stan](https://cal.com/stangirard/thevibecompany). Or start with the step-by-step guide to building a skill."
+text: "Snapshot the skill, write three prompts, and keep only the changes that win. Or start with the step-by-step guide to building a skill."
 primary: { label: "Create a free Skillpack workspace", href: /login }
 secondary: { label: "Read the step-by-step skill guide", href: /blog/how-to-create-a-claude-code-skill }
 ```
@@ -92,9 +108,11 @@ secondary: { label: "Read the step-by-step skill guide", href: /blog/how-to-crea
 ```faq
 items:
   - question: "How long should a SKILL.md be?"
-    answer: "Anthropic's Agent Skills overview budgets the instructions that load when a skill triggers at under 5k tokens, and its best-practices page sets a separate line limit for the SKILL.md body. As the body nears that limit, split content into reference files linked directly from SKILL.md. Length is the easy check, though: a skill can stay short and still drift, so measure each change against a baseline as well."
+    answer: "Anthropic's Agent Skills overview budgets the instructions that load when a skill triggers at under 5k tokens, and its best-practices page says to keep the SKILL.md body under 500 lines. As the body nears that limit, split content into reference files linked directly from SKILL.md. Length is the easy check, though: a skill can stay short and still drift, so measure each change against a baseline as well."
   - question: "What is progressive disclosure in Claude skills?"
     answer: "Progressive disclosure means Claude loads a skill in stages. According to Anthropic's Agent Skills overview, only the name and description are always loaded, at about 100 tokens per skill, while the SKILL.md instructions load when the skill triggers and other resources load only when accessed. Scripts can run without being loaded, so only their output enters context."
   - question: "How do you know a skill change is actually an improvement?"
     answer: "Compare it to a snapshot of the previous version on prompts you held back while editing, and keep it only if it scores strictly higher. That is the acceptance gate in Microsoft's SkillOpt, which rejects ties, and Stan Girard's Skill Creator applies the same rule. Anthropic's docs say there is no built-in way to run these evaluations, so you build your own."
+  - question: "Should Claude skills be committed to Git?"
+    answer: "Project skills, yes. The Claude Code docs say a skill saved in the repository's .claude/skills/ folder loads for sessions in that repository, and that you commit it so your team gets it too. Personal skills in ~/.claude/skills/ stay on your machine and are not read by cloud sessions."
 ```
