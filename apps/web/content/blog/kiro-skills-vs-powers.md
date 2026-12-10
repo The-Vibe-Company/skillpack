@@ -1,6 +1,6 @@
 ---
-title: "Kiro Skills vs Powers: Which One Your Agent Actually Needs"
-description: "Kiro skills, powers and steering in plain words: what each one does, when to use it, and a five-minute skill you can make today. No setup drama."
+title: "Kiro Skills vs Powers vs Steering: Rules, Recipes or Kits"
+description: "Kiro skills, powers and steering in plain words: what each one does, when to use it, and a starter skill you can make today. No setup drama."
 slug: kiro-skills-vs-powers
 date: 2026-12-10
 tags: ["Kiro", "Agent Skills", "Comparison"]
@@ -8,13 +8,13 @@ author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Kiro Skills vs Powers: Which One Your Agent Actually Needs
+# Kiro Skills vs Powers vs Steering: Rules, Recipes or Kits
 
-Kiro skills vs powers sounds like a boss fight, and then steering walks in as a third contestant. All three teach your Kiro agent things, and the names don't tell you which is which.
+Kiro skills vs powers sounds like a boss fight, and steering walks in as a third contestant. Short answer: rules go in steering, a repeatable job becomes a skill, and a tool that needs know-how arrives as a power. The twist: the docs show a power that is nothing but skills.
 
-Steering is your house rules, markdown files in `.kiro/steering/` that hold your project's conventions. A skill is a recipe. It's a folder with a SKILL.md file that Kiro loads when your request matches its description, or when you type `/` and its name. A power is an installable kit of skills plus optional MCP tools (connectors to outside tools), switched on by keywords in your conversation. So rules go in steering, a repeatable job becomes a skill, and a tool that needs know-how arrives as a power.
+All three teach your Kiro agent things, and the names don't tell you which is which. Steering is your house rules, markdown files in `.kiro/steering/` that hold your project's conventions. A skill is a recipe. It's a folder with a SKILL.md file that Kiro loads when your request matches its description, or when you type `/` and its name. A power is an installable kit of skills plus optional MCP tools (connectors to outside tools), switched on by keywords in your conversation.
 
-Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Kiro docs pages [Agent Skills](https://kiro.dev/docs/skills/), [Powers](https://kiro.dev/docs/powers/), Install powers, Create powers and [Steering](https://kiro.dev/docs/steering/), and the Kiro blog post [Kiro powers now support Agent Plugins](https://kiro.dev/blog/powers-supports-plugins/), as they stood on December 10, 2026.
+Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Kiro docs pages [Agent Skills](https://kiro.dev/docs/skills/), [Powers](https://kiro.dev/docs/powers/), [Install powers](https://kiro.dev/docs/powers/installation/), [Create powers](https://kiro.dev/docs/powers/create/) and [Steering](https://kiro.dev/docs/steering/), and the Kiro blog post [Kiro powers now support Agent Plugins](https://kiro.dev/blog/powers-supports-plugins/), as they stood on December 10, 2026.
 
 ## What is a Kiro skill, really?
 
@@ -28,7 +28,7 @@ The folder decides who gets the skill. `.kiro/skills/` belongs to one project, a
 
 A power adds packaging and, when the job needs them, tools. The docs describe powers as plugins that bundle MCP tools, skills and knowledge into a single installable package.
 
-Plot twist: a power can contain skills. Inside the folder, `plugin.json` is the required manifest, and it declares the keywords that wake the power up. `skills/` holds Agent Skills. `mcp.json` configures the MCP servers, and it's optional. The docs even show a skills-only power with no MCP at all, so a power can be a box of skills with a label on it.
+A power can contain skills. Inside the folder, `plugin.json` is the required manifest, and it declares the keywords that wake the power up. `skills/` holds Agent Skills. `mcp.json` configures the MCP servers, and it's optional. The docs even show a skills-only power with no MCP at all, so a power can be a box of skills with a label on it.
 
 Keywords do the switching. In the docs' example, you install the Stripe power and mention "payment" or "checkout." The power activates and loads Stripe's MCP tools and skills into context. Move on to database work, and the Supabase power activates while Stripe deactivates.
 
@@ -47,13 +47,9 @@ Files live in `.kiro/steering/` for one project, or `~/.kiro/steering/` for all 
 - `manual` waits until you reference it with `#steering-file-name` in chat.
 - `auto` includes the file when your request matches its description.
 
-That last one should look familiar. Per the docs, auto "works similarly to skills," and auto steering files appear as slash commands in chat. The real split is portability. A skill follows an open standard you can share or import, while the docs call steering "Kiro-specific context."
-
-Kiro also reads `AGENTS.md` files as steering. They don't support inclusion modes and are always included. Too many file names? See [AGENTS.md, CLAUDE.md and SKILL.md compared](/blog/skill-md-vs-agents-md-vs-claude-md).
+That last one should look familiar. Per the docs, auto "works similarly to skills," and auto steering files appear as slash commands in chat. The docs draw the line like this: a skill follows an open standard you can share or import, while steering is "Kiro-specific context."
 
 ## Which one does your agent actually need?
-
-It depends on what you're handing the agent, and the docs give one line per case.
 
 - **A rule to follow across the project?** Steering. "Use for project standards and conventions."
 - **A job you repeat?** A skill. "Use for reusable workflows you want to share or import from others."
@@ -61,7 +57,7 @@ It depends on what you're handing the agent, and the docs give one line per case
 
 They stack. A power can carry skills while steering keeps the house rules.
 
-## Want to make your first skill in five minutes?
+## Want to make your first skill?
 
 You need one folder and one file. Create `.kiro/skills/explain-file/SKILL.md` and paste this:
 
