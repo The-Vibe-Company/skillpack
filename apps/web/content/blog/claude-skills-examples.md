@@ -94,7 +94,7 @@ Call the Skill tool with "grilling".
 What to copy:
 
 - `disable-model-invocation: true` keeps Claude from starting a hard interview on its own. You type `/grill-me` when you want it. Claude Code's docs recommend that for workflows with side effects or timing you control.
-- The body is a handoff. The real procedure lives in a paired `grilling` skill. Install both, or the stub does nothing useful.
+- The body is a handoff. The real procedure lives in a paired `grilling` skill. Install both, or the stub does nothing useful. Here's [what a grill me session looks like](/blog/grill-me-skill).
 - The description is short and specific. It names the outcome: a sharper plan or design.
 
 Pair this with the planning set in [best Claude Code skills for planning](/blog/best-claude-code-skills-planning) if you want the wider list.

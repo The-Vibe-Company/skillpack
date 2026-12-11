@@ -12,7 +12,7 @@ dataCollected: 2026-10-28
 
 # Best Claude Code Skills for Planning in 2026
 
-The most-installed Claude Code skill for planning is Matt Pocock's **grill-me**, with 1.45M installs on skills.sh. It makes the agent interview you about a plan until every decision is settled. Jesse Vincent's **brainstorming** skill from Superpowers comes second, with 408.5K installs, and it ends with a written design doc you approve before any code. The other five turn an idea into a spec, a PRD or a step-by-step plan. Each entry below has a one-line install command you can share with your team.
+The most-installed Claude Code skill for planning is Matt Pocock's [**grill-me**](/blog/grill-me-skill), with 1.45M installs on skills.sh. It makes the agent interview you about a plan until every decision is settled. Jesse Vincent's **brainstorming** skill from Superpowers comes second, with 408.5K installs, and it ends with a written design doc you approve before any code. The other five turn an idea into a spec, a PRD or a step-by-step plan. Each entry below has a one-line install command you can share with your team.
 
 ```cta
 title: "Install any skill on this page with one command, and share it with your team."
