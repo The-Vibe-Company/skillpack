@@ -151,7 +151,7 @@ By default, both you and Claude can invoke a skill. Two frontmatter fields chang
 | `disable-model-invocation: true` | Only you can run it, with `/name` | Anything with side effects: deploys, commits, sending messages |
 | `user-invocable: false` | Only Claude can load it; hidden from the `/` menu | Background knowledge, like how a legacy system works |
 
-Release notes are harmless to draft, so leave the default. A `publishing-release` skill that pushes a tag should have `disable-model-invocation: true`. As the docs put it, you don't want Claude deciding to deploy because your code looks ready.
+Release notes are harmless to draft, so leave the default. A `publishing-release` skill that pushes a tag should have `disable-model-invocation: true`. As the docs put it, you don't want Claude deciding to deploy because your code looks ready. Matt Pocock's [grill-me skill](/blog/grill-me-skill) uses the same switch, so its interview only starts when you type `/grill-me`.
 
 There's also `allowed-tools`, which pre-approves tools for the turn that invokes the skill. Be careful with it in shared repos: Claude Code's docs warn that a project skill's `allowed-tools` applies even in folders you haven't trusted, so review it like code.
 
