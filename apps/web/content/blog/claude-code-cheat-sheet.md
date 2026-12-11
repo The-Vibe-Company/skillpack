@@ -1,6 +1,6 @@
 ---
-title: "Claude Code Cheat Sheet: The Commands a Casual User Needs"
-description: "Claude Code cheat sheet for casual users: the short list of commands worth knowing, grouped by the moment you need them, with the fine print included."
+title: "Claude Code Cheat Sheet: 12 Commands and Their Fine Print"
+description: "Claude Code cheat sheet: 12 commands and 3 shortcuts grouped by the moment you need them, plus the fine print the docs bury about /rewind and /cost."
 slug: claude-code-cheat-sheet
 date: 2026-12-11
 tags: ["Claude Code", "Commands", "Tips"]
@@ -8,33 +8,31 @@ author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Claude Code Cheat Sheet: The Commands a Casual User Needs
+# Claude Code Cheat Sheet: 12 Commands and Their Fine Print
 
-This Claude Code cheat sheet fits on one page, which is more than you can say for the menu you get when you type `/`. That menu is long, and you came for a short list.
+Type `/` in Claude Code and you get a menu longer than you will read. A handful of commands cover most moments: `/clear`, `/compact`, `/context`, `/plan`, `/rewind`, `/btw`. Two have fine print the docs bury: `/rewind` cannot undo a file only Bash changed, and `/cost` is now an alias of `/usage`.
 
-So here it is. `/clear` starts a fresh conversation and `/compact` shrinks a long one. `/context` shows what is filling Claude's head. `/plan` gets you into plan mode, `/rewind` takes you back, and `/btw` asks a side question without derailing the work. `Esc` stops Claude mid-turn. The selection is this article's pick for casual users, so treat it as an opinion. Keep the page open and match the command to the moment.
+This Claude Code cheat sheet groups twelve commands and three shortcuts by the moment you need them. `/clear` starts a fresh conversation and `/compact` shrinks a long one. `/context` shows what is filling Claude's head. `/plan` puts you in plan mode, where Claude proposes before it edits. `/rewind` takes you back. `/btw` asks a side question without derailing the work, and `Esc` stops Claude mid-turn. Keep the page open and match the command to the moment.
 
-Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Claude Code docs pages [Commands](https://code.claude.com/docs/en/commands), [Interactive mode](https://code.claude.com/docs/en/interactive-mode), [CLI reference](https://code.claude.com/docs/en/cli-reference) and [Checkpointing](https://code.claude.com/docs/en/checkpointing) as they stood on December 11, 2026.
+Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Claude Code docs pages [Commands](https://code.claude.com/docs/en/commands), [Interactive mode](https://code.claude.com/docs/en/interactive-mode), [CLI reference](https://code.claude.com/docs/en/cli-reference), [Checkpointing](https://code.claude.com/docs/en/checkpointing), [Memory](https://code.claude.com/docs/en/memory), [Permission modes](https://code.claude.com/docs/en/permission-modes) and [Skills](https://code.claude.com/docs/en/skills) as they stood on December 11, 2026.
 
 ```text
-/              # see the commands available to you, type letters to filter
-/help          # show help and available commands
-/clear         # start a new conversation with empty context
-/compact       # free up context by summarizing the conversation so far
-/context       # see current context usage as a colored grid
-/usage         # session cost, plan usage limits, activity stats
-/model         # switch the AI model
-/effort        # set the effort level
-/plan          # enter plan mode from the prompt
-Shift+Tab      # cycle permission modes
-Esc            # stop the current response or tool call
-Esc Esc        # on an empty input, open the rewind menu
-/rewind        # rewind the conversation and/or code to a previous point
-/btw           # ask a side question without adding to the conversation
-/init          # initialize the project with a CLAUDE.md guide
-/memory        # edit CLAUDE.md files
-/resume        # resume a conversation, or open the session picker
-claude -c      # continue the most recent conversation in this directory
+# Every day
+/clear      # new conversation, empty context
+/compact    # summarize a long one
+/context    # see what fills it
+/resume     # bring a past session back
+claude -c   # continue the last one here
+# Claude goes sideways
+Esc         # stop mid-turn
+Esc Esc     # rewind menu (empty input)
+/rewind     # go back (also /undo)
+/btw        # side question
+# Before a big change
+/plan       # plan first
+/model  /effort  Shift+Tab
+# Once per project
+/init  /memory
 ```
 
 ## Which commands keep a long session clean?
@@ -75,9 +73,9 @@ Then there's the moment you only have a question. `/btw` asks a side question ab
 
 ## Which ones do you run once per project?
 
-The setup crew: `/init`, `/memory`, `/statusline` and `/output-style`. Run them early, then get back to work.
+The setup crew: `/init`, `/memory`, `/statusline` and `/output-style`. Set them up once, then get back to work.
 
-`/init` initializes your project with a `CLAUDE.md` guide. `/memory` lets you edit `CLAUDE.md` files, enable or disable auto memory, and view auto memory entries. The article on [Claude Code memory](/blog/claude-code-memory) covers what goes in there.
+`/init` initializes your project with a `CLAUDE.md` guide, a notes file Claude reads at the start of every session. `/memory` lets you edit `CLAUDE.md` files, enable or disable auto memory, and view auto memory entries. The article on [Claude Code memory](/blog/claude-code-memory) covers what goes in there.
 
 `/statusline` configures the status line. Describe what you want, or run it without arguments to auto-configure from your shell prompt. The [status bar](/blog/claude-code-statusline) guide has ideas for what to put there.
 
@@ -96,7 +94,7 @@ Yes. A few keys and flags do their work without a slash.
 
 Some moments start before the session does. From your terminal, `claude -c` continues the most recent conversation in the current directory. `claude -r "<session>" "query"` resumes a session by ID or name. Inside a session, `/resume` does the same, or opens the session picker.
 
-## Where do your own commands fit on a Claude Code cheat sheet?
+## Where do your own commands fit?
 
 Behind the same `/`, as skills. Custom slash commands are now skills in Claude Code, and `/` at the start of a message calls a command or a skill.
 
