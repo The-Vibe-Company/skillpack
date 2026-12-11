@@ -1,6 +1,6 @@
 ---
-title: "Best Claude Code Review Skills in 2026: 7 Skills Ranked"
-description: "Seven Claude Code review skills ranked by skills.sh installs in December 2026, plus when the built-in /code-review is all you need. Install commands included."
+title: "Claude Code Review Skills: 7 Ranked by Installs (2026)"
+description: "7 Claude Code review skills read in full, ranked by skills.sh installs on Dec 11, 2026, plus the built-in /code-review name clash and CodeRabbit's new path."
 slug: best-claude-code-skills-code-review
 date: 2026-10-16
 updated: 2026-12-11
@@ -11,9 +11,9 @@ layout: ranking
 dataCollected: 2026-12-11
 ---
 
-# Best Claude Code Review Skills in 2026: 7 Skills Ranked
+# Claude Code Review Skills: 7 Ranked by Installs (2026)
 
-Claude Code already ships a review skill: type `/code-review` (or `/review`) and it hunts for bugs in your branch, on any plan. Install a review skill when you want a different method. The most installed is Matt Pocock's **code-review**, with 999.7K installs on skills.sh. Heads up: because of its name, it replaces the built-in `/code-review`.
+Claude Code already ships a review skill: type `/code-review` (or `/review`) and it hunts for bugs in your branch, on any plan. Install a review skill when you want a different method. The most installed is Matt Pocock's **code-review**, with 1.0M installs on skills.sh, the open leaderboard for Agent Skills. One catch: because of its name, it replaces the built-in `/code-review`. Each skill below was read in full on December 11, 2026, with installs from skills.sh and stars from GitHub.
 
 Matt Pocock's skill reviews a branch twice, once against your repo's coding standards and once against the issue it was meant to solve. The six others do different jobs: terse PR comments, a review subagent, a method for handling feedback, a written review standard, CI output and a wrapper for the CodeRabbit CLI. Each one comes with the exact command to install it and share it with your team.
 
@@ -42,17 +42,13 @@ items:
 
 ## What code review skills actually do (and what they don't)
 
-A Claude Code skill is a folder with a `SKILL.md` file. It holds instructions, and sometimes scripts or reference files, that the agent loads when a task matches the skill's description ([what is SKILL.md](/blog/what-is-skill-md)). A code review skill tells the agent how to review a change: which diff to read, what to look for, how to rank what it finds and how to write it up.
+A code review skill is a folder with a `SKILL.md` file that tells the agent how to review a change: which diff to read, what to look for, how to rank what it finds and how to write it up ([what is SKILL.md](/blog/what-is-skill-md)). Unlike an MCP server, it adds no new access to a system, only a method ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)), with one exception here: CodeRabbit's skill drives an external CLI that sends your diff to the CodeRabbit API.
 
-Most review skills don't add a new tool. They change the method. Matt Pocock's skill decides which diff to compare and what the two reviewers check. caveman-review only changes how comments are written. The exception here is CodeRabbit's skill, which drives an external CLI that sends your diff to the CodeRabbit API.
-
-They aren't MCP servers either. An MCP server gives the agent access to a system, such as GitHub. A skill gives it the know-how to use that access well ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). A review skill can tell the agent to read a pull request through the GitHub CLI, but the skill itself is just instructions.
-
-They also overlap. Five of the seven skills below trigger on requests like "review this PR". Install three of them and the agent has to guess which method you meant, and you may get three review formats in one week. Pick one skill that writes the review, and add one that handles the feedback if you want.
+They also overlap. Five of the seven skills below trigger on requests like "review this PR", so pick one skill that writes the review, and add one that handles the feedback if you want.
 
 ## Claude Code's built-in /code-review vs a review skill
 
-Before installing anything, know what Claude Code already does. It has three ways to review code, according to its docs:
+Before installing anything, know what Claude Code already does. Its docs, read on December 11, 2026, list three ways to review code: [local review](https://code.claude.com/docs/en/code-review-local), [ultrareview](https://code.claude.com/docs/en/ultrareview) and [Code Review on GitHub](https://code.claude.com/docs/en/code-review).
 
 | Option | How it starts | Who can use it |
 |---|---|---|
@@ -64,7 +60,7 @@ Before installing anything, know what Claude Code already does. It has three way
 
 It's a bundled skill, so there's no `SKILL.md` to open or edit. Project rules for every review go in your [`CLAUDE.md`](/blog/skill-md-vs-agents-md-vs-claude-md). That's where a skill earns its place: when you want a different method, like checking the spec, writing one-line comments, handling feedback or producing JSON for CI.
 
-One trap. A personal or project skill named `code-review` replaces the built-in `/code-review`. Matt Pocock's skill has that name, so installing it swaps the bug hunt for his two-axis review. The other six skills below have their own names and sit next to the built-in command.
+One trap. A personal or project skill named `code-review` [replaces](https://code.claude.com/docs/en/skills) the built-in `/code-review`. Matt Pocock's skill has that name, so installing it swaps the bug hunt for his two-axis review. The other six skills below have their own names and sit next to the built-in command.
 
 ## The ranking method
 
@@ -90,7 +86,7 @@ bestFor: "reviewing a branch against standards and spec"
 source: { label: mattpocock/skills, url: "https://github.com/mattpocock/skills/tree/main/skills/engineering/code-review" }
 repoStars: "344.4K"
 installs:
-  count: "999.7K"
+  count: "1.0M"
   url: "https://skills.sh/mattpocock/skills/code-review"
 license:
   name: "MIT"
@@ -98,7 +94,7 @@ license:
 focus: "Two-axis review"
 install: "skillpack install github:mattpocock/skills/skills/engineering/code-review --scope project"
 description: |
-  code-review reviews everything that changed since a fixed point you give it: a commit, a branch, a tag or `main`. It compares against the merge-base (`git diff <fixed-point>...HEAD`) and checks that the ref resolves and the diff isn't empty before doing anything else.
+  code-review reviews everything that changed since a fixed point you give it: a commit, a branch, a tag or `main`. It compares your working tree with the merge-base of that fixed point (`git diff --merge-base <fixed-point>`), adds untracked files, and checks that the ref resolves and the diff isn't empty before doing anything else.
 
   The review runs on two axes, each in its own subagent so they don't pollute each other's context. **Standards** checks the diff against every file in the repo that documents how code should be written, with `CODING_STANDARDS.md` or `CONTRIBUTING.md` always included, plus a fixed baseline of twelve code smells from Fowler's *Refactoring* (Feature Envy, Shotgun Surgery, Speculative Generality and others). The repo's own rules always win over the baseline, and smells are reported as judgement calls, never hard violations. **Spec** looks for the originating issue in commit messages, a path you pass, or a spec file under `docs/`, `specs/` or `.scratch/`, then reports what's missing, what wasn't asked for and what looks wrong.
 
@@ -302,7 +298,7 @@ rows:
     why: "The same findings locally, and careful handling of each one"
 ```
 
-## How to install and share these skills with your team
+## Install and share these skills with your team
 
 Each command above installs a public GitHub folder with the Skillpack CLI, without an account. The CLI resolves the branch or tag to an exact commit, shows you the source and any executable files, and asks before copying anything. It never runs package scripts. With `--scope project`, the skill lands in `.agents/skills/`, which OpenCode reads, with managed copies in `.claude/skills/` for Claude Code and `.codex/skills/` for Codex. The exact commit is recorded in `.companion/skills.lock.json`. Commit that lockfile, and `skillpack sync --frozen` gives every teammate and every CI run the same files ([full install guide](/blog/how-to-install-skills-in-claude-code)).
 
@@ -325,7 +321,7 @@ Skillpack is open source (MIT), self-hostable and free. For the skills that writ
 ```faq
 items:
   - question: "What is the best Claude Code skill for code review?"
-    answer: "By installs on skills.sh, it's Matt Pocock's code-review, with 999.7K installs on December 11, 2026. It's MIT-licensed and maintained in mattpocock/skills. The best fit depends on the job, though: see the use case table above."
+    answer: "By installs on skills.sh, it's Matt Pocock's code-review, with 1.0M installs on December 11, 2026. It's MIT-licensed and maintained in mattpocock/skills. The best fit depends on the job, though: see the use case table above."
   - question: "Does Claude Code have a built-in code review?"
     answer: "Yes. Type /code-review, or its alias /review, to have Claude look for bugs in your branch's changes, on any plan. Add --fix to apply the findings. A skill of yours named code-review replaces it. Code Review on GitHub pull requests is a separate service for Team and Enterprise plans."
   - question: "How do I install a code review skill in Claude Code?"
