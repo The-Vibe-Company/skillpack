@@ -20,7 +20,7 @@ Disclosure: Skillpack, the site you're reading, is a tool to share skills with y
 
 It replaces the template habits with house rules. They sit in the skill's SKILL.md, the instruction file your agent reads (this primer covers the [SKILL.md file format](/blog/what-is-skill-md)). The rules are short and bossy:
 
-- **No captions.** "No caption or description under any image, render or visual." Licence credits go in one footer line.
+- **No captions.** "No caption or description under any image, render or visual." License credits go in one footer line.
 - **One section per screen.** The hero gets the first screen alone.
 - **Equal left and right content edges.**
 - **Calm hover effects.** A linked card lifts and buttons press on click. The rule ends with "No tilt, carousels or timed tabs."
@@ -28,7 +28,7 @@ It replaces the template habits with house rules. They sit in the skill's SKILL.
 
 So the bakery gets photographs.
 
-The file also has a section titled "Never". It bans "a fade-in on every section", along with "Violet or lavender in the page's own design" and "invented reviews, quotes, customers or figures". The purple gradient is out. So is the made-up customer quote.
+The file also has a section titled "Never". It bans "a fade-in on every section", along with "Violet or lavender in the page's own design" and "invented reviews, quotes, customers or figures". The violet gradient is out. So is the made-up customer quote.
 
 ## Why does it grade its own homework?
 
