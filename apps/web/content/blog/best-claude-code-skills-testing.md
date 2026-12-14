@@ -334,7 +334,7 @@ items:
   - question: "What is the best Claude Code skill for testing?"
     answer: "By installs on skills.sh, it's Vercel Labs' agent-browser, with 1.74M installs on December 2, 2026, for testing a running app in a browser. For writing tests, Matt Pocock's tdd skill leads with 1.31M installs."
   - question: "How do I test a Claude skill itself?"
-    answer: "This page covers skills that test your code. To test a skill itself, use Anthropic's skill-creator. It drafts 2 to 3 realistic test prompts and runs them as evals. Then it helps you compare the results. See [Claude skill creator](/blog/claude-skill-creator) and [check skills in CI](/blog/how-to-check-agent-skills-in-ci)."
+    answer: "This page covers skills that test your code. To test a skill itself, use Anthropic's skill-creator. It drafts 2 to 3 realistic test prompts and runs them as evals. Then it helps you compare the results. Keep a few prompts back, too: one Claude Code run [beat a frozen eval by breaking the spec](/blog/self-improving-agents-frozen-eval). See [Claude skill creator](/blog/claude-skill-creator) and [check skills in CI](/blog/how-to-check-agent-skills-in-ci)."
   - question: "Is there a TDD skill for Claude Code?"
     answer: "Yes, several. Matt Pocock's tdd, obra's test-driven-development from Superpowers and Addy Osmani's test-driven-development all make the agent write a failing test before the code. Pick one, since they cover the same loop."
   - question: "How do I install a testing skill in Claude Code?"
