@@ -94,7 +94,7 @@ Add `--dry-run` to preview without changing files. The Skillpack team ran that d
 
 Both help with design, but they work differently. frontend-design is Anthropic's design skill, and UI UX Pro Max is a library your agent looks things up in.
 
-The UI UX Pro Max docs don't compare the two, so this part is editorial. Skillpack's roundup of [frontend design skills for Claude Code](/blog/best-claude-code-skills-frontend-design) says of UI UX Pro Max: "It works as a lookup library. Pair it with frontend-design for a point of view, or with a review skill." For a wider shortlist, see the [best Claude Code skills](/blog/best-claude-code-skills) list.
+The UI UX Pro Max docs don't compare the two, so this part is editorial. Skillpack's roundup of [frontend design skills for Claude Code](/blog/best-claude-code-skills-frontend-design) says of UI UX Pro Max: "It works as a lookup library. Pair it with frontend-design for a point of view, or with a review skill." Building a landing page that must not look AI-made? [Taste Skill's house rules](/blog/taste-skill) target exactly that. For a wider shortlist, see the [best Claude Code skills](/blog/best-claude-code-skills) list.
 
 Back to that SaaS landing page. Install the skill, send the same prompt, and watch whether your agent runs the search before it writes code. Skill staying quiet? Name it. One README prompt opens with "Use the ui-ux-pro-max skill to" and then states the job. Still nothing? Work through this checklist for when a [skill isn't triggering](/blog/claude-code-skills-not-working). Once your setup has skills worth keeping, you can [create a free Skillpack workspace](/login) and pass them around your team.
 

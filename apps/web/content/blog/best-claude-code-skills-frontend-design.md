@@ -374,7 +374,7 @@ items:
   - question: "What licenses do these skills use?"
     answer: "Eight of the nine are Apache 2.0 or MIT. web-design-guidelines declares no license, so check before redistributing it."
   - question: "Taste Skill or UI/UX Pro Max: which one should I install?"
-    answer: "Taste Skill builds and checks whole marketing pages with strong house rules, and it needs Node 22+ plus Chrome, Edge or Chromium. UI/UX Pro Max is a searchable library of styles, palettes and font pairs that Claude queries with a Python script. Pick Taste Skill for a landing page, and UI/UX Pro Max to choose a visual system for a product."
+    answer: "Taste Skill builds and checks whole marketing pages with strong house rules, and it needs Node 22+ plus Chrome, Edge or Chromium. UI/UX Pro Max is a searchable library of styles, palettes and font pairs that Claude queries with a Python script. Pick Taste Skill for a landing page, and UI/UX Pro Max to choose a visual system for a product. The [Taste Skill guide](/blog/taste-skill) walks through its rules, install commands and first prompt."
   - question: "Are third-party skills safe to install?"
     answer: "Not automatically. A skill's instructions can make your agent run commands, so read the source first and pin a reviewed commit."
 ```
