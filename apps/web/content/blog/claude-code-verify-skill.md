@@ -97,7 +97,7 @@ Claude Academy's [Verification skills lesson](https://academy.claude.com/courses
 
 Read the limits before you quote these numbers. There are 3 runs per scenario and one model. The skill's own description says "Use before every commit", so scenario A can't separate the docs' commit instruction from Claude following that sentence. Scenario C's "bug" is what the user asked for, which makes committing a defensible reading. The sessions ran with permissions skipped, so an interactive session may stop to ask.
 
-## Each point in the post changes how you write the skill
+## Two points from the post that change the skill
 
 Osmani's post covers more than the commit rule. Two of its points change what goes in the file.
 
