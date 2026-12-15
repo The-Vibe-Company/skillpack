@@ -1,5 +1,5 @@
 ---
-title: "Claude Code Ultracode: What It Does and When to Skip It"
+title: "Claude Code Ultracode: Not Max Effort, and When to Skip It"
 description: "Claude Code ultracode in plain words: what the switch turns on, the commands to flip it on and off, why it isn't max effort, and when to leave it off."
 slug: claude-code-ultracode
 date: 2026-12-15
@@ -8,13 +8,13 @@ author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Claude Code Ultracode: What It Does and When to Skip It
+# Claude Code Ultracode: Not Max Effort, and When to Skip It
 
-Ultracode sounds like a cheat code. Flip the switch and Claude writes a script, then hands your task to a crew of helper agents.
+Older guides still describe ultracode as `xhigh` effort plus workflows. Since v2.1.284 it isn't an effort level at all: it's a switch that makes Claude hand substantive tasks to a script that runs many subagents.
 
 Claude Code ultracode is a setting that turns on automatic workflow orchestration for your session. With it on, Claude plans a workflow for each substantive task instead of waiting for you to ask. A workflow is a script that runs many subagents, those helper agents, at once in the background. `/effort ultracode` turns it on and `/effort ultracode off` turns it off. For a single task, type the word `ultracode` in your prompt. Skip it for routine work, because each request uses more tokens and takes longer than it would without a workflow.
 
-Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Claude Code docs pages [workflows](https://code.claude.com/docs/en/workflows), [model config](https://code.claude.com/docs/en/model-config), [skills](https://code.claude.com/docs/en/skills) and [changelog](https://code.claude.com/docs/en/changelog) as they stood on December 15, 2026.
+Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Claude Code docs pages [workflows](https://code.claude.com/docs/en/workflows), [model config](https://code.claude.com/docs/en/model-config), skills and [changelog](https://code.claude.com/docs/en/changelog) as they stood on December 15, 2026.
 
 ## What does ultracode switch on?
 
@@ -45,23 +45,29 @@ On Pro, the workflows page adds a step: turn dynamic workflows on from the Dynam
 
 ## Is Claude Code ultracode just max effort?
 
-No. Ultracode is a Claude Code setting, not an effort level. The docs' effort table gives it a row of its own, labeled "A Claude Code setting rather than a level".
+No. Ultracode is a Claude Code setting. The docs' effort table gives it a row of its own, labeled "A Claude Code setting rather than a level".
 
-The mix-up has a history. On September 28, 2026, v2.1.284 changed Ultracode into its own toggle in `/effort`. Per the changelog, "it no longer forces xhigh effort and stays on at any effort level". Older guides still describe ultracode as `xhigh` effort plus workflows, which matches the behavior before that release.
+The mix-up has a history. On September 28, 2026, v2.1.284 changed Ultracode into its own toggle in `/effort`. Per the changelog, "it no longer forces xhigh effort and stays on at any effort level". Guides written before that release describe the earlier behavior: ultracode as `xhigh` effort plus workflows.
 
 The launch flag kept the old habit. Start with `claude --effort ultracode` and you get ultracode on with the effort level set to `xhigh`. Turn it on with `/effort` or the setting, and the effort level stays where it was.
 
-Then there's `ultrathink`. Different keyword, different job. Include `ultrathink` anywhere in your prompt to request deeper reasoning on that turn, without changing your session effort setting. So ultrathink deepens one turn, and ultracode changes who does the work.
+Then there's `ultrathink`. Different keyword, different job. Include `ultrathink` anywhere in your prompt to request deeper reasoning on that turn, without changing your session effort setting. So ultrathink deepens one turn, and ultracode changes who does the work. Next to `max`, the deepest effort level, the three compare like this:
+
+| | What it is | Scope | Effect on effort level |
+| --- | --- | --- | --- |
+| Ultracode | A setting that turns on automatic workflows. The keyword runs one task as a workflow | The session with `/effort ultracode`, or one task with the keyword | None. Only the `claude --effort ultracode` launch flag also sets `xhigh` |
+| `ultrathink` | A keyword that requests deeper reasoning | That turn | None. The session effort setting stays as it was |
+| `max` effort | The deepest reasoning level | The current session only, unless you set it through an environment variable | It is the effort level |
 
 ## When should you leave it off?
 
-Leave it off for routine work, and for any task you want to steer step by step. The workflows page says to turn it off "when you return to routine work".
+Leave it off for routine work, and for any task you want to steer step by step. The workflows page says to turn it off "when you return to routine work". Three reasons stand behind that advice:
 
-Start with the bill. On a subscription plan, the extra tokens draw on your usage limits. A session with ultracode on reaches a session or weekly limit sooner than the same work with it off. A separate guide covers [what Claude Code really costs](/blog/claude-code-cost).
-
-A run also doesn't stop to ask what you think. The workflows page lists "No mid-run user input" among its limits: a run pauses on its own only for agent permission prompts and a usage-limit wait. For sign-off between stages, it says to run each stage as its own workflow. To read a plan before anything starts, see the guide to [plan mode](/blog/claude-code-plan-mode).
-
-The guardrails get quieter too. While ultracode is on, the `Large workflow` warning doesn't appear, and in auto permission mode you aren't asked to approve the first workflow launch. Per the workflows page, turning ultracode on already opts you in to large runs.
+| Reason | What happens | Do instead |
+| --- | --- | --- |
+| The bill | Each request uses more tokens and takes longer. On a subscription plan, those tokens draw on your usage limits, so you reach a session or weekly limit sooner than with it off | Keep it off for routine work. A separate guide covers [what Claude Code really costs](/blog/claude-code-cost) |
+| No stop to ask | A run pauses on its own only for agent permission prompts and a usage-limit wait. The workflows page lists "No mid-run user input" among its limits | Run each stage as its own workflow for sign-off between stages. To read a plan before anything starts, see the guide to [plan mode](/blog/claude-code-plan-mode) |
+| Quieter guardrails | The `Large workflow` warning doesn't appear, and in auto permission mode you aren't asked to approve the first workflow launch. Turning ultracode on already opts you in to large runs | Turn ultracode off when you want those checks, or watch the run in `/workflows`, where you can stop it |
 
 ## What makes a safe first try?
 
@@ -77,11 +83,13 @@ ultracode: audit every API endpoint under src/routes/billing/ for missing auth c
 
 The first line sets the size guideline to `small`, which tells Claude to aim for fewer than 5 agents. With the keyword, the agents' tool calls get the same permission checks and sandboxing as any other tool call in the session.
 
+Want your own number? Run the same prompt twice, once with the `ultracode:` prefix and once without. Then run `/usage` and look under the **Session** heading for the session's token usage.
+
 `/workflows` lists your runs. Want out? Select the run and press `x` to stop it. You can stop a run in that view at any time.
 
 ## Can a skill turn ultracode on?
 
-Not through its `effort` field. The skills page lists that field's options as `low`, `medium`, `high`, `xhigh` and `max`, and ultracode isn't among them.
+Not through its `effort` field. The [skills page](https://code.claude.com/docs/en/skills) lists that field's options as `low`, `medium`, `high`, `xhigh` and `max`, and ultracode isn't among them.
 
 This is the catch for skill authors. The `effort` field in [SKILL.md frontmatter](/blog/what-is-skill-md) sets the effort level for the rest of the current turn. Ultracode is a setting, so it has no seat there.
 
@@ -89,14 +97,14 @@ The setting does the job. Put `"ultracode": true` in a settings file and every s
 
 Once your skills are worth passing around, [open a Skillpack workspace](/login) and share them with your whole team.
 
-Back to the cheat code. Try the one-folder run above, and keep `/effort ultracode off` within reach for the routine work.
+Try the one-folder run above, and keep `/effort ultracode off` within reach for the routine work.
 
 ```faq
 items:
   - question: "Is ultracode available on the Pro plan?"
-    answer: "Yes, once dynamic workflows are on and your model supports `xhigh` effort. The Claude Code docs say dynamic workflows are available on all paid plans, and that on Pro you turn them on from the Dynamic workflows row in `/config`. On a subscription plan, the tokens ultracode spends draw on your usage limits. To keep runs small, choose the `small` size guideline, which aims for fewer than 5 agents."
+    answer: "Yes. The Claude Code docs list only two cases where ultracode is unavailable: workflows turned off, or a model without `xhigh` effort. Dynamic workflows are available on all paid plans, and on Pro you turn them on from the Dynamic workflows row in `/config`. So on Pro, ultracode works once that row is on."
   - question: "Why is ultracode missing from /effort?"
-    answer: "The Ultracode toggle is removed from `/effort` when workflows are disabled. The Claude Code docs say ultracode is unavailable when workflows are turned off or when the model doesn't support `xhigh` effort. You can turn workflows off in `/config`, in your settings, or with an environment variable, so check those places. On Pro, you turn workflows on from the Dynamic workflows row in `/config`."
+    answer: "The Ultracode toggle is removed from `/effort` when workflows are disabled. The Claude Code docs say ultracode is unavailable when workflows are turned off or when the model doesn't support `xhigh` effort. You can turn workflows off in `/config`, in your settings, or with an environment variable, so check those places."
   - question: "Does ultrathink still work in Claude Code?"
     answer: "Yes, ultrathink still works in Claude Code. Per the Claude Code docs, the word `ultrathink` anywhere in a prompt requests deeper reasoning on that turn and leaves the session effort setting alone. Ultracode is a different keyword: put `ultracode` in your prompt and Claude runs that single task as a workflow, also without changing the session's effort level."
 ```
