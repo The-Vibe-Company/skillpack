@@ -55,7 +55,7 @@ Then there's `ultrathink`. Different keyword, different job. Include `ultrathink
 
 | | What it is | Scope | Effect on effort level |
 | --- | --- | --- | --- |
-| Ultracode | A setting that turns on automatic workflows. The keyword runs one task as a workflow | The session with `/effort ultracode`, or one task with the keyword | None. Only the `claude --effort ultracode` launch flag also sets `xhigh` |
+| Ultracode | A setting that turns on automatic workflows. The keyword runs one task as a workflow | The session with `/effort ultracode`, or one task with the keyword | None with `/effort` or the setting. The `claude --effort ultracode` launch flag also sets `xhigh`. |
 | `ultrathink` | A keyword that requests deeper reasoning | That turn | None. The session effort setting stays as it was |
 | `max` effort | The deepest reasoning level | The current session only, unless you set it through an environment variable | It is the effort level |
 
@@ -83,7 +83,7 @@ ultracode: audit every API endpoint under src/routes/billing/ for missing auth c
 
 The first line sets the size guideline to `small`, which tells Claude to aim for fewer than 5 agents. With the keyword, the agents' tool calls get the same permission checks and sandboxing as any other tool call in the session.
 
-Want your own number? Run the same prompt twice, once with the `ultracode:` prefix and once without. Then run `/usage` and look under the **Session** heading for the session's token usage.
+Want your own number? Run the prompt without the prefix, then run `/usage` and note the token usage under the **Session** heading. Run `/clear`, which resets those totals, then run the same prompt with the `ultracode:` prefix and check `/usage` again once the run shows as completed in `/workflows`.
 
 `/workflows` lists your runs. Want out? Select the run and press `x` to stop it. You can stop a run in that view at any time.
 
