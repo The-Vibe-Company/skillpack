@@ -51,7 +51,7 @@ The mix-up has a history. On September 28, 2026, v2.1.284 changed Ultracode into
 
 The launch flag kept the old habit. Start with `claude --effort ultracode` and you get ultracode on with the effort level set to `xhigh`. Turn it on with `/effort` or the setting, and the effort level stays where it was.
 
-Then there's `ultrathink`. Different keyword, different job. Include `ultrathink` anywhere in your prompt to request deeper reasoning on that turn, without changing your session effort setting. So ultrathink deepens one turn, and ultracode changes who does the work. Next to `max`, the deepest effort level, the three compare like this:
+Then there's `ultrathink`. Different keyword, different job. Include `ultrathink` anywhere in your prompt to request deeper reasoning on that turn, without changing your session effort setting. So ultrathink deepens one turn, and ultracode changes who does the work. Next to `max`, the deepest effort level, they compare like this:
 
 | | What it is | Scope | Effect on effort level |
 | --- | --- | --- | --- |
@@ -61,7 +61,7 @@ Then there's `ultrathink`. Different keyword, different job. Include `ultrathink
 
 ## When should you leave it off?
 
-Leave it off for routine work, and for any task you want to steer step by step. The workflows page says to turn it off "when you return to routine work". Three reasons stand behind that advice:
+Leave it off for routine work, and for any task you want to steer step by step. The workflows page says to turn it off "when you return to routine work". The table gives the reasons and what to do instead:
 
 | Reason | What happens | Do instead |
 | --- | --- | --- |
