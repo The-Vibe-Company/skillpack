@@ -182,7 +182,7 @@ describe("blog post loading", () => {
     });
     expect(post?.body).toBe(fileBody);
     expect(createHash("sha256").update(post?.body ?? "").digest("hex")).toBe(
-      "43460535044ebd0e01cbfe1c1b493fafe0a4e3429c44dd31cbb963c453290985",
+      "65bbc94cd319527e39b7c574829e75ac61b4445494d7827744cc9d786a18ed77",
     );
   });
 
