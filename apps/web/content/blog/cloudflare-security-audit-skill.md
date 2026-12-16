@@ -1,5 +1,5 @@
 ---
-title: "Cloudflare Security Audit Skill: What It Checks and Costs"
+title: "Cloudflare Security Audit Skill: 332 Agents or Just One?"
 description: "Cloudflare's security audit skill turns your coding agent into a security auditor. What it checks, what a full audit costs and the cheap way to try it first."
 slug: cloudflare-security-audit-skill
 date: 2026-12-16
@@ -8,9 +8,9 @@ author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# Cloudflare Security Audit Skill: What It Checks and Costs
+# Cloudflare Security Audit Skill: 332 Agents or Just One?
 
-Pointed at the Skillpack repo, the planner inside Cloudflare's new skill refused to start over 11 symbolic links. One flag later, it asked to start about 332 agent processes for about 6 hours.
+Pointed at the Skillpack repo, the planner of Cloudflare's new skill, the step that estimates the job before any agent starts, refused to go further over 11 symbolic links. One flag later, it asked to start about 332 agent processes for about 6 hours.
 
 The Cloudflare security audit skill turns your coding agent into a security auditor. It splits your code into small units with one read-only reviewer each, then a separate checker goes back to the source for every finding. A full audit of a medium repository takes "about 1-2.5 hours and $17-51 at effort `medium`", per the README. Cloudflare's blog post of December 9, 2026 says "about $15 to $100 in model spend" for a typical service. So start with one folder or one change.
 
@@ -18,7 +18,7 @@ Disclosure: Skillpack, the site you're reading, is a tool to share skills with y
 
 ## What does the Cloudflare security audit skill actually check?
 
-Security defects in your code, found by reading it. The README says the default audit runs no code.
+Defects inside a few files, answers to the questions the reviewers leave open, and known defects of locked dependency versions that your code reaches. The README says the default audit runs no code.
 
 You type something like `security audit this codebase` and code takes over. Per Cloudflare's post, each reviewer only sees the bug classes that match its code and makes two passes: one following the code that's there, one looking for the checks that should be there and aren't. A checker that can't settle a finding says "unclear" instead of guessing.
 
@@ -49,7 +49,7 @@ Same repo. You pick the size.
 
 ## What will a full audit cost you?
 
-The README's full line: "A full audit of a medium repository takes about 1-2.5 hours and $17-51 at effort `medium`; a small one 20-40 minutes." It gives no dollar figure for the small one.
+The README's full line: "A full audit of a medium repository takes about 1-2.5 hours and $17-51 at effort `medium`; a small one 20-40 minutes." It gives no dollar figure for the small one. Its biggest measured run, a framework of 183 units, took 225 agents, about $51 and 2.5 h at effort `medium`.
 
 Cloudflare's post says "model spend", so the money goes to your model provider. A separate guide covers [what Claude Code costs](/blog/claude-code-cost).
 
@@ -63,7 +63,7 @@ Reasonably, if you follow the README's house rules.
 
 Start the agent outside the repository you want to check, because "an agent that starts inside it loads the repository's own agent instructions and settings."
 
-The next rule is "Run it in a container." The skill reads code you may not trust, with an agent that can run commands as you. On the Skillpack repo, the planner warned that it found no sign of a container or VM.
+The next rule is "Run it in a container." The skill reads code you may not trust, with an agent that can run commands as you. On the test machine, the planner warned that it found no sign of a container or VM.
 
 Per the README, the agent asks before it starts agents, and again before it sends public package names to an advisory database or fetches dependency source. Its promise: "Your code goes only to the model provider of your harness."
 
