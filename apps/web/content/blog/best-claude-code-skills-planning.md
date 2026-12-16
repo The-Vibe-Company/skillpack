@@ -1,6 +1,6 @@
 ---
-title: "Best Claude Code Skills for Planning in 2026: 8 Ranked"
-description: "The 8 most-installed Claude Code planning skills on December 16, 2026, from grill-me to planning-with-files, each with a one-line install command."
+title: "Best Claude Code Skills for Planning and Specs: 8 Ranked"
+description: "Eight Claude Code planning skills ranked by installs on December 16, 2026, from grill-me to planning-with-files, each with a one-line install command."
 slug: best-claude-code-skills-planning
 date: 2026-10-28
 updated: 2026-12-16
@@ -11,11 +11,9 @@ layout: ranking
 dataCollected: 2026-12-16
 ---
 
-# Best Claude Code Skills for Planning in 2026: 8 Ranked
+# Best Claude Code Skills for Planning and Specs: 8 Ranked
 
 The most-installed Claude Code skill for planning is Matt Pocock's [**grill-me**](/blog/grill-me-skill), with 1.72M installs on skills.sh on December 16, 2026. It interviews you about a plan until every decision is settled. Jesse Vincent's **brainstorming** comes second, with 469.5K installs, and it ends with a design doc you approve before any code.
-
-Six more follow, each with a one-line install command.
 
 ```cta
 title: "Install any skill on this page with one command, and share it with your team."
@@ -46,7 +44,7 @@ None of them is an MCP server. A skill gives the agent know-how, and an MCP serv
 
 ## The best Claude Code skills for planning in 2026
 
-The order is all-time installs on [skills.sh](https://skills.sh) on December 16, 2026, with one skill per repository, skills tied to one product or framework left out, and stars counted for the whole repository; Skillpack itself isn't ranked (The Vibe Company, the author's company, builds Skillpack, and it only appears in the install commands).
+The order is all-time installs on [skills.sh](https://skills.sh) on December 16, 2026, with one skill per repository, skills written for one product (Warp) or that need a framework set up first (BMad) left out, and stars counted for the whole repository; Skillpack itself isn't ranked (The Vibe Company, the author's company, builds Skillpack, and it only appears in the install commands).
 
 All eight commands ran through Skillpack CLI 0.3.5 with `--dry-run` on that date. `--scope project` installs the skill in the current repo.
 
