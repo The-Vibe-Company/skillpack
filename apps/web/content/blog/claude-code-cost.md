@@ -37,7 +37,7 @@ Then there are teammates. In [Claude Code agent teams](/blog/claude-code-agent-t
 
 ## Do extra agents multiply the bill?
 
-Roughly, yes. Every subagent (a helper Claude that takes a side job) sends its own requests on top of the main conversation's, and those requests draw on your usage too.
+Roughly, yes. Every subagent (a helper Claude that takes a side job) sends its own requests on top of the main conversation's, and those requests draw on your usage too. One skill can plan hundreds of them: the [Cloudflare security audit skill](/blog/cloudflare-security-audit-skill) planned about 332 agents for a full scan of one repository.
 
 Agent teams go further. Each teammate runs its own context window, so the docs call token usage roughly proportional to team size. Stan Girard, who writes this blog, runs between 5 and 25 agents at the same time per project, in his own setup rather than this feature.
 

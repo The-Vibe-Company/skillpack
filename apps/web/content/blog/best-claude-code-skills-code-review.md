@@ -42,7 +42,7 @@ items:
 
 ## What code review skills actually do (and what they don't)
 
-A code review skill is a folder with a `SKILL.md` file that tells the agent how to review a change: which diff to read, what to look for, how to rank what it finds and how to write it up ([what is SKILL.md](/blog/what-is-skill-md)). Unlike an MCP server, it adds no new access to a system, only a method ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)), with one exception here: CodeRabbit's skill drives an external CLI that sends your diff to the CodeRabbit API.
+A code review skill is a folder with a `SKILL.md` file that tells the agent how to review a change: which diff to read, what to look for, how to rank what it finds and how to write it up ([what is SKILL.md](/blog/what-is-skill-md)). Unlike an MCP server, it adds no new access to a system, only a method ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)), with one exception here: CodeRabbit's skill drives an external CLI that sends your diff to the CodeRabbit API. For a security-only pass, the [Cloudflare security audit skill](/blog/cloudflare-security-audit-skill) splits the code across many read-only reviewers.
 
 They also overlap. Five of the seven skills below trigger on requests like "review this PR", so pick one skill that writes the review, and add one that handles the feedback if you want.
 

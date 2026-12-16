@@ -171,7 +171,7 @@ The spec contrasts a good description ("Extracts text and tables from PDF files,
 
 ## Where skills live in each agent
 
-Each agent discovers skills from its own locations (project folders, user folders, plugins). Claude Code, Codex, Cursor and OpenCode all read SKILL.md, but [paths and install mechanics differ](/blog/codex-skills-not-working), so check each tool's docs, for example [Cursor's skills documentation](https://cursor.com/docs/skills) or the [Cursor skills guide](/blog/how-to-use-skills-in-cursor). This is where it gets messy for teams. The same skill ends up copied into several folders on several laptops, and the copies drift.
+Each agent discovers skills from its own locations (project folders, user folders, plugins), even though [SKILL.md itself is an open standard](/blog/agent-skills-open-standard-vs-vendor-folders). Claude Code, Codex, Cursor and OpenCode all read SKILL.md, but [paths and install mechanics differ](/blog/codex-skills-not-working), so check each tool's docs, for example [Cursor's skills documentation](https://cursor.com/docs/skills) or the [Cursor skills guide](/blog/how-to-use-skills-in-cursor). This is where it gets messy for teams. The same skill ends up copied into several folders on several laptops, and the copies drift.
 
 ## The team problem: skills don't travel
 
