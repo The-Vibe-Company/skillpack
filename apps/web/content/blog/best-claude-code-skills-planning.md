@@ -1,18 +1,21 @@
 ---
-title: "Best Claude Code Skills for Planning and Specs (2026)"
-description: "The 7 most-installed Claude Code planning skills in 2026: grill-me, brainstorming, spec-driven development and PRD skills, with install commands."
+title: "Best Claude Code Skills for Planning in 2026: 8 Ranked"
+description: "The 8 most-installed Claude Code planning skills on December 16, 2026, from grill-me to planning-with-files, each with a one-line install command."
 slug: best-claude-code-skills-planning
 date: 2026-10-28
+updated: 2026-12-16
 tags: ["Claude Code", "Agent Skills", "Planning", "Specs", "PRD"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 layout: ranking
-dataCollected: 2026-10-28
+dataCollected: 2026-12-16
 ---
 
-# Best Claude Code Skills for Planning in 2026
+# Best Claude Code Skills for Planning in 2026: 8 Ranked
 
-The most-installed Claude Code skill for planning is Matt Pocock's [**grill-me**](/blog/grill-me-skill), with 1.45M installs on skills.sh. It makes the agent interview you about a plan until every decision is settled. Jesse Vincent's **brainstorming** skill from Superpowers comes second, with 408.5K installs, and it ends with a written design doc you approve before any code. The other five turn an idea into a spec, a PRD or a step-by-step plan. Each entry below has a one-line install command you can share with your team.
+The most-installed Claude Code skill for planning is Matt Pocock's [**grill-me**](/blog/grill-me-skill), with 1.72M installs on skills.sh on December 16, 2026. It interviews you about a plan until every decision is settled. Jesse Vincent's **brainstorming** comes second, with 469.5K installs, and it ends with a design doc you approve before any code.
+
+Six more follow, each with a one-line install command.
 
 ```cta
 title: "Install any skill on this page with one command, and share it with your team."
@@ -24,45 +27,28 @@ primary: { label: "Create a free Skillpack workspace", href: /login }
 title: Key Takeaways
 items:
   - lead: "Planning skills do three different jobs."
-    text: "Some question you until the idea is clear (grill-me, brainstorming, product-brainstorming). Some write the document (spec-driven-development, prd, create-prd). One turns an agreed scope into an implementation plan (ce-plan)."
-  - lead: "grill-me is a short stub."
-    text: "It calls another skill, grilling, from the same repository. Install both, or install grilling on its own."
-  - lead: "The top two won't let the agent code first."
-    text: "grill-me waits until you confirm a shared understanding. brainstorming won't start until you approve a design doc."
-  - lead: "PRD skills differ in length."
-    text: "phuryn's create-prd aims for one to two pages. GitHub's prd skill uses a fuller five-part schema with risks and a roadmap."
+    text: "Some question you (grill-me, brainstorming, product-brainstorming). Some write the document (spec-driven-development, prd, create-prd). Two handle the plan itself (planning-with-files, ce-plan)."
+  - lead: "planning-with-files puts the plan on disk."
+    text: "It keeps task_plan.md, findings.md and progress.md, so the plan survives a context reset, a new session or a handoff."
   - lead: "Plans only help if the whole team plans the same way."
-    text: "Pin the exact commit in a lockfile that lives in the repo, so every developer's agent asks the same questions and writes the same kind of doc."
+    text: "Pin the exact commit in a lockfile in the repo, so every developer's agent asks the same questions."
 ```
 
 ## What planning skills actually do
 
-A Claude Code skill is a folder with a `SKILL.md` file. It holds instructions, and sometimes scripts or reference files, that the agent loads when a task matches the skill's description ([what is SKILL.md](/blog/what-is-skill-md)).
+A planning skill gives the agent a method to follow before it writes code. It's a folder with a `SKILL.md` file that the agent loads when a task matches its description ([what is SKILL.md](/blog/what-is-skill-md)). [Claude Code already has a plan mode](/blog/claude-code-plan-mode), and these skills work alongside it. They do three jobs:
 
-[Claude Code already has a plan mode](/blog/claude-code-plan-mode). What it lacks is a method. Left alone, an agent tends to guess what you meant, fill the gaps with its own assumptions, and start writing code early. The skills below slow that down.
+- **Interview skills** make the agent ask before it builds.
+- **Spec and PRD skills** give the agent a document to produce.
+- **Plan skills** turn an agreed scope into a plan, or keep that plan on disk.
 
-**Interview skills** make the agent ask before it builds. They work through open decisions one round at a time and keep going until nothing is left assumed.
-
-**Spec and PRD skills** give the agent a document to produce: objectives, scope, non-goals, success criteria and open questions. That document becomes the shared reference for you, your team and the agent.
-
-**Plan skills** take an agreed scope and break it into ordered tasks, each with a way to check it's done.
-
-None of them is an MCP server. A skill gives the agent know-how. An MCP server gives it access to a system ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). If you want the plan carried out by separate agents, see [Claude Code subagents vs skills](/blog/claude-code-subagents-vs-skills).
-
-## How we ranked these skills
-
-We looked at the most-installed skills on skills.sh whose main job is planning: questioning an idea, writing a spec or PRD, or writing an implementation plan. We kept one skill per repository and used four public criteria. All numbers were collected on October 28, 2026.
-
-1. **Adoption**: all-time installs reported by [skills.sh](https://skills.sh), the open leaderboard for Agent Skills, through its public search API.
-2. **Maintainer**: who maintains the skill, and the GitHub stars of its repository. Stars count the whole repository, not the individual skill.
-3. **License clarity**: whether the skill or its repository declares an open-source license.
-4. **Scope fit**: whether the skill questions an idea, writes a document, or writes a task plan.
-
-Adoption sets the order. The other criteria are shown for every skill so you can weigh them yourself. We left out skills written for a single product or framework, and copies of the same skill republished under other accounts. Skillpack isn't ranked. The Vibe Company, the author's company, builds Skillpack, the open-source tool used here to install and share skills. It only appears in the install commands.
+None of them is an MCP server. A skill gives the agent know-how, and an MCP server gives it access to a system ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). For separate agents, see [Claude Code subagents vs skills](/blog/claude-code-subagents-vs-skills).
 
 ## The best Claude Code skills for planning in 2026
 
-Install counts change every day, so treat this as a snapshot from October 28, 2026. Each command below points at the skill's real folder on GitHub. We ran every one through the Skillpack CLI in dry-run mode on that date. Add `--scope project` to install it in the current repo for Claude Code, Codex and OpenCode. Add `--share-org` to publish a copy to your Skillpack organization.
+The order is all-time installs on [skills.sh](https://skills.sh) on December 16, 2026, with one skill per repository, skills tied to one product or framework left out, and stars counted for the whole repository; Skillpack itself isn't ranked (The Vibe Company, the author's company, builds Skillpack, and it only appears in the install commands).
+
+All eight commands ran through Skillpack CLI 0.3.5 with `--dry-run` on that date. `--scope project` installs the skill in the current repo.
 
 ```skill-card
 rank: 1
@@ -70,9 +56,9 @@ name: grill-me
 maintainer: "Matt Pocock"
 bestFor: "stress-testing a plan before anyone writes code"
 source: { label: mattpocock/skills, url: "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling" }
-repoStars: "305.2K"
+repoStars: "349.1K"
 installs:
-  count: "1.45M"
+  count: "1.72M"
   url: "https://skills.sh/mattpocock/skills/grill-me"
 license:
   name: "MIT"
@@ -80,13 +66,11 @@ license:
 focus: "Relentless interview"
 install: "skillpack install github:mattpocock/skills/skills/productivity/grilling --scope project"
 description: |
-  grill-me is the most-installed planning skill on skills.sh, but its `SKILL.md` is only a few lines long. It tells the agent to call another skill, grilling, from the same repository (1.0M installs). Its `disable-model-invocation: true` line means the agent never loads it on its own. You type it when you want it. Install grilling too, or install only grilling, as in the command above.
+  grill-me tops the installs, but its `SKILL.md` holds a single instruction: call grilling, another skill in the same repository (1.29M installs). Its `disable-model-invocation: true` line means you type it when you want it. The command above installs grilling.
 
-  grilling is where the method lives. The agent maps your plan as a tree of decisions. Each round, it asks every question it can ask without guessing an earlier answer, numbers them and gives its own recommended answer for each. You reply, the tree changes, and the next round starts. Facts it can find in your code or tools, it sends a sub-agent to look up. Decisions stay with you.
-
-  The session ends only when every branch is visited and you confirm a shared understanding. That makes it slow on small tasks, which is the point.
+  grilling is where the method lives. The agent maps your plan as a tree of decisions and works it in rounds of numbered questions, each with a recommended answer. A sub-agent looks up the facts. The agent doesn't act until you confirm a shared understanding.
 suitedFor: |
-  developers who know what they want in broad strokes and want the agent to find the questions they haven't answered yet.
+  developers who want the agent to find the questions they haven't answered yet.
 ```
 
 ```skill-card
@@ -95,9 +79,9 @@ name: brainstorming
 maintainer: "Jesse Vincent (obra)"
 bestFor: "turning a vague request into an approved design doc"
 source: { label: obra/superpowers, url: "https://github.com/obra/superpowers/tree/main/skills/brainstorming" }
-repoStars: "306.8K"
+repoStars: "339.0K"
 installs:
-  count: "408.5K"
+  count: "469.5K"
   url: "https://skills.sh/obra/superpowers/brainstorming"
 license:
   name: "MIT"
@@ -105,13 +89,13 @@ license:
 focus: "Design doc before code"
 install: "skillpack install github:obra/superpowers/skills/brainstorming --scope project"
 description: |
-  This skill comes from Superpowers, Jesse Vincent's collection of workflow skills. Its description tells the agent to use it before any creative work, in software or not. The first step is a check: if everything needed is in the request, the agent just does the task. If something important is missing, it starts a conversation.
+  brainstorming comes from Superpowers, Jesse Vincent's collection of workflow skills. If everything that matters is in your request, the agent just does the task. Otherwise it starts a conversation.
 
-  Before writing any code, the agent must lay out the possible approaches and let you pick one, write a design doc (short or full), and get your approval. The doc is saved under `docs/superpowers/specs/` and committed. In an existing project, it reads the code and files you pointed at before asking anything.
+  Before implementing, the agent must lay out the approaches, let you pick one, write a design doc and get your approval. In a software repo, the doc lands in `docs/superpowers/specs/`. The Skillpack dry run lists 5 executable files in `scripts/`.
 
-  It can also open a browser tab to show mockups and diagrams. That "visual companion" runs a small local server, and the Skillpack CLI lists those scripts as executable files before copying anything. When the doc is approved, it hands off to [writing-plans](https://skills.sh/obra/superpowers/writing-plans) (286.4K installs), which turns the design into bite-sized tasks. Install both.
+  After approval, it hands off to [writing-plans](https://skills.sh/obra/superpowers/writing-plans), which turns the design into bite-sized tasks. writing-plans has 340.4K installs on skills.sh but sits in the same repository, so it isn't ranked separately.
 suitedFor: |
-  teams who want a written, approved design for every non-trivial change, and a plan that follows from it.
+  teams who want an approved design before every non-trivial change.
 ```
 
 ```skill-card
@@ -120,9 +104,9 @@ name: spec-driven-development
 maintainer: "Addy Osmani"
 bestFor: "a spec, a plan and a task list, each reviewed by a human"
 source: { label: addyosmani/agent-skills, url: "https://github.com/addyosmani/agent-skills/tree/main/skills/spec-driven-development" }
-repoStars: "111.3K"
+repoStars: "125.2K"
 installs:
-  count: "66.4K"
+  count: "95.4K"
   url: "https://skills.sh/addyosmani/agent-skills/spec-driven-development"
 license:
   name: "MIT"
@@ -130,24 +114,45 @@ license:
 focus: "Gated spec workflow"
 install: "skillpack install github:addyosmani/agent-skills/skills/spec-driven-development --scope project"
 description: |
-  Addy Osmani's skill runs four gated phases: specify, plan, tasks, implement. A human reviews each one before the next starts. It also says when to skip it: one-line fixes, typos and changes whose requirements are already clear.
+  Addy Osmani's skill runs four gated phases: specify, plan, tasks, implement. A human reviews each one before the next starts. Skip it for single-line fixes and typos, the skill says.
 
-  The spec template covers objective, tech stack, commands, project structure, code style, testing strategy, boundaries, success criteria and open questions. The plan goes to `tasks/plan.md` and the task list to `tasks/todo.md`. Each task gets acceptance criteria, a verification step and the files it touches, and no task should change more than about five files.
-
-  It leans on other skills from the same repository. Task breakdown is delegated to [planning-and-task-breakdown](https://skills.sh/addyosmani/agent-skills/planning-and-task-breakdown) (65.7K installs), and implementation to its incremental and TDD skills. Install those too if you want the full flow.
+  The plan goes to `tasks/plan.md` and the task list to `tasks/todo.md` by default. Each task gets acceptance criteria and a verification step, and none should change more than about five files. Task breakdown follows [planning-and-task-breakdown](https://skills.sh/addyosmani/agent-skills/planning-and-task-breakdown) (93.7K installs).
 suitedFor: |
-  teams who want the spec, the plan and the tasks as files in the repo, with a review step between each.
+  teams who want spec, plan and tasks as files in the repo, with a review between each.
 ```
 
 ```skill-card
 rank: 4
+name: planning-with-files
+maintainer: "OthmanAdi"
+bestFor: "long tasks where the plan has to outlive the session"
+source: { label: othmanadi/planning-with-files, url: "https://github.com/othmanadi/planning-with-files/tree/master/skills/planning-with-files" }
+repoStars: "28.6K"
+installs:
+  count: "51.8K"
+  url: "https://skills.sh/othmanadi/planning-with-files/planning-with-files"
+license:
+  name: "MIT"
+  note: "repository license"
+focus: "Plan that survives resets"
+install: "skillpack install github:othmanadi/planning-with-files/skills/planning-with-files --scope project"
+description: |
+  planning-with-files puts the plan on disk. It keeps `task_plan.md`, `findings.md` and `progress.md`, so the goal, the last result and the next action stay recoverable after a context reset, a new session or a handoff. Its description aims it at work needing 5+ tool calls. For a quick lookup or a small edit, it says to work directly.
+
+  It ships lifecycle hooks (UserPromptSubmit, PreToolUse, PostToolUse, Stop, PreCompact) that run its `scripts/skill-hook.sh`. The Skillpack dry run lists 22 executable files in `scripts/`. Skillpack only copies files and never runs them. The skill says it has no network upload path. Installed as the Claude plugin, it offers `/planning-with-files:plan` (aliases `/pwf` and `/start`) and `/planning-with-files:status`.
+suitedFor: |
+  long, multi-step work that has to survive a context reset or a handoff.
+```
+
+```skill-card
+rank: 5
 name: prd
 maintainer: "GitHub"
 bestFor: "a complete PRD with user stories, technical specs and risks"
 source: { label: github/awesome-copilot, url: "https://github.com/github/awesome-copilot/tree/main/skills/prd" }
-repoStars: "40.5K"
+repoStars: "42.2K"
 installs:
-  count: "24.1K"
+  count: "25.3K"
   url: "https://skills.sh/github/awesome-copilot/prd"
 license:
   name: "MIT"
@@ -155,24 +160,22 @@ license:
 focus: "Full PRD schema"
 install: "skillpack install github:github/awesome-copilot/skills/prd --scope project"
 description: |
-  This PRD skill comes from awesome-copilot, GitHub's community collection for Copilot. It's a plain `SKILL.md`, so it works in Claude Code too. Before writing anything, the agent must interview you about the core problem, success metrics and constraints such as budget, stack or deadline.
+  This PRD skill comes from awesome-copilot, GitHub's community collection for Copilot. It's a plain `SKILL.md`, so it works in Claude Code too. The agent must interview you about the core problem, success metrics and constraints before it writes.
 
-  The document follows a fixed five-part schema: executive summary, user experience and functionality, AI system requirements when they apply, technical specifications, and risks and roadmap. A quality section asks for measurable criteria and shows vague and concrete versions side by side.
-
-  What sets it apart is the AI features section. If you're specifying an LLM-powered feature, it asks for the AI requirements and an evaluation plan. For a small change, the schema can feel heavy.
+  The document follows a fixed five-part schema that ends with risks and a roadmap. For an AI-powered feature, it adds tool requirements and an evaluation strategy.
 suitedFor: |
-  product and engineering teams who want one long-form PRD that covers business goals and technical detail, including AI features.
+  teams who want one long-form PRD, including for AI features.
 ```
 
 ```skill-card
-rank: 5
+rank: 6
 name: create-prd
 maintainer: "Paweł Huryn"
 bestFor: "a lean, one-to-two-page PRD the team can read in minutes"
 source: { label: phuryn/pm-skills, url: "https://github.com/phuryn/pm-skills/tree/main/pm-execution/skills/create-prd" }
-repoStars: "27.5K"
+repoStars: "28.8K"
 installs:
-  count: "10.8K"
+  count: "12.0K"
   url: "https://skills.sh/phuryn/pm-skills/create-prd"
 license:
   name: "MIT"
@@ -180,24 +183,22 @@ license:
 focus: "Lean PRD"
 install: "skillpack install github:phuryn/pm-skills/pm-execution/skills/create-prd --scope project"
 description: |
-  create-prd is part of Paweł Huryn's pm-skills, a collection for product managers. It's lean by default: about one to two pages, roughly 600 to 1,000 words. You get a longer version only if you ask for it.
+  create-prd is part of Paweł Huryn's pm-skills. It's lean by default: about one to two pages, with a longer version only if you ask.
 
-  If the problem, the target users or the success metric is missing, the agent stops and asks up to three short questions, with no PRD in that reply. It can search the web for market and competitor context, and cites its sources. The template has eight sections, including market segments and a six-part value proposition based on jobs to be done.
-
-  Its rules against padding are the part we liked most. No "TBD", no placeholder roles, and nothing invented. It can also review an existing PRD.
+  If the problem, the target users or the success metric is missing, the agent stops and asks up to three short questions first. The template has eight sections, and the skill can also review an existing PRD.
 suitedFor: |
-  product managers and founders who want a short PRD that gets a team to start, not a long spec.
+  product managers who want a short PRD that gets a team to start.
 ```
 
 ```skill-card
-rank: 6
+rank: 7
 name: product-brainstorming
 maintainer: "Anthropic"
 bestFor: "exploring a product problem before deciding what to build"
 source: { label: anthropics/knowledge-work-plugins, url: "https://github.com/anthropics/knowledge-work-plugins/tree/main/product-management/skills/product-brainstorming" }
-repoStars: "33.5K"
+repoStars: "38.3K"
 installs:
-  count: "5.7K"
+  count: "6.6K"
   url: "https://skills.sh/anthropics/knowledge-work-plugins/product-brainstorming"
 license:
   name: "Apache 2.0"
@@ -205,24 +206,22 @@ license:
 focus: "Product thinking partner"
 install: "skillpack install github:anthropics/knowledge-work-plugins/product-management/skills/product-brainstorming --scope project"
 description: |
-  This skill is part of Anthropic's product management plugin in knowledge-work-plugins. It casts the agent as a sharp product thinking partner. The skill tells the agent to push back and bring unexpected angles, rather than churn out deliverables.
+  This skill is part of Anthropic's product management plugin. It casts the agent as a sharp product thinking partner that pushes back and brings unexpected angles. It has four modes: problem exploration, solution ideation, assumption testing and strategy exploration.
 
-  It has four modes: problem exploration, solution ideation, assumption testing and strategy exploration. Each lists what to do and which questions to ask. It also describes frameworks the agent can pull in, including How Might We, jobs to be done, opportunity solution trees, first principles and SCAMPER.
-
-  It sits one step earlier than the rest of this list. Use it to decide what's worth building. Then use a spec or PRD skill to write it down.
+  Use it to decide what's worth building, then write that down with a spec or PRD skill.
 suitedFor: |
-  product managers who want a sparring partner for an idea, before any spec or code exists.
+  product managers who want a sparring partner before any spec exists.
 ```
 
 ```skill-card
-rank: 7
+rank: 8
 name: ce-plan
 maintainer: "Every"
-bestFor: "turning agreed requirements into a durable implementation plan"
+bestFor: "a plan for multi-step work, in software or outside it"
 source: { label: everyinc/compound-engineering-plugin, url: "https://github.com/everyinc/compound-engineering-plugin/tree/main/skills/ce-plan" }
-repoStars: "25.7K"
+repoStars: "26.5K"
 installs:
-  count: "3.8K"
+  count: "4.2K"
   url: "https://skills.sh/everyinc/compound-engineering-plugin/ce-plan"
 license:
   name: "MIT"
@@ -230,20 +229,18 @@ license:
 focus: "How, not what"
 install: "skillpack install github:everyinc/compound-engineering-plugin/skills/ce-plan --scope project"
 description: |
-  ce-plan comes from Every's Compound Engineering plugin. It splits the work cleanly: `ce-brainstorm` decides what to build, `ce-plan` decides how, and `ce-work` carries it out. ce-plan never implements. It researches, decides and writes the plan.
+  ce-plan comes from Every's Compound Engineering plugin. It writes structured plans for multi-step work, software and non-software. The split is in the skill itself: `ce-brainstorm` defines WHAT, `ce-plan` plans HOW, and `ce-work` executes. ce-plan researches, decides and writes the plan. It never implements.
 
-  It first sizes the request. A small change gets a few sentences in chat, bounded work gets a short brief, and anything with real decisions or risk gets a full plan file. Authentication, payments, migrations and external contracts always get the full plan. It asks one question at a time.
-
-  It's the most involved skill here. The `SKILL.md` sends the agent to several reference files in the folder, and the folder includes scripts that the Skillpack CLI lists as executable. It also assumes the rest of the plugin for the steps before and after.
+  The smallest valid plan is a few sentences in chat, while authentication, payments, migrations and external contracts get a durable plan whatever their size. The Skillpack dry run lists 3 executable files in `scripts/`.
 suitedFor: |
-  teams already using Compound Engineering, or anyone who wants plans sized to the risk of the change.
+  teams already using Compound Engineering, or anyone who wants plans sized to the work.
 ```
 
-A few skills just missed the list. Warp's [write-product-spec](https://skills.sh/warpdotdev/common-skills/write-product-spec) (28.7K installs) is well written but describes specs for Warp itself. BMad's [bmad-brainstorming](https://skills.sh/bmad-code-org/bmad-method/bmad-brainstorming) (12.4K) expects the BMad method to be set up in the project. Matt Pocock's [to-prd](https://skills.sh/mattpocock/skills/to-prd) (351.6K) turns a conversation into a PRD, but we kept one skill per repository.
+Two skills just missed the list. Warp's [write-product-spec](https://skills.sh/warpdotdev/common-skills/write-product-spec) (29.9K installs) describes specs for Warp itself. BMad's [bmad-brainstorming](https://skills.sh/bmad-code-org/bmad-method/bmad-brainstorming) (33.8K) expects the BMad method to be set up in the project.
 
 ## Side-by-side comparison
 
-Ranked by adoption, with maintainer, license and scope shown for each skill. Data from skills.sh and GitHub, collected October 28, 2026. Stars are for each skill's whole GitHub repository.
+Data from skills.sh and GitHub, collected December 16, 2026. Stars count each skill's whole repository.
 
 ```skill-comparison
 ```
@@ -256,6 +253,8 @@ secondary: { label: "How to share Claude Code skills with your team", href: /blo
 ```
 
 ## Which planning skill fits your use case
+
+Start from the job. Pick grill-me or brainstorming while the idea is still open, and planning-with-files when the work outlives one session.
 
 ```use-cases
 rows:
@@ -271,6 +270,10 @@ rows:
     start: "spec-driven-development"
     add: "planning-and-task-breakdown"
     why: "Gated phases with a review between each"
+  - useCase: "Long tasks that outlive one session"
+    start: "planning-with-files"
+    add: "grill-me (with grilling) or brainstorming"
+    why: "Plan, findings and progress kept on disk"
   - useCase: "A full PRD for an AI feature"
     start: "prd"
     add: "grill-me (with grilling)"
@@ -285,32 +288,28 @@ rows:
     why: "A few lines for small work, a full plan for risky work"
 ```
 
-## How to install and share these skills with your team
+## Install and share these skills with your team
 
-Each command above installs a public GitHub folder with the Skillpack CLI, without an account. The CLI resolves the branch or tag to an exact commit, shows you the source and any executable files, and asks before copying anything. It never runs package scripts. With `--scope project`, the skill lands in `.agents/skills/`, which OpenCode reads, with managed copies in `.claude/skills/` for Claude Code and `.codex/skills/` for Codex. The exact commit is recorded in `.companion/skills.lock.json`. Commit that lockfile, and `skillpack sync --frozen` gives every teammate and every CI run the same files ([full install guide](/blog/how-to-install-skills-in-claude-code)).
+Each command above installs a public GitHub folder with the Skillpack CLI. The CLI shows you the source and any executable files, and asks before copying anything. With `--scope project`, it records the exact commit in `.companion/skills.lock.json`. Commit the lockfile, and `skillpack sync --frozen` gives every teammate and every CI run the same files ([full install guide](/blog/how-to-install-skills-in-claude-code)). You can also copy a skill's folder into `.claude/skills/` by hand, but then nothing records which commit you copied.
 
-Planning is where version drift shows up first. If one developer's agent asks five rounds of questions and another's jumps straight to code, your specs and plans stop looking alike, and reviews get harder.
-
-A skill can also be installed by hand: copy its folder into `.claude/skills/` in your repository, and Claude Code picks it up. Nothing records which commit you copied, though, so keeping teammates on the same version is up to you.
-
-To share a skill with your organization, add `--share-org`. Once the CLI is signed in to your Skillpack workspace, it publishes a copy there and keeps the license and GitHub provenance. It refuses to overwrite an organization skill that already has the same name:
+To share a skill with your organization, add `--share-org`. Once the CLI is signed in to your Skillpack workspace, it publishes a copy there:
 
 ```bash
 skillpack install github:obra/superpowers/skills/brainstorming --scope project --share-org
 ```
 
-Skillpack is open source (MIT) and can run on your own infrastructure. For other use cases, see our rankings for [testing](/blog/best-claude-code-skills-testing), [code review](/blog/best-claude-code-skills-code-review) and [frontend design](/blog/best-claude-code-skills-frontend-design), the [overall top Claude Code skills](/blog/best-claude-code-skills), or [write your own skill](/blog/how-to-create-a-claude-code-skill).
+For other use cases, see the rankings for [testing](/blog/best-claude-code-skills-testing), [code review](/blog/best-claude-code-skills-code-review) and [frontend design](/blog/best-claude-code-skills-frontend-design), the [overall top Claude Code skills](/blog/best-claude-code-skills), or [write your own skill](/blog/how-to-create-a-claude-code-skill).
 
 ## FAQ
 
 ```faq
 items:
   - question: "What is the best Claude Code skill for planning?"
-    answer: "By installs on skills.sh, it's Matt Pocock's grill-me, with 1.45M installs on October 28, 2026. It interviews you about a plan until every decision is settled. Install it with grilling, the skill it calls."
+    answer: "By installs on skills.sh, it's Matt Pocock's grill-me, with 1.72M installs on December 16, 2026. grill-me keeps questioning you until every decision in the plan is settled. Install it with grilling, the skill it calls."
   - question: "What's the difference between grill-me and brainstorming?"
     answer: "grill-me asks rounds of numbered questions with recommended answers until you confirm a shared understanding. brainstorming has the agent propose approaches, write a design doc and get your approval, then hands off to writing-plans."
   - question: "Is there a PRD skill for Claude Code?"
-    answer: "Yes. GitHub's prd skill from awesome-copilot writes a full five-part PRD. Paweł Huryn's create-prd writes a lean one-to-two-page version. Both ask you questions before writing."
+    answer: "Yes. GitHub's prd skill from awesome-copilot writes a full five-part PRD. Paweł Huryn's create-prd writes a lean one-to-two-page version. prd interviews you first, and create-prd asks when key facts are missing."
   - question: "Doesn't Claude Code already have a plan mode?"
     answer: "It does, and these skills work alongside it. Plan mode stops the agent from editing files. A planning skill gives it a method: which questions to ask, which document to write, and when it may start coding."
   - question: "How do I install a planning skill in Claude Code?"
@@ -318,7 +317,7 @@ items:
   - question: "Do these planning skills work with Codex and Cursor?"
     answer: "They're plain `SKILL.md` folders, so they work in any agent that reads Agent Skills. See [how to use skills in Codex](/blog/how-to-use-skills-in-codex) and [how to use skills in Cursor](/blog/how-to-use-skills-in-cursor)."
   - question: "What licenses do these skills use?"
-    answer: "Six declare MIT and one, Anthropic's product-brainstorming, uses Apache 2.0 through its repository."
+    answer: "Seven declare MIT and one, Anthropic's product-brainstorming, uses Apache 2.0 through its repository."
 ```
 
 ## Try Skillpack for free
