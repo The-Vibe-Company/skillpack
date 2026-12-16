@@ -34,6 +34,15 @@ Its first answer: "STOP: the repository has 11 tracked symbolic links. A link ca
 
 Fair enough. After a rerun with `--skip-symlinks`, the planner counted 203 units and drafted its question: "May I start about 332 agent processes", it began, "for about 6 hours at effort medium". It prints agents and hours, no dollars.
 
+```text
+advise: STOP: the repository has 11 tracked symbolic links. ...
+advise: 203 units, 1738 files. Threat model: no. Code can run offline: no.
+  ...
+  - May I start about 332 agent processes, 4 at a time, for about 6 hours at effort medium (high takes longer)? (DELEGATION.md)
+```
+
+That's the planner's estimate, not a bill.
+
 Then, scoped. One package of 7 files: about 24 agents, about 0.6 hours. One change: 1 agent, about 0.2 hours.
 
 Same repo. You pick the size.
