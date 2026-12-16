@@ -32,7 +32,7 @@ On December 16, 2026, Skillpack pointed that planner, and only the planner, at i
 
 Its first answer: "STOP: the repository has 11 tracked symbolic links. A link can make the audit read a file outside the repository and send it to the model provider."
 
-Fair enough. Rerun with `--skip-symlinks`, the planner counted 203 units and drafted its question: "May I start about 332 agent processes", it began, "for about 6 hours at effort medium". It prints agents and hours, no dollars.
+Fair enough. After a rerun with `--skip-symlinks`, the planner counted 203 units and drafted its question: "May I start about 332 agent processes", it began, "for about 6 hours at effort medium". It prints agents and hours, no dollars.
 
 Then, scoped. One package of 7 files: about 24 agents, about 0.6 hours. One change: 1 agent, about 0.2 hours.
 
@@ -78,9 +78,9 @@ rm -rf "${SKILLS:?}/security-audit" && cp -rL ~/src/security-audit-skill/skills/
 With the Skillpack CLI, a dry run on December 16, 2026 looked like this:
 
 ```bash
-# Printed by the dry run:
-# WARNING: This third-party skill has not been verified by Skillpack.
 skillpack install github:cloudflare/security-audit-skill/skills/security-audit --scope user --dry-run
+# The dry run printed:
+# WARNING: This third-party skill has not been verified by Skillpack.
 ```
 
 It planned copies into `~/.claude/skills/security-audit`, `~/.codex/skills/security-audit` and `~/.agents/skills/security-audit`, and printed: "Skillpack will only copy files; it will never run package scripts." Remove `--dry-run` to install.
