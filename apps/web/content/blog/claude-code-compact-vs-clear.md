@@ -14,7 +14,7 @@ You're deep in a task, Claude Code summarizes the conversation on its own, and t
 
 `/compact` keeps you in the same conversation and replaces the history with a summary, which you can point at what matters. `/clear` starts a new conversation with empty context. Context is everything Claude has in front of it right now. `/clear` keeps project memory and costs nothing. The rule: same task and a long chat, type `/compact` with a focus. New task, type `/clear`.
 
-Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Claude Code docs, mainly the pages on [commands](https://code.claude.com/docs/en/commands), [the context window](https://code.claude.com/docs/en/context-window), [model configuration](https://code.claude.com/docs/en/model-config), [costs](https://code.claude.com/docs/en/costs), [memory](https://code.claude.com/docs/en/memory), [best practices](https://code.claude.com/docs/en/best-practices) and [environment variables](https://code.claude.com/docs/en/env-vars), as they stood on December 17, 2026.
+Disclosure: Skillpack, the site you're reading, is a tool to share skills with your whole team. The facts here come from the Claude Code docs, mainly the pages on [commands](https://code.claude.com/docs/en/commands), [the context window](https://code.claude.com/docs/en/context-window), [model configuration](https://code.claude.com/docs/en/model-config), [costs](https://code.claude.com/docs/en/costs), [memory](https://code.claude.com/docs/en/memory), [best practices](https://code.claude.com/docs/en/best-practices), [environment variables](https://code.claude.com/docs/en/env-vars) and [how Claude Code works](https://code.claude.com/docs/en/how-claude-code-works), as they stood on December 17, 2026.
 
 ## Compact or clear: which one fits right now?
 
@@ -37,7 +37,7 @@ The command is picked. Next question: what survives it.
 
 ## What survives /compact, and what survives /clear?
 
-Your project-root `CLAUDE.md`, auto memory and the plan reload from disk. Instructions you only typed in chat depend on the summary, and they may not make it.
+After `/compact`, your project-root `CLAUDE.md`, auto memory and the plan reload from disk. After `/clear`, project memory stays and the old conversation waits in `/resume`.
 
 | | `/compact` | `/clear` |
 |---|---|---|
@@ -56,7 +56,7 @@ After a compaction, per the docs, Claude gets back:
 
 Nested `CLAUDE.md` files in subdirectories and rules scoped to a path come back on demand.
 
-Now the losses. The summary keeps your requests and key code snippets, but the docs warn that "detailed instructions from early in the conversation may be lost." Did an instruction vanish after compaction? The [memory page of the docs](https://code.claude.com/docs/en/memory) lists the suspects. It was given only in conversation. Or it lives in a nested `CLAUDE.md` that hasn't reloaded yet. Or it's a path-scoped rule that hasn't matched a file since. The fix sits on the same page: "Add conversation-only instructions to CLAUDE.md to make them persist."
+Now the losses. The summary keeps your requests and key code snippets, but the [docs warn](https://code.claude.com/docs/en/how-claude-code-works) that "detailed instructions from early in the conversation may be lost." Did an instruction vanish after compaction? The [memory page of the docs](https://code.claude.com/docs/en/memory) lists the suspects. It was given only in conversation. Or it lives in a nested `CLAUDE.md` that hasn't reloaded yet. Or it's a path-scoped rule that hasn't matched a file since. The fix sits on the same page: "Add conversation-only instructions to CLAUDE.md to make them persist."
 
 That covers a compact you ask for. The automatic pass works the same way, and it now runs earlier.
 
