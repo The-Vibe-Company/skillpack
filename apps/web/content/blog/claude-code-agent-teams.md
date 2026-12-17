@@ -70,7 +70,7 @@ The off switch is the same line with `"0"`. You don't need a new session. The ne
 
 More fine print before you flip it:
 
-- `/resume` and `/rewind` do not restore teammates running in the default in-process mode. After a resume, the lead may message teammates that no longer exist. Tell it to spawn new ones.
+- `/resume` and `/rewind` (both in the [Claude Code cheat sheet](/blog/claude-code-cheat-sheet)) do not restore teammates running in the default in-process mode. After a resume, the lead may message teammates that no longer exist. Tell it to spawn new ones.
 - Sometimes the lead starts implementing tasks itself. The docs' reply: "Wait for your teammates to complete their tasks before proceeding".
 - Two teammates editing the same file leads to overwrites. Give each teammate its own set of files.
 
