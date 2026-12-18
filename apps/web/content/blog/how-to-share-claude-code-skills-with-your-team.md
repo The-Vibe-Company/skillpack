@@ -1,50 +1,49 @@
 ---
-title: "How to Share Claude Code Skills With Your Team"
-description: "Four ways to share Claude Code skills with your team: commit them to the repo, ship a plugin, provision them in claude.ai, or use a Skills Hub with a lockfile."
+title: "How to Share Claude Code Skills With Your Team (4 Ways)"
+description: "Four ways to share Claude Code skills with your team: git repo, plugins, claude.ai sharing or provisioning, and Skillpack's lockfile for multi-agent CI."
 slug: how-to-share-claude-code-skills-with-your-team
 date: 2026-10-15
+updated: 2026-12-18
 tags: ["Claude Code", "Agent Skills", "Skillpack CLI", "Teams"]
 author: "Stan Girard"
 authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 ---
 
-# How to share Claude Code skills with your team
+# How to Share Claude Code Skills With Your Team (4 Ways)
 
-Someone on your team writes a great skill. Maybe it's a `SKILL.md` that gets Claude Code to write release notes your way, or to run the migration checklist without skipping steps. They paste it in Slack or drop it in a gist, and everyone copies it into their own `~/.claude/skills/` folder.
+To share Claude Code skills with your team, pick one of four routes. Commit them to the repo's `.claude/skills/` for a single project. Ship a Claude Code plugin marketplace for Claude-only teams. Use claude.ai sharing, the org library, or provisioning on Team and Enterprise plans. Use Skillpack's Skills Hub and lockfile for multiple agents and CI.
 
-Two weeks later there are four versions of that skill. One person fixed a bug in theirs. Another never got the fix. Nobody knows which copy CI uses, or what changed.
-
-That's the real problem. Getting a file to a teammate is easy. Keeping the whole team on the same version isn't.
-
-This guide goes through the options you have today, what each one is good at, and a setup that keeps every machine and every CI run on the same skills. If you're new to the format, start with [What is SKILL.md?](/blog/what-is-skill-md).
-
-## Why copy-paste breaks down
-
-A skill is a folder with a `SKILL.md` file and maybe a few scripts. That makes it easy to share, and just as easy to fork by accident. When skills travel through Slack or gists:
-
-- **There's no version.** You can't tell if your copy is the latest one.
-- **Fixes don't spread.** The author improves the skill. Everyone else's copy stays the same.
-- **Local edits go unnoticed.** Someone tweaks their copy, and Claude behaves differently on their machine only.
-- **CI and cloud sessions miss them.** Claude Code's docs say personal skills in `~/.claude/skills/` aren't loaded in cloud sessions or routines ([Claude Code docs](https://code.claude.com/docs/en/skills)). If a skill only lives on your laptop, those runs don't get it.
-- **Each agent has its own folder.** If part of the team uses Codex or OpenCode, the same skill gets copied to even more places.
+Sending a file is easy. Keeping everyone on the same version is the hard part. A skill pasted in Slack carries no version, so the author's fixes never reach the other copies. New to the format? Start with [What is SKILL.md?](/blog/what-is-skill-md).
 
 ## Where Claude Code loads skills from
 
-Before you pick a method, it helps to know where Claude Code looks. The official docs list these locations ([Claude Code docs, where skills load](https://code.claude.com/docs/en/skills)):
+Every sharing method lands in one of these locations, listed in the December 2026 [Claude Code docs](https://code.claude.com/docs/en/skills).
 
 | Location | Path | Who gets it |
 |---|---|---|
-| Personal | `~/.claude/skills/<name>/SKILL.md` | You, in all your projects on this machine |
-| Project | `.claude/skills/<name>/SKILL.md` | Anyone working in the repo, once it's committed |
-| Plugin | `<plugin>/skills/<name>/SKILL.md` | Anyone who enables the plugin, as `/plugin-name:skill-name` |
-| Enterprise | `.claude/skills/` in the managed settings directory | All users on machines your organization manages |
-| claude.ai account | Skills enabled for your claude.ai account | Sessions where you sign in with that account |
+| Enterprise | `.claude/skills/<skill-name>/SKILL.md` in managed settings | Everyone under your organization's managed settings |
+| Personal | `~/.claude/skills/<skill-name>/SKILL.md` | You, on this machine |
+| Project | `.claude/skills/<skill-name>/SKILL.md` | Anyone working in the repo, once committed |
+| Nested | `<subdir>/.claude/skills/<skill-name>/SKILL.md` | People working in that subdirectory |
+| Additional directory | A directory passed with `--add-dir` | Sessions started with that flag |
+| Plugin | `<plugin>/skills/<skill-name>/SKILL.md` | Anyone who enables the plugin, as `/plugin-name:skill-name` |
+| claude.ai account | Synced skills | Sessions signed in with that account |
 
-Each sharing method below maps to one of these locations.
+**Cowork and cloud sessions are different.** They don't read `~/.claude/skills/` on your machine, and neither do cloud scheduled tasks. They load the skills enabled for your claude.ai account, which you manage at `claude.ai/customize/skills/yours`. Cloud sessions also load skills committed to the repo's `.claude/skills/`, but not plugins enabled only in user settings. Desktop scheduled tasks run locally, so they do load `~/.claude/skills/`.
+
+**Two names are reserved.** Don't name a skill folder `synced` in any capitalization, because `~/.claude/skills/synced/` already uses it. Skip `anthropic-skills` and `anthropic-skills:*` outside a plugin too.
+
+Shared skill not showing up? On Claude Code v2.1.233 or later, this command finds `SKILL.md` files whose frontmatter doesn't parse:
+
+```sh
+claude plugin validate .claude/skills
+```
+
+For other causes, see [Claude Code skills not working](/blog/claude-code-skills-not-working).
 
 ## Option 1: commit skills to the repo
 
-The simplest setup: put the skill in `.claude/skills/` at the root of the repo and commit it.
+Put the skill in `.claude/skills/` and commit it.
 
 ```sh
 mkdir -p .claude/skills/release-notes
@@ -53,158 +52,132 @@ git add .claude/skills/release-notes
 git commit -m "Add release-notes skill"
 ```
 
-Everyone who pulls the repo gets the skill. Changes go through pull requests like any other code. Claude Code also loads skills from parent directories up to the repo root, so this works in monorepos too.
+Everyone who pulls the repo gets the skill, cloud sessions included, and changes go through pull requests. In a monorepo, a package can carry its own skills in `<subdir>/.claude/skills/`.
 
-**Good for:** skills that belong to one repo, like a deploy recipe or a project's test conventions.
+**Good for:** skills that belong to one repo, like a deploy recipe or that project's test conventions.
 
-**Where it breaks:** skills that apply to many repos. A [code review checklist](/blog/best-claude-code-skills-code-review) ends up copied into ten repos, and the copies drift again. Some teams put shared skills in their own repo and pull it in as a git submodule. That works, but submodules come with their own friction, and you still can't easily tell which version each repo runs.
+**Where it stops:** skills that apply to many repos. A [code review checklist](/blog/best-claude-code-skills-code-review) gets copied into every repo, and the copies drift.
 
 ## Option 2: package skills as a Claude Code plugin
 
-A Claude Code plugin bundles skills, and optionally hooks, agents and MCP configs, behind a `.claude-plugin/plugin.json` manifest. You publish plugins through a marketplace, which can be a git repo. Teammates add it with `claude plugin marketplace add <owner>/<repo>` and install a plugin by name ([Claude Code docs, create a marketplace](https://code.claude.com/docs/en/plugins/create-marketplace)).
+A plugin bundles skills behind a `.claude-plugin/plugin.json` manifest, and it can also carry hooks, agents, and MCP configs. Not sure when you need MCP? Read [Agent Skills vs MCP](/blog/agent-skills-vs-mcp). You distribute the plugin through a marketplace, such as a git repo, and teammates add it with one command ([Claude Code docs](https://code.claude.com/docs/en/plugins/create-marketplace)):
+
+```sh
+claude plugin marketplace add <owner>/<repo>
+```
 
 **Good for:** Claude Code-only teams that want to ship a bundle, not just skills.
 
-**Where it breaks:** it only works in Claude Code. Teammates on Codex or OpenCode get nothing from it. Plugin skills are namespaced (`/plugin-name:skill-name`), so anything that called the old name needs updating. And it's one more manifest and marketplace repo to maintain.
+**Where it stops:** it only works in Claude Code. Skills get a namespace, `/plugin-name:skill-name`, and a plugin enabled only in user settings won't load in cloud sessions.
 
-## Option 3: provision skills from claude.ai
+## Option 3: share, publish, or provision from claude.ai
 
-On Claude Team and Enterprise plans, organization owners can upload a skill in organization settings, and it's provisioned to everyone in the organization. Provisioned skills also load in Claude Code for users who sign in with their Claude account ([Claude Help Center](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization)).
+Claude Team and Enterprise plans now offer three paths, and only the last one needs an owner.
 
-**Good for:** companies already on a Claude Team or Enterprise plan that want admins to roll out approved skills.
+**Share with colleagues.** Share a custom skill you created with specific people by name or email, which creates a link. Enterprise plans can also share with a group when the Share with groups toggle is on. Sharing works in chat and Cowork. Shared skills are view-only, show the owner's name, and appear grayed out until the recipient enables them. Owner updates arrive on next use. Access can be revoked anytime, and it ends automatically when someone leaves the org ([Claude Help Center](https://support.claude.com/en/articles/12512180-use-skills-in-claude)).
 
-**Where it breaks:** you need one of those plans, and an admin uploads each skill. It's tied to Claude accounts, so Codex and OpenCode users are left out. And a repo doesn't get a pinned version you can check in CI.
+**Publish to org.** Click "Publish to org" to submit a skill to the organization's library. If the org requires review, you propose Available to install, Installed by default, or Required. A reviewer approves it, can change the option, and picks everyone or specific groups. Optional security scanning holds the listing until it passes, usually a few minutes. Updates go through the same review, and people stay on the approved version until then.
+
+**Owner provisioning.** Owners open `Organization settings > Plugins & skills`, click Add, then upload a skill `.zip` with `SKILL.md` or create a skill. Two Policy tab toggles must be on: Cloud code execution and file creation, and Skills. Provisioned skills are enabled by default, though people can toggle them off ([Claude Help Center](https://support.claude.com/en/articles/13119606-provision-and-manage-skills-for-your-organization)).
+
+Owner-provisioned skills also load in Claude Code for signed-in users. Don't want that? Set `syncClaudeAiSkills` to `false` in Claude Code managed settings.
+
+**Good for:** teams on those plans that work in chat and Cowork as much as in Claude Code.
+
+**Where it stops:** it's tied to Claude accounts, so Codex and OpenCode users get nothing. No file in the repo records the version, which leaves CI with nothing to check.
 
 ## Option 4: a versioned Skills Hub with a lockfile
 
-What's missing above is something package managers solved for code years ago: one source of truth, numbered versions, and a lockfile in each repo that says exactly what's installed.
+The options above leave a gap: one source of truth, numbered versions, and a lockfile in each repo. [Skillpack](https://skillpack.app) fills it. Disclosure: the author's company, The Vibe Company, builds it. Skillpack is an open-source, self-hostable Skills Hub where organization skills are shared with every member and personal skills stay with their creator. Each publication is an immutable version, and one install can target Claude Code, Codex, and OpenCode.
 
-That's what [Skillpack](https://skillpack.app) does. It's an open-source Skills Hub built by The Vibe Company. Your organization has a shared library of `SKILL.md` packages. Every member can read and manage the organization's skills, and personal skills stay private to their creator. Each publication is an immutable version, so you can read a skill's history instead of guessing.
-
-Skillpack installs the same skill for Claude Code, Codex and OpenCode.
-
-[Sign up on Skillpack](https://skillpack.app/login) to set up a shared skills library for your team, then follow the steps below.
+[Sign up on Skillpack](/login), then follow the steps below.
 
 ## Step by step: share a skill with Skillpack
 
+These commands were verified on Skillpack CLI 0.3.5 on 2026-12-18.
+
 ### 1. Install the CLI and sign in
 
-The CLI is a single native binary for macOS, Linux and Windows, not an npm package. Get the installer from the [GitHub releases](https://github.com/The-Vibe-Company/skillpack/releases), then approve it in your browser:
+The CLI is a native binary for macOS, Linux, and Windows, not an npm package. Get it from the [GitHub releases](https://github.com/The-Vibe-Company/skillpack/releases), then sign in:
 
 ```sh
 skillpack auth login
 ```
 
-### 2. Validate and publish the skill to your organization
+Something off? Run `skillpack doctor`.
 
-From the folder that holds the skill:
+### 2. Validate and publish to your organization
 
 ```sh
 skillpack skills validate ./release-notes
 skillpack skills publish ./release-notes --scope org
 ```
 
-`validate` checks the package locally. `publish --scope org` uploads it to the organization library. The first publication is version 1.0.0. Later ones get the next version number unless you pass `--version`. Want to keep it private for now? Use `--scope personal`. You can share a personal skill with the organization later. That move is one-way, and only the skill's owner can make it.
+`validate` checks the package locally, and `publish --scope org` shares it with the organization. Not ready? Use `--scope personal`. `--version` sets the version yourself.
 
-Teammates can see what's available with `skillpack skills list`, and a skill's history with `skillpack skills versions release-notes`.
+Teammates browse with `skillpack skills list` and read a skill's history with `skillpack skills versions release-notes`.
 
 ### 3. Install it into the repo
-
-In each repo that should use the skill:
 
 ```sh
 skillpack install release-notes --scope project --tools claude-code,codex,opencode
 ```
 
-A project install writes the skill to `.agents/skills/`, adds a copy where each agent looks for skills (`.claude/skills/` for Claude Code), and records the skill in `.companion/skills.lock.json` with its version and checksum. No `CLAUDE.md` or `AGENTS.md` edit is needed.
+A project install writes the shared copy to `.agents/skills/`, then copies it to each requested agent folder, such as `.claude/skills/` for Claude Code. Why two folders? See [open standard vs vendor folders](/blog/agent-skills-open-standard-vs-vendor-folders).
 
-Add `--dry-run` to see what would change first. To hold a skill at a version, use `--version 1.2.0` for an exact one, or `--pin` to pin the one you're installing. More install details: [How to install skills in Claude Code](/blog/how-to-install-skills-in-claude-code).
+It also records version, source, and sha256 checksums in `.companion/skills.lock.json`. Useful flags: `--dry-run`, `--version`, `--pin`, and `--yes`. More detail is in [how to install skills in Claude Code](/blog/how-to-install-skills-in-claude-code).
 
 ### 4. Commit the skills and the lockfile
 
-Commit the installed skill folders and `.companion/skills.lock.json`. Then the skills are there after any fresh clone, cloud sessions included. Don't commit the temporary `.skillpack-stage-*` or `.skillpack-backup-*` files.
-
-The lockfile is now the record. Anyone reviewing a pull request can see which skill changed, and to which version.
+Commit the installed skill folders and `.companion/skills.lock.json`, so every fresh clone has the skills, cloud sessions included. Don't commit temporary `.skillpack-stage-*` or `.skillpack-backup-*` files.
 
 ### 5. Check skills in CI with frozen sync
-
-Teammates and CI run:
 
 ```sh
 skillpack sync --frozen
 ```
 
-Frozen sync checks the committed skills against the lockfile, offline. If a copy is missing, it restores it from another verified copy in the repo. If every copy is missing, it needs credentials for your organization to download the exact locked version. In CI, pass `SKILLPACK_API_KEY` through the runner's secret environment.
+Frozen sync verifies the committed skills against the lockfile, offline. It restores a missing copy from another verified copy in the repo. If every copy is missing, it downloads with your org credentials, or `SKILLPACK_API_KEY` in CI.
 
-If someone edited a skill locally, frozen sync fails instead of quietly accepting it. It leaves the files and the lockfile alone, and it never rewrites the lockfile. That's the check you want. The skill CI runs is the one the team agreed on.
-
-For a full CI setup with exit codes and a GitHub Actions example, see [how to check agent skills in CI](/blog/how-to-check-agent-skills-in-ci).
+Someone edited a skill locally? Frozen sync exits 9 without modifying files or rewriting the lockfile. For a full pipeline, read [how to check agent skills in CI](/blog/how-to-check-agent-skills-in-ci).
 
 ### 6. Ship updates through a pull request
 
-When the author improves the skill, they publish again:
-
-```sh
-skillpack skills publish ./release-notes --scope org
-```
-
-In each repo, preview the update first, then apply it:
+After the author publishes a new version, preview the update in each repo, then apply it:
 
 ```sh
 skillpack update --all --dry-run
 skillpack update --all
 ```
 
-Pinned skills stay put, and local edits are kept. Commit the updated skills and lockfile in a pull request. The diff shows which skills moved, so updates get reviewed like any dependency bump.
+`update` preserves local edits and pinned versions. Commit the updated skills and lockfile in a pull request, like any dependency bump.
 
 ## Which option should you pick?
 
-| | Copy-paste | Commit to repo | Claude Code plugin | claude.ai provisioning | Skillpack |
-|---|---|---|---|---|---|
-| Versions | None | Git history, per repo | Plugin version | Admin uploads | Immutable versions + lockfile |
-| Works across repos | Manual | Copy per repo | Yes | Yes | Yes |
-| Claude Code | Yes | Yes | Yes | Yes, signed-in users | Yes |
-| Codex / OpenCode | Manual | Manual copies | No | No | Yes |
-| Lockfile check in CI | No | No | No | No | `skillpack sync --frozen` |
-| Needs | Nothing | Nothing | Marketplace repo | Claude Team or Enterprise | Skillpack account |
+| | Commit to repo | Claude Code plugin | claude.ai sharing and provisioning | Skillpack |
+|---|---|---|---|---|
+| Versions | Git history, per repo | Managed in the marketplace | Auto-update or reviewed updates | Immutable versions + lockfile |
+| Works across repos | Copy per repo | Yes | Yes | Yes |
+| Codex / OpenCode | Manual copies | No | No | Yes |
+| Lockfile check in CI | No | No | No | `skillpack sync --frozen` |
+| Needs | Nothing | Marketplace repo | Claude Team or Enterprise | Skillpack account |
 
-A simple rule:
-
-- **One repo, Claude Code only:** commit skills to `.claude/skills/`. It's free and it works.
-- **Claude Code only, many repos, plus hooks or MCP configs:** a plugin marketplace.
-- **Already on Claude Team or Enterprise and admin-driven:** claude.ai provisioning.
-- **Skills shared across repos, agents and CI, with versions you can review:** a Skills Hub like Skillpack.
-
-You can mix them. Personal skills in `~/.claude/skills/` still work next to project skills.
-
-## What to share first
-
-Start with the instructions people already repeat in code review or in Slack:
-
-- **Code review checklist:** what your team actually checks for.
-- **Release notes or changelog format.**
-- **Commit and branch conventions.**
-- **Test conventions:** framework, naming, what counts as covered.
-- **Runbooks:** migrations, incident write-ups, deploy steps.
-
-If you keep pasting the same instructions into prompts, that's a skill waiting to be written. If it also needs live access to a system, like your issue tracker, pair it with an MCP server. See [Agent Skills vs MCP](/blog/agent-skills-vs-mcp).
+A simple rule: one repo on Claude Code only, commit to `.claude/skills/`. Many repos, several agents, and CI that must verify versions call for a Skills Hub like Skillpack. You can mix routes. Start with the instructions people already repeat in code review, like the review checklist and runbooks.
 
 ## FAQ
 
 ```faq
 items:
-  - question: "Can I share a skill without any tool?"
-    answer: "Yes. Commit it to `.claude/skills/` in the repo. For a skill that belongs to one repo, that's the right call."
-  - question: "Do personal skills work in Claude Code cloud sessions?"
-    answer: "Not from `~/.claude/skills/` on your machine, per Claude Code's docs. Commit the skill to the repo's `.claude/skills/`, or enable it on your claude.ai account."
-  - question: "What file should I commit with Skillpack?"
-    answer: "The installed skill folders and `.companion/skills.lock.json`."
-  - question: "Does Skillpack work with Codex and OpenCode?"
-    answer: "Yes. `--tools claude-code,codex,opencode` installs the same skill for all three."
-  - question: "What happens if someone edits a shared skill locally?"
-    answer: "`skillpack sync --frozen` reports the drift and fails, without touching the files or the lockfile. `skillpack update` preserves local edits instead of overwriting them."
+  - question: "What is the best tool to share Claude Code skills with my team?"
+    answer: "It depends on scope. For one repo, commit skills to `.claude/skills/`. For Claude Code-only teams that also ship hooks, use a plugin marketplace. On Claude Team or Enterprise plans, use claude.ai sharing or the org library. For several repos, several agents, and CI checks, use Skillpack with its lockfile."
+  - question: "Can I share a Claude skill with a colleague without an admin?"
+    answer: "Yes, on Claude Team and Enterprise plans. Share a custom skill you created with specific colleagues by name or email. Group sharing is Enterprise only. The skill is view-only and grayed out until the recipient enables it. Updates arrive on next use, and you can revoke access anytime."
+  - question: "Do shared skills work in Cowork and Claude Code cloud sessions?"
+    answer: "Only some do. Cowork and cloud sessions don't read `~/.claude/skills/` on your machine. They load skills enabled for your claude.ai account, and cloud sessions also load skills committed to the repo's `.claude/skills/`. Plugins enabled only in user settings don't load in cloud sessions."
+  - question: "Can one shared skill work in Claude Code, Codex, and OpenCode?"
+    answer: "Yes, with Skillpack. Run `skillpack install <slug> --scope project --tools claude-code,codex,opencode`. The shared copy goes to `.agents/skills/`, and each requested agent folder gets a copy, such as `.claude/skills/` for Claude Code. Version, source, and sha256 checksums land in `.companion/skills.lock.json`, which you commit."
+  - question: "What happens in CI if someone edits a shared skill locally?"
+    answer: "`skillpack sync --frozen` verifies the committed skills against `.companion/skills.lock.json` offline. On local drift it exits with code 9, without modifying files or rewriting the lockfile. Missing copies are restored from another verified copy in the repo, or downloaded with `SKILLPACK_API_KEY`."
 ```
 
-## Get started
-
-Done pasting skills into Slack? [Sign up on Skillpack](https://skillpack.app/login), publish your first skill to your organization, and install it in Claude Code, Codex and OpenCode with one command.
+Done pasting skills into Slack? [Sign up on Skillpack](/login) and publish your first skill.
