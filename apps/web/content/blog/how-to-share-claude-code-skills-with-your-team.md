@@ -180,4 +180,4 @@ items:
     answer: "`skillpack sync --frozen` verifies the committed skills against `.companion/skills.lock.json` offline. On local drift it exits with code 9, without modifying files or rewriting the lockfile. Missing copies are restored from another verified copy in the repo, or downloaded with `SKILLPACK_API_KEY`."
 ```
 
-Done pasting skills into Slack? [Sign up on Skillpack](/login) and publish your first skill.
+Done pasting skills into Slack? [Create your Skillpack account](/login) and publish your first skill.
