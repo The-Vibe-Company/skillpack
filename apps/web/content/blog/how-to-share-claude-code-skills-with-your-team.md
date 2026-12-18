@@ -13,6 +13,8 @@ authorRole: "co-founder of The Vibe Company, which builds Skillpack"
 
 To share Claude Code skills with your team, pick one of four routes. Commit them to the repo's `.claude/skills/` for a single project. Ship a Claude Code plugin marketplace for Claude-only teams. Use claude.ai sharing, the org library, or provisioning on Team and Enterprise plans. Use Skillpack's Skills Hub and lockfile for multiple agents and CI.
 
+A skill is a folder with a `SKILL.md` file and maybe a few scripts.
+
 Sending a file is easy. Keeping everyone on the same version is the hard part. A skill pasted in Slack carries no version, so the author's fixes never reach the other copies. New to the format? Start with [What is SKILL.md?](/blog/what-is-skill-md).
 
 ## Where Claude Code loads skills from
@@ -29,17 +31,7 @@ Every sharing method lands in one of these locations, listed in the December 202
 | Plugin | `<plugin>/skills/<skill-name>/SKILL.md` | Anyone who enables the plugin, as `/plugin-name:skill-name` |
 | claude.ai account | Synced skills | Sessions signed in with that account |
 
-**Cowork and cloud sessions are different.** They don't read `~/.claude/skills/` on your machine, and neither do cloud scheduled tasks. They load the skills enabled for your claude.ai account, which you manage at `claude.ai/customize/skills/yours`. Cloud sessions also load skills committed to the repo's `.claude/skills/`, but not plugins enabled only in user settings. Desktop scheduled tasks run locally, so they do load `~/.claude/skills/`.
-
-**Two names are reserved.** Don't name a skill folder `synced` in any capitalization, because `~/.claude/skills/synced/` already uses it. Skip `anthropic-skills` and `anthropic-skills:*` outside a plugin too.
-
-Shared skill not showing up? On Claude Code v2.1.233 or later, this command finds `SKILL.md` files whose frontmatter doesn't parse:
-
-```sh
-claude plugin validate .claude/skills
-```
-
-For other causes, see [Claude Code skills not working](/blog/claude-code-skills-not-working).
+Cowork and cloud sessions don't read `~/.claude/skills/` on your machine; they load the skills enabled for your claude.ai account, and cloud sessions also load skills committed to the repo's `.claude/skills/`. If a shared skill doesn't show up, see [Claude Code skills not working](/blog/claude-code-skills-not-working).
 
 ## Option 1: commit skills to the repo
 
@@ -139,7 +131,22 @@ skillpack sync --frozen
 
 Frozen sync verifies the committed skills against the lockfile, offline. It restores a missing copy from another verified copy in the repo. If every copy is missing, it downloads with your org credentials, or `SKILLPACK_API_KEY` in CI.
 
-Someone edited a skill locally? Frozen sync exits 9 without modifying files or rewriting the lockfile. For a full pipeline, read [how to check agent skills in CI](/blog/how-to-check-agent-skills-in-ci).
+Someone edited a skill locally? Frozen sync exits 9 without modifying files or rewriting the lockfile.
+
+After a local edit to one copy, an archived run of Skillpack CLI 0.3.5 printed this:
+
+```text
+$ skillpack sync --frozen
+WARNING: This third-party skill has not been verified by Skillpack.
+Source: https://github.com/anthropics/skills/tree/2c5958ecac7cee2b583967a2c4981d0f4a75c579/skills/frontend-design
+Commit: 2c5958ecac7cee2b583967a2c4981d0f4a75c579
+Executable files: none
+Its instructions may cause your agent to run commands or access your files and credentials.
+Skillpack will only copy files; it will never run package scripts.
+locked package drift; files and lockfile preserved
+```
+
+The command exited with code 9. For a full pipeline, read [how to check agent skills in CI](/blog/how-to-check-agent-skills-in-ci).
 
 ### 6. Ship updates through a pull request
 
