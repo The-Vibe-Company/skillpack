@@ -38,7 +38,7 @@ The skills doc adds a tip: for MCP integrations, powers are usually a better fit
 
 ## Where does steering fit in?
 
-Steering is the standing rulebook. It gives Kiro "persistent knowledge about your project through markdown files," so you stop explaining your conventions in every chat.
+Steering is the standing rulebook. It gives Kiro "persistent knowledge about your project through markdown files," so you stop explaining your conventions in every chat. Cursor draws the same line between rules and skills: [Cursor rules vs skills](/blog/cursor-rules-vs-skills).
 
 Files live in `.kiro/steering/` for one project, or `~/.kiro/steering/` for all your workspaces. A line of front matter, `inclusion:`, sets when each file loads:
 
