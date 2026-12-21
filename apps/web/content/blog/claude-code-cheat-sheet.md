@@ -43,6 +43,8 @@ Switching tasks? Type `/clear`. You get a new conversation with empty context, a
 
 When the task is the same but the chat has gotten long, `/compact` is the move. It frees up context by summarizing the conversation so far, and you keep going in the same conversation. Add instructions after the command to tell it what the summary should focus on.
 
+Not sure which one fits your session? See the full [/compact vs /clear](/blog/claude-code-compact-vs-clear) breakdown.
+
 Can't tell which one you need? `/context` draws your current context usage as a colored grid and adds optimization suggestions. For the money side, `/usage` shows session cost, plan usage limits and activity stats. A separate guide covers what [trims your Claude Code bill](/blog/claude-code-cost).
 
 ## Want Claude to think harder or plan first?

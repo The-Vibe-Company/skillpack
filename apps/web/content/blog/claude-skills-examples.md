@@ -34,6 +34,8 @@ A skill is a folder with a `SKILL.md` file. Per the open [Agent Skills](https://
 
 If you're new to the format, start with [What is SKILL.md?](/blog/what-is-skill-md) and [how to create a Claude Code skill](/blog/how-to-create-a-claude-code-skill). The rest assumes you know the basics and want patterns worth copying.
 
+For a real vendor-maintained bundle, check the [official Android skills pack](/blog/android-skills-official-pack).
+
 ## Example 1: frontend-design (opinionated instructions, no scripts)
 
 Source: [anthropics/skills `skills/frontend-design`](https://github.com/anthropics/skills/tree/main/skills/frontend-design).

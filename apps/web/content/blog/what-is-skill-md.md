@@ -52,6 +52,8 @@ Anthropic introduced Agent Skills for Claude and explained the design in [Equipp
 
 In practice, one SKILL.md can work across several agents. You don't rewrite it for each vendor's prompt format.
 
+Vendor bundles like [Google's Android skills pack](/blog/android-skills-official-pack) already ship in this same folder format.
+
 A skill is not the same thing as a Claude Code subagent, which runs a task in its own context window and reports back a summary ([subagents vs skills](/blog/claude-code-subagents-vs-skills) explains when to reach for each).
 
 ## Why skills exist: progressive disclosure
