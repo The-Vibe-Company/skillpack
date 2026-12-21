@@ -365,6 +365,8 @@ These nine are a snapshot of one leaderboard. To look beyond them, start inside 
 
 The anthropics/skills repository is a marketplace too. Add it with `/plugin marketplace add anthropics/skills`, then run `/plugin install document-skills@anthropic-agent-skills` or `/plugin install example-skills@anthropic-agent-skills`.
 
+Google also ships an official mobile pack covered in the [Android skills official pack](/blog/android-skills-official-pack) guide.
+
 For discovery, try a directory:
 
 - [skills.sh](https://skills.sh) is the open directory whose all-time install leaderboard this page uses.

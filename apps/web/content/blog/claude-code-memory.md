@@ -14,6 +14,8 @@ Every Claude Code session starts with a fresh context window. Left alone, Claude
 
 Two things carry knowledge across sessions. CLAUDE.md files hold instructions you write, and Claude Code loads them into every session. Auto memory holds notes Claude writes itself, based on your corrections and preferences. Type `/memory` to check and clean both. A third drawer sits right next to them: skills, for the procedures Claude only needs sometimes.
 
+To reset or shrink the active window without losing what matters, check [/compact vs /clear in Claude Code](/blog/claude-code-compact-vs-clear).
+
 Disclosure: Skillpack, the site you're reading, manages `SKILL.md` skill packages. It does not manage CLAUDE.md or auto memory. The facts here come from the [Claude Code memory docs](https://code.claude.com/docs/en/memory) as they stood on November 30, 2026.
 
 ## What does Claude Code remember between sessions?
