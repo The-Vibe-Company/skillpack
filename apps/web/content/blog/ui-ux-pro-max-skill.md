@@ -40,7 +40,7 @@ For step 2, the file gives this example:
 python scripts/search.py "beauty spa wellness service" --design-system -p "Serenity Spa"
 ```
 
-Back comes a whole direction: pattern, style, colors, typography, effects, and anti-patterns to avoid. In the README's example output for Serenity Spa, the style is "Soft UI Evolution" and the avoid list includes "AI purple/pink gradients". For a spa, at least, the purple gradient is out.
+Back comes a whole direction: pattern, style, colors, typography, effects, and anti-patterns to avoid. In the README's example output for Serenity Spa, the style is "Soft UI Evolution" and the avoid list includes "AI purple/pink gradients". For a spa, at least, the purple gradient is out. For a slash-command design skill that also flags default gradients, check the [Impeccable skill commands](/blog/impeccable-skill) breakdown.
 
 To keep those choices across sessions, the agent adds `--persist` with `--output-dir`. The script saves the design system to `design-system/<project-slug>/MASTER.md`.
 

@@ -52,7 +52,7 @@ What to copy:
 - The body is a design brief for the agent: ground choices in the subject, plan tokens first, then critique against known AI-default looks.
 - It stays instruction-only. That fits a judgment skill where deterministic scripts wouldn't help.
 
-Why it isn't a toy: it encodes a review process and a list of defaults to refuse. A toy would be a one-line "make nice CSS" prompt.
+Why it isn't a toy: it encodes a review process and a list of defaults to refuse. A toy would be a one-line "make nice CSS" prompt. For a fuller open-source design pack built in the same spirit, see [Impeccable skill](/blog/impeccable-skill).
 
 ## Example 2: webapp-testing (scripts/ + examples/)
 
