@@ -44,7 +44,7 @@ They aren't component libraries. A skill doesn't add buttons, tokens or a design
 
 They aren't MCP servers either. An MCP server gives the agent access to a system, such as a browser or Figma. A skill gives it the know-how to use that access well ([Agent Skills vs MCP](/blog/agent-skills-vs-mcp)). The two combine. A skill can also reach a system on its own: webapp-testing drives a real browser through Playwright scripts that Claude writes.
 
-They also come with trade-offs. A skill only loads when its description matches your request. Two overlapping design skills can give the agent contradictory instructions, one asking for bold choices and the other for restraint. Third-party skills can also tell the agent to run commands, so read the source before installing. That's why this shortlist says what each skill is best for. Pick two or three that complement each other. Don't install all nine.
+They also come with trade-offs. A skill only loads when its description matches your request. Two overlapping design skills can give the agent contradictory instructions, one asking for bold choices and the other for restraint. Third-party skills can also tell the agent to run commands, so read the source before installing. That's why this shortlist says what each skill is best for. Pick two or three that complement each other. Don't install all nine. If you want a single command-driven design pack with a built-in slop check, see the [Impeccable design skill](/blog/impeccable-skill) guide.
 
 ## Ranking criteria for these frontend skills
 
